@@ -10,10 +10,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Clarté">
-  <meta name="theme-color" content="#FAF8F5" id="meta-theme-color">
+  <meta name="theme-color" content="#F5F8FC" id="meta-theme-color">
 
   <!-- Dynamic Favicon -->
-  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23235784'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23FAF8F5' text-anchor='middle'%3E%C3%89%3C/text%3E%3C/svg%3E">
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23245B96'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23F5F8FC' text-anchor='middle'%3E%C3%89%3C/text%3E%3C/svg%3E">
 
   <!-- Typography: Inter + Newsreader + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,56 +21,56 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet">
 
   <style>
-    /* ==================== DESIGN TOKENS ==================== */
+    /* ==================== DESIGN TOKENS (HUE-HARMONIZED SLATE-AZURE PALETTE) ==================== */
     :root {
-      --bg: #FAF8F5;
-      --bg-elevated: rgba(250, 248, 245, 0.92);
+      --bg: #F5F8FC;
+      --bg-elevated: rgba(245, 248, 252, 0.92);
       --card: #FFFFFF;
-      --subtle: #F3EFE9;
-      --subtle-hover: #EAE4DA;
-      --border: #E6E0D6;
-      --border-strong: #D0C7B9;
-      --ink: #1A1917;
-      --ink-soft: #403D37;
-      --muted: #6E685F;
-      --faint: #9A9388;
+      --subtle: #ECF1F8;
+      --subtle-hover: #E1E9F4;
+      --border: #D9E2EF;
+      --border-strong: #BECCDF;
+      --ink: #142030;
+      --ink-soft: #334459;
+      --muted: #5B6D84;
+      --faint: #8697AE;
 
-      --primary: #235784;
-      --primary-dark: #194164;
-      --primary-hover: #1D4A71;
+      --primary: #245B96;
+      --primary-dark: #1A4574;
+      --primary-hover: #1E4E82;
       --primary-fg: #FFFFFF;
-      --primary-soft: rgba(35, 87, 132, 0.10);
-      --primary-border: rgba(35, 87, 132, 0.28);
+      --primary-soft: rgba(36, 91, 150, 0.10);
+      --primary-border: rgba(36, 91, 150, 0.26);
 
-      --accent: #C95B3C;
-      --accent-soft: rgba(201, 91, 60, 0.11);
-      --accent-border: rgba(201, 91, 60, 0.28);
+      --accent: #C25A52;
+      --accent-soft: rgba(194, 90, 82, 0.11);
+      --accent-border: rgba(194, 90, 82, 0.28);
 
-      --masc-bg: rgba(35, 87, 132, 0.11);
-      --masc-fg: #1F4E76;
-      --fem-bg: rgba(193, 86, 59, 0.11);
-      --fem-fg: #A1412A;
-      --pl-bg: rgba(52, 114, 78, 0.12);
-      --pl-fg: #2B6544;
+      --masc-bg: rgba(36, 91, 150, 0.11);
+      --masc-fg: #1E5085;
+      --fem-bg: rgba(194, 90, 82, 0.11);
+      --fem-fg: #A3423B;
+      --pl-bg: rgba(25, 123, 101, 0.11);
+      --pl-fg: #176956;
 
-      --success: #187A4E;
-      --success-dark: #115E3B;
-      --success-bg: #EBF7F1;
-      --success-border: #B5DFC9;
+      --success: #197B65;
+      --success-dark: #125E4D;
+      --success-bg: #E9F7F3;
+      --success-border: #B2DFD4;
 
-      --warn: #A86012;
-      --warn-bg: #FDF5E8;
-      --warn-border: #ECCF9F;
+      --warn: #A6681B;
+      --warn-bg: #FCF5E8;
+      --warn-border: #E8CFA2;
 
-      --err: #B83A30;
-      --err-dark: #922B23;
-      --err-bg: #FCEFEE;
-      --err-border: #EBC0BC;
+      --err: #BD3F4D;
+      --err-dark: #972E3A;
+      --err-bg: #FCEFF1;
+      --err-border: #EBC1C6;
 
-      --shadow-xs: 0 1px 2px rgba(26, 25, 23, 0.04);
-      --shadow-sm: 0 2px 8px rgba(26, 25, 23, 0.05), 0 1px 2px rgba(26, 25, 23, 0.04);
-      --shadow-md: 0 10px 30px rgba(26, 25, 23, 0.09);
-      --shadow-lg: 0 20px 50px rgba(26, 25, 23, 0.14);
+      --shadow-xs: 0 1px 2px rgba(20, 32, 48, 0.05);
+      --shadow-sm: 0 2px 8px rgba(20, 32, 48, 0.06), 0 1px 2px rgba(20, 32, 48, 0.04);
+      --shadow-md: 0 10px 30px rgba(20, 32, 48, 0.09);
+      --shadow-lg: 0 20px 50px rgba(20, 32, 48, 0.14);
 
       --r-sm: 10px;
       --r-md: 14px;
@@ -88,54 +88,54 @@
     }
 
     html.dark {
-      --bg: #141413;
-      --bg-elevated: rgba(20, 20, 19, 0.92);
-      --card: #1E1D1B;
-      --subtle: #282623;
-      --subtle-hover: #33302B;
-      --border: #322F2B;
-      --border-strong: #4A453F;
-      --ink: #F4F1EB;
-      --ink-soft: #D8D3CA;
-      --muted: #A49E94;
-      --faint: #777168;
+      --bg: #0E141D;
+      --bg-elevated: rgba(14, 20, 29, 0.92);
+      --card: #151E2B;
+      --subtle: #1C2738;
+      --subtle-hover: #253348;
+      --border: #263448;
+      --border-strong: #394C67;
+      --ink: #EDF3FA;
+      --ink-soft: #C5D2E3;
+      --muted: #8D9FB7;
+      --faint: #61748E;
 
-      --primary: #6FA6D6;
-      --primary-dark: #4E85B6;
-      --primary-hover: #83B5E0;
-      --primary-fg: #10161C;
-      --primary-soft: rgba(111, 166, 214, 0.14);
-      --primary-border: rgba(111, 166, 214, 0.34);
+      --primary: #68A6E6;
+      --primary-dark: #4886C8;
+      --primary-hover: #80B7EE;
+      --primary-fg: #0B1320;
+      --primary-soft: rgba(104, 166, 230, 0.15);
+      --primary-border: rgba(104, 166, 230, 0.34);
 
-      --accent: #EA886B;
-      --accent-soft: rgba(234, 136, 107, 0.15);
-      --accent-border: rgba(234, 136, 107, 0.32);
+      --accent: #E4867E;
+      --accent-soft: rgba(228, 134, 126, 0.15);
+      --accent-border: rgba(228, 134, 126, 0.32);
 
-      --masc-bg: rgba(111, 166, 214, 0.16);
-      --masc-fg: #9BC5EA;
-      --fem-bg: rgba(234, 136, 107, 0.16);
-      --fem-fg: #F3AC95;
-      --pl-bg: rgba(108, 186, 138, 0.16);
-      --pl-fg: #99D9B2;
+      --masc-bg: rgba(104, 166, 230, 0.16);
+      --masc-fg: #99C6F2;
+      --fem-bg: rgba(228, 134, 126, 0.16);
+      --fem-fg: #F3B0AA;
+      --pl-bg: rgba(76, 202, 166, 0.16);
+      --pl-fg: #8DE0C7;
 
-      --success: #5AD09A;
-      --success-dark: #38AC77;
-      --success-bg: #172B22;
-      --success-border: #25503D;
+      --success: #4CCAA6;
+      --success-dark: #32A886;
+      --success-bg: #122B27;
+      --success-border: #215249;
 
-      --warn: #F2B55A;
-      --warn-bg: #2C2417;
-      --warn-border: #594422;
+      --warn: #E9B866;
+      --warn-bg: #292216;
+      --warn-border: #524226;
 
-      --err: #F28279;
-      --err-dark: #C95B52;
-      --err-bg: #2E1A19;
-      --err-border: #5E2E2B;
+      --err: #ED7F8B;
+      --err-dark: #C85763;
+      --err-bg: #2C171C;
+      --err-border: #5B2B36;
 
-      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
-      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.6);
+      --shadow-xs: 0 1px 2px rgba(4, 8, 15, 0.32);
+      --shadow-sm: 0 2px 10px rgba(4, 8, 15, 0.38);
+      --shadow-md: 0 12px 32px rgba(4, 8, 15, 0.50);
+      --shadow-lg: 0 24px 56px rgba(4, 8, 15, 0.65);
     }
 
     /* ==================== BASE RESET ==================== */
@@ -406,10 +406,10 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
-      padding: 0.35rem 0.75rem max(0.5rem, env(safe-area-inset-bottom));
+      padding: 0.35rem 0.5rem max(0.5rem, env(safe-area-inset-bottom));
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.35rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.25rem;
     }
 
     .mnav-btn {
@@ -599,11 +599,11 @@
       transition: all 0.15s ease;
     }
 
-    .chip:hover { border-color: var(--border-strong); color: var(--ink); }
+    .chip:hover { border-color: var(--primary-border); color: var(--ink); }
     .chip.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--bg);
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
     }
 
     .seg-tabs {
@@ -628,7 +628,7 @@
 
     .seg-tab.active {
       background: var(--card);
-      color: var(--ink);
+      color: var(--primary);
       box-shadow: var(--shadow-xs);
     }
 
@@ -663,7 +663,7 @@
 
     /* ==================== VIEW 1: LEARN PATH (BABBEL + DUOLINGO) ==================== */
     .hero-continue {
-      background: linear-gradient(135deg, var(--primary) 0%, #1B4467 100%);
+      background: linear-gradient(135deg, #245B96 0%, #173D68 100%);
       color: #FFFFFF;
       border-radius: var(--r-xl);
       padding: 1.45rem;
@@ -675,8 +675,8 @@
     }
 
     html.dark .hero-continue {
-      background: linear-gradient(135deg, #214B70 0%, #16334D 100%);
-      border: 1px solid rgba(111, 166, 214, 0.25);
+      background: linear-gradient(135deg, #1E3E66 0%, #132946 100%);
+      border: 1px solid rgba(104, 166, 230, 0.26);
     }
 
     .hero-eyebrow {
@@ -1231,8 +1231,44 @@
     .lesson-progress-fill {
       height: 100%;
       border-radius: var(--r-full);
-      background: linear-gradient(90deg, var(--primary) 0%, #3778AF 100%);
+      background: linear-gradient(90deg, var(--primary) 0%, #3E7CC0 100%);
       transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .unit-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .unit-nav-bar .back-link { margin-bottom: 0; }
+
+    .unit-step-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .context-back-bar {
+      margin-bottom: 0.65rem;
+    }
+
+    .context-back-bar .back-link {
+      margin-bottom: 0;
+      padding: 0.25rem 0.65rem 0.25rem 0.45rem;
+      border-radius: var(--r-full);
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    .context-back-bar .back-link:hover {
+      background: var(--subtle-hover);
+      border-color: var(--primary-border);
+      color: var(--primary);
     }
 
     .lesson-body {
@@ -2053,6 +2089,10 @@
           <span>Review</span>
           <span id="rail-due-badge" class="nav-badge hidden">0</span>
         </button>
+        <button type="button" id="rail-nav-grammar" data-action="nav" data-view="grammar" class="rail-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Grammar</span>
+        </button>
         <button type="button" id="rail-nav-reference" data-action="nav" data-view="reference" class="rail-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span>Reference</span>
@@ -2089,15 +2129,23 @@
     <!-- ==================== MOBILE TOP BAR ==================== -->
     <header class="mobile-header">
       <div class="mobile-header-inner">
-        <button type="button" data-action="nav" data-view="learn" class="brand-lockup" style="padding:0;" aria-label="Clarté Home">
-          <span id="mobile-app-icon" class="brand-icon" style="width:32px;height:32px;"></span>
-          <span class="brand-name" style="font-size:1.3rem;">Clarté</span>
-        </button>
+        <div style="display:flex;align-items:center;gap:0.45rem;min-width:0;">
+          <button type="button" id="btn-mobile-back" data-action="go-back" class="icon-btn hidden" style="width:36px;height:36px;" aria-label="Return to previous">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" data-action="nav" data-view="learn" class="brand-lockup" style="padding:0;" aria-label="Clarté Home">
+            <span id="mobile-app-icon" class="brand-icon" style="width:32px;height:32px;"></span>
+            <span class="brand-name" style="font-size:1.3rem;">Clarté</span>
+          </button>
+        </div>
 
         <div class="mobile-stats-bar">
           <span id="mobile-streak-pill" class="stat-pill stat-pill-streak" title="Daily streak">0d</span>
           <span id="mobile-xp-pill" class="stat-pill stat-pill-xp" title="Today's XP goal">0/50 XP</span>
-          <button type="button" id="btn-mobile-settings" data-action="open-settings" class="icon-btn" aria-label="Settings">
+          <button type="button" id="btn-mobile-theme" data-action="toggle-theme" class="icon-btn" style="width:36px;height:36px;" aria-label="Toggle theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+          <button type="button" id="btn-mobile-settings" data-action="open-settings" class="icon-btn" style="width:36px;height:36px;" aria-label="Settings">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
@@ -2120,15 +2168,19 @@
 
       <!-- VIEW 1B: UNIT DETAIL HUB -->
       <section id="view-unit" class="container hidden">
-        <button type="button" data-action="nav" data-view="learn" class="back-link">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-          <span>Back to Path</span>
-        </button>
+        <div class="unit-nav-bar">
+          <button type="button" id="btn-unit-back" data-action="go-back" class="back-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span id="unit-back-label">Back to Path</span>
+          </button>
+          <div id="unit-switcher-slot" class="unit-step-nav"></div>
+        </div>
         <div id="unit-detail-slot"></div>
       </section>
 
       <!-- VIEW 2: REVIEW HUB -->
       <section id="view-review" class="container hidden">
+        <div id="review-back-slot" class="context-back-bar hidden"></div>
         <div class="page-head">
           <h1 class="page-h1">Review &amp; Practice</h1>
           <p class="page-sub">Build lasting French memory with spaced repetition, shadowing, and real dialogues.</p>
@@ -2213,6 +2265,7 @@
 
       <!-- VIEW 3: REFERENCE (PHRASEBOOK, VERBS & GRAMMAR GUIDE) -->
       <section id="view-reference" class="container-wide hidden">
+        <div id="reference-back-slot" class="context-back-bar hidden"></div>
         <div class="page-head">
           <h1 class="page-h1">Reference</h1>
           <p class="page-sub">Search phrases, drill the 12 core verbs, or review French grammar &amp; sound rules.</p>
@@ -2261,7 +2314,7 @@
       </section>
     </main>
 
-    <!-- ==================== MOBILE BOTTOM TAB BAR (3 CLEAN TABS) ==================== -->
+    <!-- ==================== MOBILE BOTTOM TAB BAR (4 CLEAN TABS) ==================== -->
     <nav class="mobile-nav" aria-label="Mobile Navigation">
       <button type="button" id="mnav-learn" data-action="nav" data-view="learn" class="mnav-btn active">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
@@ -2271,6 +2324,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
         <span>Review</span>
         <span id="mnav-due-dot" class="mnav-dot hidden">0</span>
+      </button>
+      <button type="button" id="mnav-grammar" data-action="nav" data-view="grammar" class="mnav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Grammar</span>
       </button>
       <button type="button" id="mnav-reference" data-action="nav" data-view="reference" class="mnav-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -2284,6 +2341,9 @@
     <div class="lesson-topbar">
       <button type="button" id="btn-lesson-close" data-action="close-lesson" class="icon-btn" aria-label="Exit lesson">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <button type="button" id="btn-lesson-prev" data-action="lesson-prev" class="icon-btn" aria-label="Previous step" title="Previous step (←)" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
       </button>
       <div class="lesson-progress-track" aria-label="Lesson progress">
         <div id="lesson-progress-fill" class="lesson-progress-fill" style="width:0%;"></div>
@@ -2781,14 +2841,14 @@
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%" role="img" aria-label="Clarté">
         <defs>
           <linearGradient id="${prefix}-bg" x1="10%" y1="10%" x2="90%" y2="90%">
-            <stop offset="0%" stop-color="#2D6A9E"/>
-            <stop offset="100%" stop-color="#193E5E"/>
+            <stop offset="0%" stop-color="#245B96"/>
+            <stop offset="100%" stop-color="#173D68"/>
           </linearGradient>
         </defs>
         <rect width="512" height="512" rx="124" fill="url(#${prefix}-bg)"/>
-        <rect x="104" y="104" width="304" height="304" rx="64" fill="#FAF8F5" fill-opacity="0.95"/>
-        <circle cx="322" cy="172" r="16" fill="#C95B3C"/>
-        <path d="M316 208 C297 186 270 178 242 182 C196 188 170 222 170 260 C170 298 196 332 242 338 C270 342 297 334 316 312 L297 295 C283 310 264 316 245 313 C214 309 196 287 196 260 C196 233 214 211 245 207 C264 204 283 210 297 225 Z" fill="#1A1917"/>
+        <rect x="104" y="104" width="304" height="304" rx="64" fill="#F5F8FC" fill-opacity="0.96"/>
+        <circle cx="322" cy="172" r="16" fill="#C25A52"/>
+        <path d="M316 208 C297 186 270 178 242 182 C196 188 170 222 170 260 C170 298 196 332 242 338 C270 342 297 334 316 312 L297 295 C283 310 264 316 245 313 C214 309 196 287 196 260 C196 233 214 211 245 207 C264 204 283 210 297 225 Z" fill="#142030"/>
       </svg>`;
     }
 
@@ -3044,6 +3104,7 @@
     // ==================== CENTRAL APPLICATION STATE ====================
     const appState = {
       view: 'learn',
+      navHistory: [],
       activeUnitId: localStorage.getItem(STORAGE_KEYS.ACTIVE_UNIT) || 'u01-a0-bonjour',
       selectedUnitId: localStorage.getItem(STORAGE_KEYS.ACTIVE_UNIT) || 'u01-a0-bonjour',
       stageFilter: 'All',
@@ -3686,9 +3747,22 @@
     // ==================== VIEW 1B: UNIT DETAIL RENDERER ====================
     function renderUnitDetailView() {
       const slot = document.getElementById('unit-detail-slot');
+      const switcherSlot = document.getElementById('unit-switcher-slot');
       if (!slot) return;
       const unit = getUnitById(appState.selectedUnitId);
       if (!unit) return;
+
+      if (switcherSlot) {
+        const allUnits = getAllUnitEntries();
+        const curIdx = allUnits.findIndex(u => u.id === unit.id);
+        const prevUnit = curIdx > 0 ? allUnits[curIdx - 1] : null;
+        const nextUnit = curIdx >= 0 && curIdx < allUnits.length - 1 ? allUnits[curIdx + 1] : null;
+        switcherSlot.innerHTML = `
+          <button type="button" data-action="open-unit" data-unit="${prevUnit ? escapeAttr(prevUnit.id) : ''}" ${prevUnit ? '' : 'disabled'} class="btn btn-sm" title="${prevUnit ? escapeAttr('Unit ' + (prevUnit.unitNumber || curIdx) + ': ' + cleanUnitTitle(prevUnit.name)) : 'First unit'}">← Prev Unit</button>
+          <button type="button" data-action="open-unit" data-unit="${nextUnit ? escapeAttr(nextUnit.id) : ''}" ${nextUnit ? '' : 'disabled'} class="btn btn-sm" title="${nextUnit ? escapeAttr('Unit ' + (nextUnit.unitNumber || curIdx + 2) + ': ' + cleanUnitTitle(nextUnit.name)) : 'Last unit'}">Next Unit →</button>
+        `;
+      }
+
       const cards = getUnitCards(unit.id);
       const chunks = getUnitLessonChunks(unit.id);
       const mastered = cards.filter(c => c.status === 'mastered').length;
@@ -3989,9 +4063,10 @@
     let activeRecognition = null;
 
     function stopActiveRecognition() {
-      if (activeRecognition) {
-        try { activeRecognition.abort(); } catch (_) {}
-        activeRecognition = null;
+      const prev = activeRecognition;
+      activeRecognition = null;
+      if (prev) {
+        try { prev.abort(); } catch (_) {}
       }
     }
 
@@ -4494,13 +4569,13 @@
       const item = step.item;
 
       if (step.type === 'grammar') {
-        L.xpEarned += 5;
+        if (!step.visited) { step.visited = true; L.xpEarned += 5; }
         advanceLessonStep();
         return;
       }
 
       if (step.type === 'teach') {
-        L.xpEarned += 5;
+        if (!step.visited) { step.visited = true; L.xpEarned += 5; }
         advanceLessonStep();
         return;
       }
@@ -4645,9 +4720,25 @@
       await savePromise;
     }
 
+    function previousLessonStep() {
+      const L = appState.lesson;
+      if (!L || L.finished || L.index <= 0) return;
+      const cur = currentLessonStep();
+      if (cur) cur.isListening = false;
+      clearTimeout(autoAudioTimer);
+      clearTimeout(matchFlashTimer);
+      stopActiveRecognition();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      L.index--;
+      renderLesson();
+      document.getElementById('lesson-body-scroll')?.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function advanceLessonStep() {
       const L = appState.lesson;
       if (!L || L.finished) return;
+      const cur = currentLessonStep();
+      if (cur) cur.isListening = false;
       clearTimeout(autoAudioTimer);
       clearTimeout(matchFlashTimer);
       stopActiveRecognition();
@@ -4694,9 +4785,14 @@
       const fillEl = document.getElementById('lesson-progress-fill');
       const counterEl = document.getElementById('lesson-step-counter');
       const tipBtn = document.getElementById('btn-lesson-tip');
+      const prevBtn = document.getElementById('btn-lesson-prev');
       const comboEl = document.getElementById('lesson-combo-pill');
 
       if (!stageEl || !dockEl || !dockSlot) return;
+
+      if (prevBtn) {
+        prevBtn.disabled = L.finished || L.index <= 0;
+      }
 
       if (tipBtn) {
         tipBtn.classList.toggle('hidden', !L.unitId || L.finished);
@@ -5074,29 +5170,46 @@
 
       // Render Bottom Sticky Dock
       const fb = step.feedback;
+      const canPrev = L.index > 0;
+      const prevDockBtn = canPrev
+        ? `<button type="button" data-action="lesson-prev" class="btn btn-ghost" aria-label="Previous step">← Prev</button>`
+        : '';
       dockEl.className = 'lesson-dock' + (fb ? ` state-${fb.state}` : '');
 
       if (step.type === 'flashcard') {
-        dockSlot.innerHTML = step.flipped ? `
-          <div class="dock-actions" style="width:100%;">
-            <button type="button" data-action="flashcard-grade" data-known="0" class="btn" style="flex:1;color:var(--warn);">Still learning</button>
-            <button type="button" data-action="flashcard-grade" data-known="1" class="btn btn-success" style="flex:1;">Got it!</button>
-          </div>
-        ` : `
-          <div class="dock-actions" style="width:100%;">
-            <button type="button" data-action="flip-flashcard" class="btn btn-primary btn-full">Show Meaning</button>
-          </div>
-        `;
+        if (step.answered) {
+          dockSlot.innerHTML = `
+            <div class="dock-actions" style="width:100%;">
+              ${prevDockBtn}
+              <button type="button" id="btn-lesson-primary" data-action="lesson-continue" class="btn btn-primary" style="flex:1;">Continue</button>
+            </div>
+          `;
+        } else {
+          dockSlot.innerHTML = step.flipped ? `
+            <div class="dock-actions" style="width:100%;">
+              ${prevDockBtn}
+              <button type="button" data-action="flashcard-grade" data-known="0" class="btn" style="flex:1;color:var(--warn);">Still learning</button>
+              <button type="button" data-action="flashcard-grade" data-known="1" class="btn btn-success" style="flex:1;">Got it!</button>
+            </div>
+          ` : `
+            <div class="dock-actions" style="width:100%;">
+              ${prevDockBtn}
+              <button type="button" data-action="flip-flashcard" class="btn btn-primary" style="flex:1;">Show Meaning</button>
+            </div>
+          `;
+        }
       } else if (step.type === 'grammar') {
         dockSlot.innerHTML = `
           <div class="dock-actions" style="width:100%;">
-            <button type="button" id="btn-lesson-primary" data-action="lesson-check" class="btn btn-primary btn-full">Got the Rule — Start Practice</button>
+            ${prevDockBtn}
+            <button type="button" id="btn-lesson-primary" data-action="lesson-check" class="btn btn-primary" style="flex:1;">Got the Rule — Start Practice</button>
           </div>
         `;
       } else if (step.type === 'teach') {
         dockSlot.innerHTML = `
           <div class="dock-actions" style="width:100%;">
-            <button type="button" id="btn-lesson-primary" data-action="lesson-check" class="btn btn-primary btn-full">Got it, Continue</button>
+            ${prevDockBtn}
+            <button type="button" id="btn-lesson-primary" data-action="lesson-check" class="btn btn-primary" style="flex:1;">Got it, Continue</button>
           </div>
         `;
       } else if (step.answered && fb) {
@@ -5114,13 +5227,17 @@
             <button type="button" data-action="speak" data-speak="${escapeAttr(dockSpeak)}" data-rate="1" class="audio-btn" aria-label="Replay audio">${SVG.speaker}</button>
           </div>
           <div class="dock-actions">
-            <button type="button" id="btn-lesson-primary" data-action="lesson-continue" class="btn ${btnCls} btn-full">${btnLbl}</button>
+            ${prevDockBtn}
+            <button type="button" id="btn-lesson-primary" data-action="lesson-continue" class="btn ${btnCls}" style="flex:1;">${btnLbl}</button>
           </div>
         `;
       } else if (step.type === 'match') {
         dockSlot.innerHTML = `
           <div class="dock-actions">
-            <button type="button" data-action="lesson-skip" class="btn btn-ghost">Skip</button>
+            <div style="display:flex;align-items:center;gap:0.25rem;">
+              ${prevDockBtn}
+              <button type="button" data-action="lesson-skip" class="btn btn-ghost">Skip</button>
+            </div>
             <span style="font-size:0.82rem;font-weight:600;color:var(--muted);">${step.matchedIds.length} / ${step.matchLeft.length} matched</span>
           </div>
         `;
@@ -5135,7 +5252,10 @@
             </div>
           ` : ''}
           <div class="dock-actions">
-            <button type="button" data-action="lesson-skip" class="btn btn-ghost">Skip</button>
+            <div style="display:flex;align-items:center;gap:0.25rem;">
+              ${prevDockBtn}
+              <button type="button" data-action="lesson-skip" class="btn btn-ghost">Skip</button>
+            </div>
             <button type="button" id="btn-lesson-primary" data-action="lesson-shadow-done" class="btn btn-primary" style="flex:1;max-width:260px;">I said it aloud ✓</button>
           </div>
         `;
@@ -5151,7 +5271,10 @@
             </div>
           ` : ''}
           <div class="dock-actions">
-            <button type="button" data-action="lesson-skip" class="btn btn-ghost">Skip</button>
+            <div style="display:flex;align-items:center;gap:0.25rem;">
+              ${prevDockBtn}
+              <button type="button" data-action="lesson-skip" class="btn btn-ghost">Skip</button>
+            </div>
             <button type="button" id="btn-lesson-primary" data-action="lesson-check" ${ready ? '' : 'disabled'} class="btn btn-primary" style="flex:1;max-width:260px;">Check</button>
           </div>
         `;
@@ -5295,7 +5418,7 @@
     function applyTheme(dark) {
       document.documentElement.classList.toggle('dark', dark);
       const meta = document.getElementById('meta-theme-color');
-      if (meta) meta.setAttribute('content', dark ? '#141413' : '#FAF8F5');
+      if (meta) meta.setAttribute('content', dark ? '#0E141D' : '#F5F8FC');
       const btn = document.getElementById('btn-settings-theme');
       if (btn) btn.textContent = dark ? 'Switch to Light' : 'Switch to Dark';
     }
@@ -5312,30 +5435,131 @@
       applyTheme(nextDark);
     }
 
-    // ==================== ROUTER & RENDER ORCHESTRATOR ====================
-    function navigate(view, opts = {}) {
-      appState.view = view;
-      if (opts.unitId) {
-        appState.selectedUnitId = opts.unitId;
+    // ==================== ROUTER, HISTORY & RENDER ORCHESTRATOR ====================
+    function describeNavEntry(entry) {
+      if (!entry) return 'Path';
+      if (entry.view === 'learn') return 'Learn Path';
+      if (entry.view === 'review') return 'Review';
+      if (entry.view === 'unit') {
+        const u = getUnitById(entry.unitId);
+        return u ? `Unit ${u.unitNumber || 1}` : 'Unit';
       }
+      if (entry.view === 'reference') {
+        if (entry.refTab === 'grammar') return 'Grammar Guide';
+        if (entry.refTab === 'verbs') return 'Verb Tables';
+        return 'Reference';
+      }
+      return 'Previous';
+    }
 
-      ['learn', 'unit', 'review', 'reference'].forEach(v => {
-        document.getElementById(`view-${v}`)?.classList.toggle('hidden', v !== view);
-      });
-
-      const activeTab = view === 'unit' ? 'learn' : view;
-      ['learn', 'review', 'reference'].forEach(t => {
+    function syncNavTabs() {
+      const activeTab = appState.view === 'unit'
+        ? 'learn'
+        : (appState.view === 'reference' && appState.ref.tab === 'grammar' ? 'grammar' : appState.view);
+      ['learn', 'review', 'grammar', 'reference'].forEach(t => {
         document.getElementById(`rail-nav-${t}`)?.classList.toggle('active', t === activeTab);
         document.getElementById(`mnav-${t}`)?.classList.toggle('active', t === activeTab);
       });
+    }
 
+    function renderBackButtons() {
+      const prev = appState.navHistory.length ? appState.navHistory[appState.navHistory.length - 1] : null;
+      const backLabel = prev ? `Back to ${describeNavEntry(prev)}` : 'Back to Path';
+
+      const mobBack = document.getElementById('btn-mobile-back');
+      if (mobBack) {
+        const showMobBack = appState.view === 'unit' || appState.navHistory.length > 0;
+        mobBack.classList.toggle('hidden', !showMobBack);
+        mobBack.setAttribute('aria-label', backLabel);
+        mobBack.title = backLabel;
+      }
+
+      const unitBackLbl = document.getElementById('unit-back-label');
+      if (unitBackLbl) unitBackLbl.textContent = backLabel;
+
+      const backPillHtml = prev ? `
+        <button type="button" data-action="go-back" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>${escapeHtml(backLabel)}</span>
+        </button>
+      ` : '';
+
+      ['review-back-slot', 'reference-back-slot'].forEach(slotId => {
+        const el = document.getElementById(slotId);
+        if (!el) return;
+        el.innerHTML = backPillHtml;
+        el.classList.toggle('hidden', !prev);
+      });
+    }
+
+    function navigate(view, opts = {}) {
+      let targetView = view;
+      let targetRefTab = opts.refTab || null;
+
+      if (view === 'grammar') {
+        targetView = 'reference';
+        targetRefTab = 'grammar';
+      } else if (view === 'reference' && !targetRefTab && appState.ref.tab === 'grammar') {
+        targetRefTab = 'cards';
+      }
+
+      const targetUnitId = opts.unitId || appState.selectedUnitId;
+      const nextRefTab = targetRefTab || appState.ref.tab;
+      const isSame = appState.view === targetView
+        && (targetView !== 'unit' || appState.selectedUnitId === targetUnitId)
+        && (targetView !== 'reference' || appState.ref.tab === nextRefTab);
+
+      if (!opts.fromBack && !isSame) {
+        appState.navHistory.push({
+          view: appState.view,
+          unitId: appState.selectedUnitId,
+          refTab: appState.ref.tab
+        });
+        if (appState.navHistory.length > 30) appState.navHistory.shift();
+        try {
+          window.history.pushState({ clarte: true, view: targetView, unitId: targetUnitId, refTab: nextRefTab }, '');
+        } catch (_) {}
+      }
+
+      appState.view = targetView;
+      if (opts.unitId) appState.selectedUnitId = opts.unitId;
+      if (targetRefTab) appState.ref.tab = targetRefTab;
+
+      ['learn', 'unit', 'review', 'reference'].forEach(v => {
+        document.getElementById(`view-${v}`)?.classList.toggle('hidden', v !== targetView);
+      });
+
+      syncNavTabs();
+      renderBackButtons();
       window.scrollTo({ top: 0, behavior: 'instant' });
       renderAll();
     }
 
+    function goBack() {
+      const prev = appState.navHistory.pop();
+      if (prev) {
+        navigate(prev.view, { unitId: prev.unitId, refTab: prev.refTab, fromBack: true });
+      } else {
+        navigate('learn', { fromBack: true });
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      const guidebookOpen = !document.getElementById('guidebook-modal')?.classList.contains('hidden');
+      const settingsOpen = !document.getElementById('settings-modal')?.classList.contains('hidden');
+      if (guidebookOpen) { closeModal('guidebook-modal'); return; }
+      if (settingsOpen) { closeModal('settings-modal'); return; }
+      if (appState.lesson) { closeLesson(); return; }
+      if (appState.navHistory.length > 0 || appState.view !== 'learn') {
+        goBack();
+      }
+    });
+
     function renderAll() {
       renderGlobalStats();
       renderSettingsPacks();
+      syncNavTabs();
+      renderBackButtons();
       if (appState.view === 'learn') renderLearnView();
       else if (appState.view === 'unit') renderUnitDetailView();
       else if (appState.view === 'review') renderReviewView();
@@ -5356,6 +5580,7 @@
       if (action === 'speak') { e.stopPropagation(); speakFrench(el.dataset.speak || '', Number(el.dataset.rate || 1)); return; }
       if (action === 'toggle-theme') { toggleTheme(); return; }
       if (action === 'open-settings') { openSettingsModal(); return; }
+      if (action === 'go-back') { goBack(); return; }
       if (action === 'nav') { navigate(el.dataset.view || 'learn'); return; }
       if (action === 'open-unit') { navigate('unit', { unitId: el.dataset.unit }); return; }
       if (action === 'set-stage-filter') { appState.stageFilter = el.dataset.stage || 'All'; renderLearnView(); return; }
@@ -5378,7 +5603,7 @@
       }
 
       // Reference actions
-      if (action === 'set-ref-tab') { appState.ref.tab = el.dataset.tab || 'cards'; renderReferenceView(); return; }
+      if (action === 'set-ref-tab') { appState.ref.tab = el.dataset.tab || 'cards'; syncNavTabs(); renderReferenceView(); return; }
       if (action === 'set-ref-filter') { appState.ref.filter = el.dataset.filter || 'all'; appState.ref.page = 1; renderReferenceView(); return; }
       if (action === 'ref-page') {
         const delta = Number(el.dataset.delta || 0);
@@ -5400,6 +5625,7 @@
 
       // Lesson Runner actions
       if (action === 'close-lesson') { closeLesson(); return; }
+      if (action === 'lesson-prev') { previousLessonStep(); return; }
       if (action === 'open-lesson-tip') { if (appState.lesson?.unitId) openGuidebookModal(appState.lesson.unitId); return; }
       if (action === 'replay-lesson') { if (appState.lesson?.replayFn) appState.lesson.replayFn(); return; }
       if (action === 'lesson-check') { checkCurrentStep(); return; }
@@ -5590,21 +5816,27 @@
         if (appState.lesson.finished) { e.preventDefault(); closeLesson(); return; }
         if (!step) return;
         e.preventDefault();
+        if (step.answered) { advanceLessonStep(); return; }
         if (step.type === 'flashcard') {
           if (!step.flipped) { step.flipped = true; renderLesson(); }
           return;
         }
-        if (step.type === 'shadow' && !step.answered) {
+        if (step.type === 'shadow') {
           completeShadowStep(false);
           return;
         }
-        if (step.answered) advanceLessonStep();
-        else if (canSubmitCurrentStep(step)) checkCurrentStep();
+        if (canSubmitCurrentStep(step)) checkCurrentStep();
         return;
       }
 
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (!step) return;
+
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        previousLessonStep();
+        return;
+      }
 
       if (['1', '2', '3', '4'].includes(e.key) && !step.answered) {
         const idx = Number(e.key) - 1;
