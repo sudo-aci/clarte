@@ -6,7 +6,7 @@
     "description": "Possessive adjectives (mon/ma/mes), reflexive daily-routine verbs (se lever, se coucher), and weather expressions.",
     "category": "Everyday",
     "cefr": "A1",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "source": "Clarté Curated Curriculum",
     "unitNumber": 7
   },
@@ -450,6 +450,290 @@
         "Drops the mandatory '-iss-' bridge.",
         "Unconjugated infinitive.",
         "Singular 'choisit' with plural 'ils'."
+      ],
+      "packId": "u07-a1-daily-reflexives"
+    },
+    {
+      "id": "u07-07",
+      "unitId": "u07-a1-daily-reflexives",
+      "cefr": "A1",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "mes parents · mon mari · ma femme · mes enfants",
+      "english": "my parents · my husband · my wife · my children",
+      "ipa": "/me pa.ʁɑ̃ mɔ̃ ma.ʁi ma fam me.z‿ɑ̃.fɑ̃/",
+      "speechText": "J'habite avec ma femme et nos deux enfants.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Surprise spelling: 'femme' (wife / woman) is pronounced /fam/ (rhymes with 'balm'), NOT */fɛm/! Mandatory liaison in 'mes‿enfants' (/me.zɑ̃.fɑ̃/).",
+      "grammarNote": "Core family vocabulary pairs naturally with possessives: 'mon père / ma mère / mes parents', 'mon mari / ma femme / mon partenaire', 'mon fils / ma fille / mes enfants'.",
+      "pitfall": "Watch pronunciation of 'mon fils' (my son): the 'l' is SILENT, and the final 's' IS pronounced -> /fis/ (like 'feess')!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Getting to Know a Colleague",
+          "lines": [
+            {
+              "speaker": "Claire",
+              "fr": "Tu as des frères et sœurs ?",
+              "en": "Do you have any siblings?"
+            },
+            {
+              "speaker": "Lucas",
+              "fr": "Oui, j'ai une sœur à Nantes, et mes parents habitent près de Lyon.",
+              "en": "Yes, I have a sister in Nantes, and my parents live near Lyon."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "My parents live near Lyon.",
+      "builderTokens": [
+        "Mes",
+        "parents",
+        "habitent",
+        "près",
+        "de",
+        "Lyon."
+      ],
+      "builderDistractors": [
+        "Mon",
+        "habite"
+      ],
+      "clozeSentence": "J'habite à Paris avec ___ femme et mes deux enfants.",
+      "clozeAnswer": "ma",
+      "clozeAccepted": [
+        "ma"
+      ],
+      "clozeHint": "Feminine singular possessive ('my') matching 'femme'.",
+      "quizPrompt": "How do you pronounce 'femme' (wife/woman) and 'fils' (son) in French?",
+      "quizOptions": [
+        "'femme' = /fam/, 'fils' = /fis/ (silent 'l', pronounced 's')",
+        "'femme' = /fɛm/, 'fils' = /fil/",
+        "'femme' = /fəm/, 'fils' = /fi/",
+        "Both end in silent consonants"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Two classic French spelling-vs-sound gems every A1 speaker masters early.",
+        "Over-reads the spelling literally.",
+        "Incorrect vowels and missing final /s/ in 'fils'.",
+        "'Fils' pronounces its final /s/."
+      ],
+      "packId": "u07-a1-daily-reflexives"
+    },
+    {
+      "id": "u07-08",
+      "unitId": "u07-a1-daily-reflexives",
+      "cefr": "A1",
+      "kind": "verb",
+      "category": "Everyday",
+      "french": "se coucher & s'habiller — Je me couche vers vingt-trois heures.",
+      "english": "to go to bed & to get dressed — I go to bed around 11 p.m.",
+      "ipa": "/sə ku.ʃe sa.bi.je ʒə mə kuʃ vɛʁ vɛ̃t.tʁwa.z‿œʁ/",
+      "speechText": "Je m'habille vite le matin et je me couche vers vingt-trois heures.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Silent 'h' in 's'habiller' triggers elision ('je m'habille' /ʒə ma.bij/, 'tu t'habilles', 'on s'habille').",
+      "grammarNote": "Reflexive verbs pair the subject with a mirror pronoun ('je me / tu te / on se / nous nous / vous vous / ils se'). Use 'vers' + time for 'around [time]' ('vers huit heures').",
+      "pitfall": "Never drop the reflexive pronoun: 'Je couche' without 'me' means 'I put someone else to bed'—say 'Je me couche'!",
+      "verbMini": {
+        "infinitive": "se coucher",
+        "gloss": "",
+        "tense": "Présent",
+        "forms": {
+          "je": "je me couche",
+          "tu": "tu te couches",
+          "il / on": "on se couche",
+          "nous": "nous nous couchons",
+          "vous": "vous vous couchez",
+          "ils / elles": "ils se couchent"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Weekday Routine",
+          "lines": [
+            {
+              "speaker": "Nina",
+              "fr": "Tu te couches tôt la semaine ?",
+              "en": "Do you go to bed early on weekdays?"
+            },
+            {
+              "speaker": "Sam",
+              "fr": "Oui, je me couche vers vingt-deux heures trente parce que je me lève tôt.",
+              "en": "Yes, I go to bed around 10:30 p.m. because I get up early."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I go to bed around 11 p.m.",
+      "builderTokens": [
+        "Je",
+        "me",
+        "couche",
+        "vers",
+        "vingt-trois",
+        "heures."
+      ],
+      "builderDistractors": [
+        "se",
+        "à"
+      ],
+      "clozeSentence": "Le matin, je ___ douche et je m'habille vite.",
+      "clozeAnswer": "me",
+      "clozeAccepted": [
+        "me"
+      ],
+      "clozeHint": "Reflexive pronoun paired with 'je' ('je ... douche').",
+      "quizPrompt": "How do you say 'We get dressed quickly' using casual 'on'?",
+      "quizOptions": [
+        "On s'habille vite.",
+        "On nous habille vite.",
+        "On habille vite.",
+        "On se habilles vite."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'On' takes reflexive 'se', which elides to 's'' before silent 'h' ('on s'habille').",
+        "'On' always uses 'se', not 'nous'.",
+        "Missing mandatory reflexive pronoun.",
+        "Missing elision and wrong '-es' ending."
+      ],
+      "packId": "u07-a1-daily-reflexives"
+    },
+    {
+      "id": "u07-09",
+      "unitId": "u07-a1-daily-reflexives",
+      "cefr": "A1",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "le matin · l'après-midi · le soir · tous les jours",
+      "english": "in the morning · in the afternoon · in the evening · every day",
+      "ipa": "/lə ma.tɛ̃ la.pʁɛ.mi.di lə swaʁ tu le ʒuʁ/",
+      "speechText": "Je cours le matin et je lis le soir, tous les jours.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Silent '-s' in 'tous' before a noun ('tous les jours' /tu le ʒuʁ/), silent '-s' in 'jours'.",
+      "grammarNote": "Never translate English 'in the morning' as '*dans le matin'—French uses ONLY the article: 'le matin' (in the morning / every morning), 'l'après-midi', 'le soir'. Pair with 'tous les jours' (every day) or 'toutes les semaines' (every week).",
+      "pitfall": "Remember 'tous' (masc. plural: 'tous les jours') vs. 'toutes' (fem. plural: 'toutes les semaines').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Study Habits",
+          "lines": [
+            {
+              "speaker": "Hugo",
+              "fr": "Quand est-ce que tu étudies le français ?",
+              "en": "When do you study French?"
+            },
+            {
+              "speaker": "Maya",
+              "fr": "Quinze minutes le matin, tous les jours !",
+              "en": "Fifteen minutes in the morning, every day!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I study French every day in the morning.",
+      "builderTokens": [
+        "J'étudie",
+        "le",
+        "français",
+        "tous",
+        "les",
+        "jours",
+        "le",
+        "matin."
+      ],
+      "builderDistractors": [
+        "dans",
+        "toutes"
+      ],
+      "clozeSentence": "Je pratique le français ___ les jours.",
+      "clozeAnswer": "tous",
+      "clozeAccepted": [
+        "tous"
+      ],
+      "clozeHint": "Masculine plural form of 'every / all' matching 'les jours'.",
+      "quizPrompt": "How do you say 'I drink tea in the morning'?",
+      "quizOptions": [
+        "Je bois du thé le matin.",
+        "Je bois du thé dans le matin.",
+        "Je bois du thé au matin.",
+        "Je bois du thé en matin."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "French uses bare 'le matin / l'après-midi / le soir' with NO preposition.",
+        "English calque of 'in the morning'.",
+        "Non-idiomatic in modern standard French.",
+        "Missing article and wrong preposition."
+      ],
+      "packId": "u07-a1-daily-reflexives"
+    },
+    {
+      "id": "u07-10",
+      "unitId": "u07-a1-daily-reflexives",
+      "cefr": "A1",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "un sac noir · une chemise bleue · un petit café",
+      "english": "a black bag · a blue shirt · a small coffee (adjective placement)",
+      "ipa": "/œ̃ sak nwaʁ yn ʃə.miz blø œ̃ pə.ti ka.fe/",
+      "speechText": "J'ai un sac noir, une chemise bleue et un petit café.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Noir / noire' and 'bleu / bleue' sound IDENTICAL in masculine and feminine, whereas 'blanc / blanche' (/blɑ̃/ vs /blɑ̃ʃ/) and 'vert / verte' (/vɛʁ/ vs /vɛʁt/) change sound!",
+      "grammarNote": "Core Babbel French rule: MOST adjectives (all colors, shapes, nationalities) go AFTER the noun ('un sac noir', 'une voiture française'). Only short BAGS adjectives (Beauty, Age, Goodness, Size: beau, nouveau, bon, petit, grand) go BEFORE the noun ('un petit café')!",
+      "pitfall": "Never say '*un noir sac' or '*une bleue chemise'—colors ALWAYS follow the noun in French!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Lost & Found at the Station",
+          "lines": [
+            {
+              "speaker": "Agent",
+              "fr": "Votre valise est comment ?",
+              "en": "What does your suitcase look like?"
+            },
+            {
+              "speaker": "Elena",
+              "fr": "C'est une grande valise bleue avec une étiquette rouge.",
+              "en": "It's a big blue suitcase with a red tag."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "A big blue suitcase.",
+      "builderTokens": [
+        "Une",
+        "grande",
+        "valise",
+        "bleue."
+      ],
+      "builderDistractors": [
+        "Un",
+        "bleu."
+      ],
+      "clozeSentence": "J'ai perdu ma veste ___, vous l'avez vue ?",
+      "clozeAnswer": "noire",
+      "clozeAccepted": [
+        "noire"
+      ],
+      "clozeHint": "Feminine form of 'noir' (black) agreeing with feminine 'ma veste'.",
+      "quizPrompt": "Which phrase puts BOTH size ('petit') and color ('vert') in the right French order around feminine 'la table'?",
+      "quizOptions": [
+        "une petite table verte",
+        "une verte petite table",
+        "une table petite verte",
+        "un petit table vert"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Size (BAGS) goes BEFORE ('petite'), color goes AFTER ('verte'), and both agree with feminine 'table'!",
+        "Colors never go before the noun.",
+        "'Petit/petite' goes before the noun.",
+        "Wrong gender on article and adjectives."
       ],
       "packId": "u07-a1-daily-reflexives"
     }

@@ -6,7 +6,7 @@
     "description": "Regular -er verbs (parler, habiter, travailler, chercher) and natural ways to ask questions in spoken French.",
     "category": "Everyday",
     "cefr": "A1",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "source": "Clarté Curated Curriculum",
     "unitNumber": 4
   },
@@ -433,6 +433,302 @@
         "English calque of 'listen *to*'.",
         "Invalid 'être + infinitive' calque.",
         "'Entendre' means 'to hear', not 'to listen to'."
+      ],
+      "packId": "u04-a1-present-questions"
+    },
+    {
+      "id": "u04-07",
+      "unitId": "u04-a1-present-questions",
+      "cefr": "A1",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "Qui ? · Quand ? · Pourquoi ? · Combien ?",
+      "english": "Who? · When? · Why? · How much / how many?",
+      "ipa": "/ki kɑ̃ puʁ.kwa kɔ̃.bjɛ̃/",
+      "speechText": "Qui, quand, pourquoi, combien ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Silent final '-d' in 'quand' (/kɑ̃/), except in liaison before a vowel ('quand‿est-ce que' -> /kɑ̃.tɛs.kə/ with a /t/ sound!).",
+      "grammarNote": "Drop any question word right before 'est-ce que' (or at the end of a casual spoken sentence: 'Tu arrives quand ?'). Pair 'Pourquoi ?' (Why?) with 'Parce que…' (Because…).",
+      "pitfall": "Don't mix up 'Pourquoi' (Why) and 'Parce que' (Because)—even though both start with 'p'!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Meeting a Friend",
+          "lines": [
+            {
+              "speaker": "Léo",
+              "fr": "Quand est-ce que le concert commence ?",
+              "en": "When does the concert start?"
+            },
+            {
+              "speaker": "Inès",
+              "fr": "À vingt heures ! Et combien coûte la place ?",
+              "en": "At 8 p.m.! And how much is the ticket?"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "When does the train leave?",
+      "builderTokens": [
+        "Quand",
+        "est-ce que",
+        "le",
+        "train",
+        "part",
+        "?"
+      ],
+      "builderDistractors": [
+        "Pourquoi",
+        "combien"
+      ],
+      "clozeSentence": "___ est-ce que tu apprends le français ? — Parce que j'adore voyager.",
+      "clozeAnswer": "Pourquoi",
+      "clozeAccepted": [
+        "Pourquoi"
+      ],
+      "clozeHint": "Question word meaning 'Why?' (paired with 'Parce que').",
+      "quizPrompt": "You want to ask a friend 'When are you arriving?' naturally in spoken French. Which works?",
+      "quizOptions": [
+        "Tu arrives quand ? / Quand est-ce que tu arrives ?",
+        "Combien est-ce que tu arrives ?",
+        "Parce que tu arrives ?",
+        "Qui tu arrives ?"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Both end-position 'quand' (casual) and 'Quand est-ce que' (standard) are 100% natural.",
+        "'Combien' means 'how much/many', not 'when'.",
+        "'Parce que' means 'because'.",
+        "'Qui' means 'who'."
+      ],
+      "packId": "u04-a1-present-questions"
+    },
+    {
+      "id": "u04-08",
+      "unitId": "u04-a1-present-questions",
+      "cefr": "A1",
+      "kind": "verb",
+      "category": "Everyday",
+      "french": "chercher & trouver — Je cherche la sortie.",
+      "english": "to look for & to find — I'm looking for the exit.",
+      "ipa": "/ʃɛʁ.ʃe tʁu.ve ʒə ʃɛʁʃ la sɔʁ.ti/",
+      "speechText": "Je cherche la sortie.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Regular -er pattern: 'cherche / cherches / cherchent' all sound identical (/ʃɛʁʃ/).",
+      "grammarNote": "'Chercher' ALREADY includes the word 'for'—never add 'pour'! Say 'Je cherche un hôtel' (I'm looking for a hotel) and 'Je trouve ça super' (I find that great).",
+      "pitfall": "Avoid English calque '*Je cherche pour la station'—just 'Je cherche la station'.",
+      "verbMini": {
+        "infinitive": "chercher",
+        "gloss": "",
+        "tense": "Présent",
+        "forms": {
+          "je": "je cherche",
+          "tu": "tu cherches",
+          "il / on": "on cherche",
+          "nous": "nous cherchons",
+          "vous": "vous cherchez",
+          "ils / elles": "ils cherchent"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Metro Station",
+          "lines": [
+            {
+              "speaker": "Sam",
+              "fr": "Bonjour, je cherche la sortie Rue de Rivoli.",
+              "en": "Hello, I'm looking for the Rue de Rivoli exit."
+            },
+            {
+              "speaker": "Passant",
+              "fr": "C'est juste là-bas, à gauche après les escaliers.",
+              "en": "It's right over there, on the left after the stairs."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I'm looking for the exit.",
+      "builderTokens": [
+        "Je",
+        "cherche",
+        "la",
+        "sortie."
+      ],
+      "builderDistractors": [
+        "pour",
+        "le"
+      ],
+      "clozeSentence": "Excusez-moi, je ___ la rue Victor Hugo.",
+      "clozeAnswer": "cherche",
+      "clozeAccepted": [
+        "cherche"
+      ],
+      "clozeHint": "'Je' form of regular -er verb 'chercher' (to look for).",
+      "quizPrompt": "How do you say 'We are looking for a good restaurant'?",
+      "quizOptions": [
+        "On cherche un bon restaurant.",
+        "On cherche pour un bon restaurant.",
+        "On sommes chercher un bon restaurant.",
+        "On cherchons un bon restaurant."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'On' takes 3rd-person singular 'cherche', and 'chercher' takes a direct object (no 'pour').",
+        "Never add 'pour' after 'chercher'.",
+        "French does not use 'être + infinitive' for '-ing'.",
+        "'On' uses '-e' ('on cherche'), not '-ons'."
+      ],
+      "packId": "u04-a1-present-questions"
+    },
+    {
+      "id": "u04-09",
+      "unitId": "u04-a1-present-questions",
+      "cefr": "A1",
+      "kind": "verb",
+      "category": "Everyday",
+      "french": "manger & acheter — On mange ensemble à midi ?",
+      "english": "to eat & to buy — Shall we eat together at noon?",
+      "ipa": "/mɑ̃.ʒe aʃ.te ɔ̃ mɑ̃ʒ ɑ̃.sɑ̃bl a mi.di/",
+      "speechText": "On mange ensemble à midi ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Silent middle 'e' in 'acheter' (/aʃ.te/), whereas 'j'achète' opens to /ʒa.ʃɛt/ because of the grave accent 'è'!",
+      "grammarNote": "Two tiny spelling rules to know for -er verbs: 'nous mangeons' keeps an 'e' before '-ons' to keep the soft /ʒ/ sound, and 'acheter' adds a grave accent on the boot forms ('j'achète, tu achètes, on achète, ils achètent').",
+      "pitfall": "Saying '*nous mangons' would sound like a hard 'g'—always write 'nous mangeons' (or simply say 'on mange'!).",
+      "verbMini": {
+        "infinitive": "acheter",
+        "gloss": "",
+        "tense": "Présent",
+        "forms": {
+          "je": "j'achète",
+          "tu": "tu achètes",
+          "il / on": "on achète",
+          "nous": "nous achetons",
+          "vous": "vous achetez",
+          "ils / elles": "ils achètent"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Office Lunchtime",
+          "lines": [
+            {
+              "speaker": "Julie",
+              "fr": "On mange ensemble à midi ? J'achète des sandwichs à la boulangerie.",
+              "en": "Shall we eat together at noon? I'm buying sandwiches at the bakery."
+            },
+            {
+              "speaker": "Marc",
+              "fr": "Avec plaisir ! Je te retrouve devant l'entrée.",
+              "en": "Gladly! I'll meet you in front of the entrance."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Shall we eat together at noon?",
+      "builderTokens": [
+        "On",
+        "mange",
+        "ensemble",
+        "à",
+        "midi",
+        "?"
+      ],
+      "builderDistractors": [
+        "mangeons",
+        "en"
+      ],
+      "clozeSentence": "J'___ toujours mon pain à la boulangerie du coin.",
+      "clozeAnswer": "achète",
+      "clozeAccepted": [
+        "achète"
+      ],
+      "clozeHint": "'Je' form of 'acheter' with a grave accent (è).",
+      "quizPrompt": "Which sentence spells the present tense of 'acheter' correctly?",
+      "quizOptions": [
+        "J'achète des fruits au marché le samedi.",
+        "Je achete des fruits au marché le samedi.",
+        "J'achètes des fruits au marché le samedi.",
+        "Nous achètons des fruits au marché."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Elides 'je -> j'' and adds the grave accent 'è' ('j'achète').",
+        "Missing both elision and grave accent.",
+        "'-es' is for 'tu', not 'je'.",
+        "'Nous' and 'vous' do NOT take the accent ('nous achetons')."
+      ],
+      "packId": "u04-a1-present-questions"
+    },
+    {
+      "id": "u04-10",
+      "unitId": "u04-a1-present-questions",
+      "cefr": "A1",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "toujours · souvent · parfois · ne … jamais",
+      "english": "always · often · sometimes · never (talking about habits)",
+      "ipa": "/tu.ʒuʁ su.vɑ̃ paʁ.fwa nə ʒa.mɛ/",
+      "speechText": "Je bois souvent du thé, mais je ne bois jamais de soda.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Silent final '-s' in 'toujours' (/tu.ʒuʁ/), 'parfois' (/paʁ.fwa/), and 'jamais' (/ʒa.mɛ/); silent '-t' in 'souvent' (/su.vɑ̃/).",
+      "grammarNote": "Frequency adverbs sit RIGHT AFTER the conjugated verb ('Je travaille souvent tard'). To say 'never', replace 'pas' with 'jamais' in the negation sandwich: 'Je ne bois jamais de café le soir.'",
+      "pitfall": "Never combine 'pas' AND 'jamais' (*Je ne bois pas jamais)—'jamais' replaces 'pas' completely!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Coffee Chat",
+          "lines": [
+            {
+              "speaker": "Claire",
+              "fr": "Tu prends souvent du café le soir ?",
+              "en": "Do you often have coffee in the evening?"
+            },
+            {
+              "speaker": "Hugo",
+              "fr": "Non, je ne bois jamais de café après seize heures !",
+              "en": "No, I never drink coffee after 4 p.m.!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I never drink coffee in the evening.",
+      "builderTokens": [
+        "Je",
+        "ne",
+        "bois",
+        "jamais",
+        "de",
+        "café",
+        "le",
+        "soir."
+      ],
+      "builderDistractors": [
+        "pas",
+        "du"
+      ],
+      "clozeSentence": "Je ne mange ___ de viande.",
+      "clozeAnswer": "jamais",
+      "clozeAccepted": [
+        "jamais"
+      ],
+      "clozeHint": "Word meaning 'never' that replaces 'pas' after the verb.",
+      "quizPrompt": "How do you say 'I never work on Sundays' in French?",
+      "quizOptions": [
+        "Je ne travaille jamais le dimanche.",
+        "Je ne jamais travaille le dimanche.",
+        "Je ne travaille pas jamais le dimanche.",
+        "Je toujours ne travaille pas dimanche."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Ne + verb + jamais' with 'le dimanche' for 'on Sundays'.",
+        "'Jamais' must follow the conjugated verb.",
+        "Never stack 'pas' and 'jamais' together.",
+        "Broken word order."
       ],
       "packId": "u04-a1-present-questions"
     }

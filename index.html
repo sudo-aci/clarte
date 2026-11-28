@@ -1727,10 +1727,290 @@
       text-align: center;
     }
 
+    /* ==================== PEDAGOGY & HABIT COMPONENTS ==================== */
+    .seg-tabs-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.28rem;
+      margin-top: 0.15rem;
+    }
+
+    .week-day {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      padding: 0.26rem 0.1rem;
+      border-radius: 8px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--faint);
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .week-day.is-today { border-color: var(--primary); color: var(--primary); }
+    .week-day.is-done {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .week-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .week-day.is-done .week-dot { background: var(--accent); }
+
+    .combo-pill {
+      padding: 0.2rem 0.58rem;
+      border-radius: var(--r-full);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+
+    .strength-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      vertical-align: middle;
+    }
+
+    .strength-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .strength-dot.filled { background: var(--success); }
+
+    /* Unit Bite-Sized Lesson Cards */
+    .lesson-parts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .lesson-part-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.95rem 1.05rem;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+      background: var(--card);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .lesson-part-card.is-next {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    /* Daily Quests Strip */
+    .quest-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .quest-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .quest-row.done {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+
+    /* Duolingo Matching Pairs Step */
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .match-tile {
+      width: 100%;
+      padding: 0.8rem 0.75rem;
+      border-radius: var(--r-md);
+      border: 1.5px solid var(--border-strong);
+      border-bottom-width: 3px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.3;
+      transition: all 0.14s ease;
+    }
+
+    .match-tile:hover:not(:disabled) { border-color: var(--primary); background: var(--subtle); }
+    .match-tile.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .match-tile.matched {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+      color: var(--success);
+      opacity: 0.72;
+    }
+    .match-tile.wrong {
+      border-color: var(--err);
+      background: var(--err-bg);
+      color: var(--err);
+      animation: gentleShake 0.3s ease;
+    }
+
+    /* Babbel Roleplay Dialogue Step */
+    .dialogue-stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .speech-bubble {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--r-lg);
+      background: var(--subtle);
+      border: 1px solid var(--border);
+    }
+
+    .speech-bubble-reply {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      border-style: dashed;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    /* Shadowing & Speaking Step */
+    .shadow-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .shadow-step {
+      padding: 0.7rem 0.5rem;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .shadow-step.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .shadow-step.done {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .mic-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: var(--r-full);
+      border: 1.5px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 700;
+      min-height: 48px;
+      transition: all 0.15s ease;
+    }
+
+    .mic-btn:hover:not(:disabled) { background: var(--accent); color: #FFFFFF; }
+    .mic-btn.listening {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 6px var(--accent-soft);
+    }
+
+    /* Grammar & Sounds Reference Cheat-Sheets */
+    .grammar-sheet-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 1.3rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+
+    .rule-item {
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--r-md);
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
     /* ==================== RESPONSIVE BREAKPOINTS ==================== */
     @media (min-width: 640px) {
       .drill-grid { grid-template-columns: repeat(2, 1fr); }
-      .guide-grid { grid-template-columns: repeat(2, 1fr); }
+      .guide-grid, .rule-grid { grid-template-columns: repeat(2, 1fr); }
+      .quest-list { grid-template-columns: repeat(3, 1fr); }
+      .lesson-parts-grid { grid-template-columns: repeat(2, 1fr); }
       .modal-backdrop { align-items: center; padding: 1.25rem; }
       .modal-sheet { border-radius: var(--r-xl); padding: 1.5rem; }
       .dock-actions { justify-content: flex-end; }
@@ -1787,6 +2067,7 @@
         <div class="progress-track">
           <div id="rail-xp-fill" class="progress-fill" style="width:0%;"></div>
         </div>
+        <div id="rail-week-strip" class="week-strip" aria-label="7-day study habit tracker"></div>
         <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);">
           <span>Mastered</span>
           <strong id="rail-mastered-label" style="color:var(--ink);">0 / 0</strong>
@@ -1850,12 +2131,13 @@
       <section id="view-review" class="container hidden">
         <div class="page-head">
           <h1 class="page-h1">Review &amp; Practice</h1>
-          <p class="page-sub">Strengthen what you've learned with quick spaced-repetition drills.</p>
+          <p class="page-sub">Build lasting French memory with spaced repetition, shadowing, and real dialogues.</p>
         </div>
         <div id="review-hero-slot"></div>
+        <div id="review-quests-slot"></div>
 
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.65rem;margin-bottom:0.65rem;">
-          <h2 style="font-size:1.05rem;font-weight:700;">Focused Drills</h2>
+          <h2 style="font-size:1.05rem;font-weight:700;">Skill Drills</h2>
         </div>
         <div class="chip-scroll" id="review-scope-chips" style="margin-bottom:0.9rem;" aria-label="Practice scope">
           <button type="button" data-action="set-review-scope" data-scope="unit" class="chip active">Active Unit</button>
@@ -1867,13 +2149,43 @@
         </div>
 
         <div class="drill-grid">
+          <button type="button" id="btn-drill-match" data-action="start-drill" data-mode="match" class="drill-card">
+            <span class="drill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg>
+            </span>
+            <span>
+              <span class="drill-title">Match Pairs</span>
+              <span class="drill-desc" style="display:block;">Fast French ↔ English chunk matching with audio</span>
+            </span>
+          </button>
+
+          <button type="button" id="btn-drill-shadow" data-action="start-drill" data-mode="shadow" class="drill-card">
+            <span class="drill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            </span>
+            <span>
+              <span class="drill-title">Shadow &amp; Speak</span>
+              <span class="drill-desc" style="display:block;">Slow → natural audio echo + voice check</span>
+            </span>
+          </button>
+
           <button type="button" id="btn-drill-builder" data-action="start-drill" data-mode="builder" class="drill-card">
             <span class="drill-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="7" height="5" rx="1.5"/><rect x="14" y="5" width="7" height="5" rx="1.5"/><rect x="3" y="14" width="11" height="5" rx="1.5"/><rect x="17" y="14" width="4" height="5" rx="1.5"/></svg>
             </span>
             <span>
               <span class="drill-title">Sentence Builder</span>
-              <span class="drill-desc" style="display:block;">Tap French word tiles in order from English</span>
+              <span class="drill-desc" style="display:block;">Assemble French word tiles in order</span>
+            </span>
+          </button>
+
+          <button type="button" id="btn-drill-dialogue" data-action="start-drill" data-mode="dialogue" class="drill-card">
+            <span class="drill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <span>
+              <span class="drill-title">Real-Life Dialogues</span>
+              <span class="drill-desc" style="display:block;">Respond inside authentic French conversations</span>
             </span>
           </button>
 
@@ -1896,29 +2208,20 @@
               <span class="drill-desc" style="display:block;">Articles, contractions, verbs &amp; accents</span>
             </span>
           </button>
-
-          <button type="button" id="btn-drill-quiz" data-action="start-drill" data-mode="quiz" class="drill-card">
-            <span class="drill-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </span>
-            <span>
-              <span class="drill-title">Real-Life Situations</span>
-              <span class="drill-desc" style="display:block;">Choose the natural French response</span>
-            </span>
-          </button>
         </div>
       </section>
 
-      <!-- VIEW 3: REFERENCE (PHRASEBOOK & VERB TABLES) -->
+      <!-- VIEW 3: REFERENCE (PHRASEBOOK, VERBS & GRAMMAR GUIDE) -->
       <section id="view-reference" class="container-wide hidden">
         <div class="page-head">
           <h1 class="page-h1">Reference</h1>
-          <p class="page-sub">Search your French phrasebook or check the 12 core verb tables.</p>
+          <p class="page-sub">Search phrases, drill the 12 core verbs, or review French grammar &amp; sound rules.</p>
         </div>
 
-        <div class="seg-tabs" style="margin-bottom:1.1rem;" role="tablist">
-          <button type="button" role="tab" aria-selected="true" id="tab-ref-cards" data-action="set-ref-tab" data-tab="cards" class="seg-tab active">Vocabulary &amp; Phrases</button>
-          <button type="button" role="tab" aria-selected="false" id="tab-ref-verbs" data-action="set-ref-tab" data-tab="verbs" class="seg-tab">Core Verbs (12)</button>
+        <div class="seg-tabs seg-tabs-3" style="margin-bottom:1.1rem;" role="tablist">
+          <button type="button" role="tab" aria-selected="true" id="tab-ref-cards" data-action="set-ref-tab" data-tab="cards" class="seg-tab active">Vocabulary</button>
+          <button type="button" role="tab" aria-selected="false" id="tab-ref-verbs" data-action="set-ref-tab" data-tab="verbs" class="seg-tab">Verbs (12)</button>
+          <button type="button" role="tab" aria-selected="false" id="tab-ref-grammar" data-action="set-ref-tab" data-tab="grammar" class="seg-tab">Grammar Guide</button>
         </div>
 
         <div id="ref-cards-panel">
@@ -1950,6 +2253,11 @@
           <div id="verb-selector-strip" class="chip-scroll" style="margin-bottom:1rem;"></div>
           <div id="verb-table-card" class="card"></div>
         </div>
+
+        <div id="ref-grammar-panel" class="hidden">
+          <div id="grammar-topic-strip" class="chip-scroll" style="margin-bottom:1rem;"></div>
+          <div id="grammar-sheet-slot"></div>
+        </div>
       </section>
     </main>
 
@@ -1980,6 +2288,7 @@
       <div class="lesson-progress-track" aria-label="Lesson progress">
         <div id="lesson-progress-fill" class="lesson-progress-fill" style="width:0%;"></div>
       </div>
+      <span id="lesson-combo-pill" class="combo-pill hidden"></span>
       <button type="button" id="btn-lesson-tip" data-action="open-lesson-tip" class="btn btn-sm hidden">Tip</button>
       <span id="lesson-step-counter" style="font-size:0.78rem;font-weight:700;color:var(--muted);min-width:34px;text-align:right;">1/8</span>
     </div>
@@ -2246,6 +2555,92 @@
           'Passé composé': ["j'ai fini", 'tu as fini', 'on a fini', 'nous avons fini', 'vous avez fini', 'ils ont fini'],
           'Imparfait': ['je finissais', 'tu finissais', 'on finissait', 'nous finissions', 'vous finissiez', 'ils finissaient']
         }
+      }
+    ];
+
+    // 5-level expanding Leitner / SM-2 intervals (hours)
+    const SRS_INTERVAL_HOURS = [0, 4, 24, 72, 168, 504];
+
+    // ==================== BABBEL-STYLE GRAMMAR & SOUND CHEAT-SHEETS ====================
+    const GRAMMAR_CHEATSHEETS = [
+      {
+        id: 'sounds',
+        label: 'Sounds & Silent Letters',
+        badge: 'A0 Foundation',
+        title: 'French Sound Rules & Silent Letters',
+        summary: 'French spelling looks tricky until you learn 4 reliable patterns that unlock 80% of pronunciation.',
+        rules: [
+          { title: 'The CaReFuL Rule', body: 'Final consonants are usually SILENT (-s, -t, -d, -x, -p, -z), EXCEPT C, R, F, L are often pronounced.', example: 'sac, bonjour, soif, hôtel', speak: 'sac, bonjour, soif, hôtel' },
+          { title: 'Silent Verb Endings', body: 'In regular -er verbs, -e, -es, and -ent are 100% silent: je parle, tu parles, ils parlent sound identical (/paʁl/).', example: 'je parle · ils parlent', speak: 'je parle, ils parlent' },
+          { title: 'Nasal Vowels (on / an / in)', body: 'When a vowel + n/m ends a syllable, let air flow through your nose without tapping the hard "n".', example: 'bon, croissant, matin, un', speak: 'bon, croissant, matin, un' },
+          { title: 'Mandatory Liaison', body: 'Link a normally silent final -s, -z, -x, or -n onto a following vowel for smooth French flow.', example: 'les‿amis · nous‿avons · un‿hôtel', speak: 'les amis, nous avons, un hôtel' }
+        ]
+      },
+      {
+        id: 'gender',
+        label: 'Gender & Articles',
+        badge: 'A0 Essential',
+        title: 'Noun Gender Shortcuts (le / la / l’)',
+        summary: 'Always learn every French noun together with un/une (and color-coded: blue = masc., coral = fem.). These endings predict gender ~85–95% of the time:',
+        rules: [
+          { title: 'Feminine Endings (la / une)', body: 'Almost always feminine: -tion / -sion (la station), -té (la liberté), -ie (la boulangerie), -ette (la baguette), -ure (la voiture).', example: 'une boulangerie · une réservation', speak: 'une boulangerie, une réservation' },
+          { title: 'Masculine Endings (le / un)', body: 'Almost always masculine: -ment (l’appartement), -age (le voyage), -eau (le bureau), -et (le billet), -isme (le tourisme).', example: 'un billet · un appartement', speak: 'un billet, un appartement' },
+          { title: 'Vowel & Mute-H Elision', body: 'Before a vowel or silent h, le and la both become l’ — memorize un/une so you still know the gender!', example: 'l’eau (une eau) · l’hôtel (un hôtel)', speak: "l'eau, une bouteille d'eau, l'hôtel, un hôtel" },
+          { title: 'Adjective Placement (BAGS)', body: 'Colors & nationalities go AFTER the noun (un sac noir). Only short Beauty/Age/Goodness/Size words go BEFORE (un petit café).', example: 'une petite table verte', speak: 'une petite table verte' }
+        ]
+      },
+      {
+        id: 'numbers',
+        label: 'Numbers & Time',
+        badge: 'A0–A1 Practical',
+        title: 'Numbers 0–100 & Telling Time',
+        summary: 'Essential numbers for cafés, prices, train platforms, phone numbers, and 24-hour French clocks.',
+        rules: [
+          { title: '1 to 10', body: 'un (1), deux (2), trois (3), quatre (4), cinq (5), six (6), sept (7), huit (8), neuf (9), dix (10).', example: 'un, deux, trois, quatre, cinq', speak: 'un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix' },
+          { title: '11 to 20', body: 'onze (11), douze (12), treize (13), quatorze (14), quinze (15), seize (16), dix-sept (17), dix-huit (18), dix-neuf (19), vingt (20).', example: 'douze, quinze, vingt', speak: 'onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf, vingt' },
+          { title: 'Tens (30–100)', body: 'trente (30), quarante (40), cinquante (50), soixante (60), soixante-dix (70 = 60+10), quatre-vingts (80 = 4×20), quatre-vingt-dix (90), cent (100).', example: 'trente, cinquante, quatre-vingts', speak: 'trente, quarante, cinquante, soixante, soixante-dix, quatre-vingts, quatre-vingt-dix, cent' },
+          { title: 'Clock Time in France', body: 'Schedules use 24-hour time (18h30 = dix-huit heures trente). Casual speech uses et quart (:15), et demie (:30), moins le quart (:45).', example: 'Il est huit heures et demie.', speak: 'Il est huit heures et demie. Le train part à dix-huit heures trente.' }
+        ]
+      },
+      {
+        id: 'questions',
+        label: 'Questions & Negation',
+        badge: 'A1 Structure',
+        title: 'Asking Questions & Saying No',
+        summary: 'You never need stiff textbook inversion to speak great A1 French—use these natural everyday formulas.',
+        rules: [
+          { title: 'Rising Intonation (Everyday)', body: 'Say a normal statement and lift your voice at the end: Tu habites ici ? Vous parlez anglais ?', example: 'Tu travailles demain ?', speak: 'Tu travailles demain ?' },
+          { title: 'Est-ce que / Qu’est-ce que', body: 'Place Est-ce que before any statement for a clean polite question, or drop a question word right before it.', example: 'Où est-ce que vous habitez ?', speak: 'Où est-ce que vous habitez ?' },
+          { title: 'Question Words', body: 'Qui (Who), Quoi (What), Où (Where), Quand (When), Pourquoi (Why → Parce que), Comment (How), Combien (How much/many).', example: 'Pourquoi ? Parce que j’adore Paris.', speak: "Pourquoi ? Parce que j'adore Paris." },
+          { title: 'Negation Sandwich', body: 'Wrap the verb with ne … pas (not), ne … jamais (never), or ne … plus (no more). After negation, un/une/du/de la collapse to de!', example: 'Je ne bois jamais de soda.', speak: 'Je ne bois jamais de soda.' }
+        ]
+      },
+      {
+        id: 'contractions',
+        label: 'Contractions & Travel',
+        badge: 'A1 Must-Know',
+        title: 'Mandatory Contractions & Prepositions',
+        summary: 'In French, certain preposition + article pairs MUST fuse together—and transport follows one easy rule.',
+        rules: [
+          { title: 'À + Article (to / at)', body: 'à + le → au (au bureau), à + les → aux (aux toilettes). Feminine à la and vowel à l’ stay separate!', example: 'Je vais au marché et à la gare.', speak: 'Je vais au marché et à la gare.' },
+          { title: 'De + Article (of / from)', body: 'de + le → du (près du métro), de + les → des (près des magasins). Use chez + person/profession (chez moi, chez le médecin).', example: 'C’est en face du métro.', speak: "C'est en face du métro." },
+          { title: 'Transport (en vs. à)', body: 'Inside a vehicle → en (en métro, en train, en bus, en voiture). Walking or on top → à (à pied, à vélo).', example: 'Cinq minutes à pied ou en métro.', speak: 'Cinq minutes à pied ou deux arrêts en métro.' },
+          { title: 'Days & Habits', body: 'No preposition for days! Samedi = this Saturday; Le samedi = every Saturday. Same for le matin (in the morning).', example: 'Le samedi, je vais au marché.', speak: 'Le samedi, je vais au marché.' }
+        ]
+      },
+      {
+        id: 'methods',
+        label: 'How to Learn Fast',
+        badge: 'Proven SLA Science',
+        title: '5 Proven Techniques Built Into Clarté',
+        summary: 'Clarté combines Babbel’s explicit grammar with Duolingo’s daily habit engine and evidence-based cognitive science:',
+        rules: [
+          { title: '1. Explicit Rule → Immediate Use', body: 'Understand the 15-second English grammar rule first (Babbel), then apply it immediately in active exercises instead of guessing blindly.', example: 'Grammar Snapshot → Sentence Builder', speak: 'Bonjour, je voudrais un café.' },
+          { title: '2. Expanding Spaced Repetition', body: 'Cards move across 5 memory levels (4h → 1d → 3d → 7d → 21d) so you review right before you forget—not too early, not too late.', example: 'Review tab → Daily Review', speak: "C'est combien, s'il vous plaît ?" },
+          { title: '3. Shadowing & Echo Speaking', body: 'Listen slow (0.72x) for liaison, listen at 1.0x for French melody, then speak aloud immediately to train your mouth muscles.', example: 'Review → Shadow & Speak', speak: 'Excusez-moi, pouvez-vous répéter plus lentement ?' },
+          { title: '4. Chunking & Dual Coding', body: 'Learn full practical chunks (J’ai besoin d’aide) paired with audio and gender colors rather than isolated word lists.', example: 'Match Pairs + Real-Life Dialogues', speak: "J'ai besoin d'aide, s'il vous plaît." },
+          { title: '5. Interleaving & Mistake Re-Queuing', body: 'Mixing listening, building, cloze typing, and dialogues strengthens flexible recall—and missed items automatically return before a lesson ends.', example: 'Bite-Sized Lessons + Daily Quests', speak: 'Je ne comprends pas, pouvez-vous répéter ?' }
+        ]
       }
     ];
 
@@ -2558,7 +2953,7 @@
       return `${raw.toLowerCase()} ${stripAccentsJs(raw).toLowerCase()}`;
     }
 
-    // ==================== LEARNER STATS (STREAK & DAILY XP) ====================
+    // ==================== LEARNER STATS (STREAK, HABITS & DAILY XP) ====================
     function sanitizeStats(raw, fallbackGoal = 50) {
       const today = localDateKey();
       const yesterday = yesterdayDateKey();
@@ -2574,19 +2969,30 @@
       const rawLastActive = typeof raw?.lastActiveDate === 'string' && dateRe.test(raw.lastActiveDate) ? raw.lastActiveDate : null;
 
       let todayXp = rawTodayDate === today ? toNonNegInt(raw?.todayXp) : 0;
+      let todayLessons = rawTodayDate === today ? toNonNegInt(raw?.todayLessons) : 0;
       let streakDays = toNonNegInt(raw?.streakDays);
       if (!rawLastActive || (rawLastActive !== today && rawLastActive !== yesterday)) {
         streakDays = 0;
       }
+
+      const rawDates = Array.isArray(raw?.activeDates) ? raw.activeDates : [];
+      const dateSet = new Set();
+      rawDates.forEach(d => {
+        if (typeof d === 'string' && dateRe.test(d)) dateSet.add(d);
+      });
+      if (rawLastActive && streakDays > 0) dateSet.add(rawLastActive);
+      const activeDates = Array.from(dateSet).sort().slice(-14);
 
       return {
         streakDays,
         lastActiveDate: rawLastActive,
         todayDate: today,
         todayXp,
+        todayLessons,
         totalXp: toNonNegInt(raw?.totalXp),
         dailyGoal,
-        lessonsCompleted: toNonNegInt(raw?.lessonsCompleted)
+        lessonsCompleted: toNonNegInt(raw?.lessonsCompleted),
+        activeDates
       };
     }
 
@@ -2606,7 +3012,7 @@
       } catch (_) {}
     }
 
-    function awardXp(amount) {
+    function awardXp(amount, countedAsLesson = false) {
       const gain = Math.max(0, Math.floor(Number(amount) || 0));
       if (gain <= 0) return;
       const today = localDateKey();
@@ -2614,13 +3020,22 @@
       if (st.todayDate !== today) {
         st.todayDate = today;
         st.todayXp = 0;
+        st.todayLessons = 0;
       }
       st.todayXp += gain;
       st.totalXp += gain;
+      if (countedAsLesson) {
+        st.todayLessons = (st.todayLessons || 0) + 1;
+        st.lessonsCompleted = (st.lessonsCompleted || 0) + 1;
+      }
       if (st.lastActiveDate !== today) {
         const yesterday = yesterdayDateKey();
         st.streakDays = st.lastActiveDate === yesterday ? (st.streakDays + 1) : 1;
         st.lastActiveDate = today;
+      }
+      if (!Array.isArray(st.activeDates)) st.activeDates = [];
+      if (!st.activeDates.includes(today)) {
+        st.activeDates = [...st.activeDates, today].sort().slice(-14);
       }
       saveLearnerStats();
       renderGlobalStats();
@@ -2651,7 +3066,8 @@
         page: 1,
         totalPages: 1,
         verbIdx: 0,
-        verbTense: 'Présent'
+        verbTense: 'Présent',
+        grammarIdx: 0
       },
 
       lesson: null
@@ -2702,6 +3118,7 @@
         cefr: packMeta.cefr || 'A1',
         unitNumber: packMeta.unitNumber || null,
         version: packMeta.version || '1.0.0',
+        sha256: packMeta.sha256 || '',
         itemCount: normalized.length,
         installedAt: new Date().toISOString()
       });
@@ -2778,6 +3195,16 @@
       }
     }
 
+    function deriveSrsLevel(progressRow) {
+      if (!progressRow) return 0;
+      if (typeof progressRow.srsLevel === 'number' && Number.isFinite(progressRow.srsLevel)) {
+        return Math.min(5, Math.max(0, Math.floor(progressRow.srsLevel)));
+      }
+      if (progressRow.status === 'mastered') return 4;
+      if (progressRow.status === 'practicing') return Math.max(1, Math.min(3, progressRow.streak || 1));
+      return 0;
+    }
+
     async function hydrateStateFromDB() {
       const [rawItems, progRows, packRows] = await Promise.all([
         ClarteDB.getAll('items'),
@@ -2799,9 +3226,11 @@
       const byId = new Map();
       appState.items = rawItems.map(item => {
         const p = appState.progressMap.get(item.id);
+        const srsLevel = deriveSrsLevel(p);
         const merged = {
           ...item,
           status: p ? p.status : 'new',
+          srsLevel,
           nextDueAt: p ? (p.nextDueAt || 0) : 0,
           streak: p ? (p.streak || 0) : 0,
           _search: buildSearchBlob(item)
@@ -2822,10 +3251,25 @@
       await ClarteDB.open();
       await refreshPackManifest(false);
       const existingPacks = await ClarteDB.getAll('packs');
-      if (existingPacks.length === 0 && appState.packManifest?.packs?.length) {
+      const existingById = new Map(existingPacks.map(p => [p.id, p]));
+
+      if (appState.packManifest?.packs?.length) {
         const defaults = appState.packManifest.packs.filter(p => p.default);
-        await Promise.all(defaults.map(p => installPackById(p.id, true)));
+        if (existingPacks.length === 0) {
+          await Promise.all(defaults.map(p => installPackById(p.id, true)));
+        } else {
+          // Silently upgrade any already-installed default pack when its manifest version or sha256 advances (never touches progress)
+          const toUpgrade = defaults.filter(mPack => {
+            const cur = existingById.get(mPack.id);
+            if (!cur) return false;
+            return cur.version !== mPack.version || (mPack.sha256 && cur.sha256 !== mPack.sha256);
+          });
+          if (toUpgrade.length) {
+            await Promise.all(toUpgrade.map(p => installPackById(p.id, true)));
+          }
+        }
       }
+
       await hydrateStateFromDB();
       if (appState.items.length === 0) {
         await installPackRecord({ id: 'fallback', name: 'Offline Starter', cefr: 'A0' }, EMERGENCY_FALLBACK_CARDS);
@@ -2833,14 +3277,19 @@
       }
     }
 
-    async function updateItemProgress(itemId, newStatus, streakDelta = 0) {
-      const prev = appState.progressMap.get(itemId) || { id: itemId, status: 'new', streak: 0 };
+    async function updateItemProgress(itemId, newStatus, streakDelta = 0, explicitSrsLevel = null) {
+      const prev = appState.progressMap.get(itemId) || { id: itemId, status: 'new', streak: 0, srsLevel: 0 };
       const streak = Math.max(0, (prev.streak || 0) + streakDelta);
+      const prevLevel = deriveSrsLevel(prev);
+      let srsLevel = explicitSrsLevel !== null
+        ? Math.min(5, Math.max(0, explicitSrsLevel))
+        : (newStatus === 'mastered' ? Math.max(4, prevLevel) : (newStatus === 'practicing' ? Math.max(1, Math.min(3, prevLevel || 1)) : 0));
       const now = Date.now();
-      const hours = newStatus === 'mastered' ? 168 : (newStatus === 'practicing' ? 24 : 0);
+      const hours = SRS_INTERVAL_HOURS[srsLevel] ?? 0;
       const record = {
         id: itemId,
         status: newStatus,
+        srsLevel,
         streak,
         updatedAt: new Date(now).toISOString(),
         nextDueAt: hours ? now + hours * 3600 * 1000 : 0
@@ -2850,6 +3299,7 @@
       const liveItem = appState.itemsById.get(itemId);
       if (liveItem) {
         liveItem.status = record.status;
+        liveItem.srsLevel = record.srsLevel;
         liveItem.streak = record.streak;
         liveItem.nextDueAt = record.nextDueAt;
       }
@@ -2861,13 +3311,49 @@
     async function recordExerciseOutcome(itemId, isCorrect) {
       const item = appState.itemsById.get(itemId);
       if (!item) return;
+      const curLevel = deriveSrsLevel(appState.progressMap.get(itemId));
       if (isCorrect) {
-        const nextStreak = (item.streak || 0) + 1;
-        const nextStatus = nextStreak >= 2 || item.status === 'practicing' ? 'mastered' : 'practicing';
-        await updateItemProgress(itemId, nextStatus, 1);
+        const nextLevel = Math.min(5, curLevel + 1);
+        const nextStatus = nextLevel >= 2 ? 'mastered' : 'practicing';
+        await updateItemProgress(itemId, nextStatus, 1, nextLevel);
       } else {
-        await updateItemProgress(itemId, 'practicing', -1);
+        const nextLevel = Math.max(1, curLevel - 1);
+        await updateItemProgress(itemId, 'practicing', -1, nextLevel);
       }
+    }
+
+    async function recordBatchExerciseOutcomes(itemIds, isCorrect) {
+      const uniqueIds = Array.from(new Set(itemIds || []));
+      const now = Date.now();
+      const records = [];
+      for (const itemId of uniqueIds) {
+        const liveItem = appState.itemsById.get(itemId);
+        if (!liveItem) continue;
+        const prev = appState.progressMap.get(itemId) || { id: itemId, status: 'new', streak: 0, srsLevel: 0 };
+        const curLevel = deriveSrsLevel(prev);
+        const nextLevel = isCorrect ? Math.min(5, curLevel + 1) : Math.max(1, curLevel - 1);
+        const nextStatus = isCorrect ? (nextLevel >= 2 ? 'mastered' : 'practicing') : 'practicing';
+        const streak = Math.max(0, (prev.streak || 0) + (isCorrect ? 1 : -1));
+        const hours = SRS_INTERVAL_HOURS[nextLevel] ?? 0;
+        const record = {
+          id: itemId,
+          status: nextStatus,
+          srsLevel: nextLevel,
+          streak,
+          updatedAt: new Date(now).toISOString(),
+          nextDueAt: hours ? now + hours * 3600 * 1000 : 0
+        };
+        appState.progressMap.set(itemId, record);
+        liveItem.status = record.status;
+        liveItem.srsLevel = record.srsLevel;
+        liveItem.streak = record.streak;
+        liveItem.nextDueAt = record.nextDueAt;
+        records.push(record);
+      }
+      if (!records.length) return;
+      renderGlobalStats();
+      await ClarteDB.putMany('progress', records);
+      await hydrateStateFromDB();
     }
 
     async function cycleItemStatus(itemId) {
@@ -2875,7 +3361,8 @@
       if (!item) return;
       const order = ['new', 'practicing', 'mastered'];
       const next = order[(order.indexOf(item.status) + 1) % order.length];
-      await updateItemProgress(itemId, next, next === 'mastered' ? 2 : 0);
+      const nextLevel = next === 'mastered' ? 4 : (next === 'practicing' ? 1 : 0);
+      await updateItemProgress(itemId, next, next === 'mastered' ? 2 : 0, nextLevel);
       renderAll();
       showToast(`Marked as ${next}`);
     }
@@ -2907,6 +3394,18 @@
       return appState.items.filter(i => i.unitId === unitId || i.packId === unitId);
     }
 
+    function getUnitLessonChunks(unitId) {
+      const cards = getUnitCards(unitId);
+      if (cards.length <= 8) {
+        return cards.length ? [{ index: 0, title: 'Lesson 1 · Core Lesson', cards }] : [];
+      }
+      const mid = Math.ceil(cards.length / 2);
+      return [
+        { index: 0, title: 'Lesson 1 · Foundations & Phrases', cards: cards.slice(0, mid) },
+        { index: 1, title: 'Lesson 2 · Real-Life Usage', cards: cards.slice(mid) }
+      ];
+    }
+
     function getDueItems() {
       const now = Date.now();
       return appState.items.filter(i =>
@@ -2933,7 +3432,7 @@
       const mastered = appState.items.filter(i => i.status === 'mastered').length;
       const total = appState.items.length;
       const dueCount = getDueItems().length;
-      const { streakDays, todayXp, dailyGoal } = appState.stats;
+      const { streakDays, todayXp, dailyGoal, activeDates } = appState.stats;
       const xpPct = Math.min(100, Math.round((todayXp / Math.max(1, dailyGoal)) * 100));
 
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
@@ -2945,6 +3444,29 @@
 
       const xpFill = document.getElementById('rail-xp-fill');
       if (xpFill) xpFill.style.width = `${xpPct}%`;
+
+      // 7-day habit calendar (Duolingo-style visual consistency tracker)
+      const weekEl = document.getElementById('rail-week-strip');
+      if (weekEl) {
+        const activeSet = new Set(Array.isArray(activeDates) ? activeDates : []);
+        const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+        const todayStr = localDateKey();
+        const cells = [];
+        for (let offset = 6; offset >= 0; offset--) {
+          const d = new Date();
+          d.setDate(d.getDate() - offset);
+          const key = localDateKey(d);
+          const isToday = key === todayStr;
+          const isDone = activeSet.has(key);
+          cells.push(`
+            <div class="week-day ${isDone ? 'is-done' : ''} ${isToday ? 'is-today' : ''}" title="${escapeAttr(key)}">
+              <span>${dayLetters[d.getDay()]}</span>
+              <span class="week-dot"></span>
+            </div>
+          `);
+        }
+        weekEl.innerHTML = cells.join('');
+      }
 
       const railBadge = document.getElementById('rail-due-badge');
       const mobDot = document.getElementById('mnav-due-dot');
@@ -2970,6 +3492,12 @@
       const cls = item.status === 'mastered' ? 'pill-mastered' : (item.status === 'practicing' ? 'pill-practicing' : '');
       const lbl = item.status === 'mastered' ? 'Mastered' : (item.status === 'practicing' ? 'Practicing' : 'New');
       return `<button type="button" data-action="cycle-status" data-id="${escapeAttr(item.id)}" class="pill ${cls}" title="Tap to change mastery status">${lbl}</button>`;
+    }
+
+    function strengthDotsHtml(item) {
+      const lvl = Math.min(5, Math.max(0, Number(item.srsLevel) || 0));
+      const dots = Array.from({ length: 5 }, (_, i) => `<span class="strength-dot ${i < lvl ? 'filled' : ''}"></span>`).join('');
+      return `<span class="strength-dots" title="Memory strength: level ${lvl} of 5" aria-label="Memory strength ${lvl} of 5">${dots}</span>`;
     }
 
     function renderAccordionItemHtml(item) {
@@ -3016,6 +3544,7 @@
               <button type="button" data-action="speak" data-speak="${escapeAttr(item.speechText)}" data-rate="0.72" class="audio-btn audio-btn-slow">Slow 0.72x</button>
               <span class="pill pill-cefr">${escapeHtml(item.cefr)}</span>
               ${genderPillHtml(item)}
+              ${strengthDotsHtml(item)}
               ${item.ipa ? `<span class="mono" style="font-size:0.76rem;color:var(--muted);">${escapeHtml(item.ipa)}</span>` : ''}
             </div>
             ${item.grammarNote ? `<div class="detail-note"><span class="label-caps">Grammar Note</span><p>${escapeHtml(item.grammarNote)}</p></div>` : ''}
@@ -3055,7 +3584,11 @@
       const recCards = rec ? getUnitCards(rec.id) : [];
       const recMastered = recCards.filter(c => c.status === 'mastered').length;
       const recPct = recCards.length ? Math.round((recMastered / recCards.length) * 100) : 0;
-      const ctaLabel = recMastered > 0 && recMastered < recCards.length ? 'Continue Lesson' : (recMastered === recCards.length && recCards.length ? 'Review Unit' : 'Start Lesson');
+      const chunks = rec ? getUnitLessonChunks(rec.id) : [];
+      const nextChunk = chunks.find(ch => ch.cards.some(c => c.status !== 'mastered')) || chunks[0];
+      const ctaLabel = chunks.length > 1 && nextChunk
+        ? (recMastered === recCards.length && recCards.length ? 'Review Unit' : `Start Lesson ${nextChunk.index + 1} of ${chunks.length}`)
+        : (recMastered > 0 && recMastered < recCards.length ? 'Continue Lesson' : (recMastered === recCards.length && recCards.length ? 'Review Unit' : 'Start Lesson'));
 
       if (rec) {
         heroSlot.innerHTML = `
@@ -3070,7 +3603,7 @@
               <span style="font-size:0.78rem;font-weight:700;white-space:nowrap;">${recMastered} / ${recCards.length} mastered</span>
             </div>
             <div class="hero-actions">
-              <button type="button" id="btn-hero-start-lesson" data-action="start-unit-lesson" data-unit="${escapeAttr(rec.id)}" class="btn btn-hero-main">${ctaLabel}</button>
+              <button type="button" id="btn-hero-start-lesson" data-action="start-unit-lesson" data-unit="${escapeAttr(rec.id)}" class="btn btn-hero-main">${escapeHtml(ctaLabel)}</button>
               <button type="button" data-action="open-unit" data-unit="${escapeAttr(rec.id)}" class="btn btn-hero-sub">Unit Guide</button>
             </div>
           </div>
@@ -3157,6 +3690,7 @@
       const unit = getUnitById(appState.selectedUnitId);
       if (!unit) return;
       const cards = getUnitCards(unit.id);
+      const chunks = getUnitLessonChunks(unit.id);
       const mastered = cards.filter(c => c.status === 'mastered').length;
       const pct = cards.length ? Math.round((mastered / cards.length) * 100) : 0;
 
@@ -3166,6 +3700,31 @@
           <span style="color:var(--primary);display:inline-flex;">${SVG.speaker}</span>
         </button>
       `).join('');
+
+      const firstIncompleteIdx = chunks.findIndex(ch => ch.cards.some(c => c.status !== 'mastered'));
+      const lessonPartsHtml = chunks.length > 1 ? `
+        <div style="margin-bottom:0.65rem;">
+          <h2 style="font-size:1.05rem;font-weight:700;">Bite-Sized Lessons (${chunks.length})</h2>
+        </div>
+        <div class="lesson-parts-grid">
+          ${chunks.map(ch => {
+            const chMastered = ch.cards.filter(c => c.status === 'mastered').length;
+            const chDone = ch.cards.length > 0 && chMastered === ch.cards.length;
+            const isNext = ch.index === (firstIncompleteIdx >= 0 ? firstIncompleteIdx : 0);
+            return `
+              <div class="lesson-part-card ${isNext && !chDone ? 'is-next' : ''}">
+                <div style="min-width:0;">
+                  <div style="font-size:0.92rem;font-weight:700;">${escapeHtml(ch.title)}</div>
+                  <div style="font-size:0.78rem;color:var(--muted);margin-top:0.15rem;">${chMastered} / ${ch.cards.length} mastered · Grammar + Recall + Dialogue</div>
+                </div>
+                <button type="button" data-action="start-unit-chunk" data-unit="${escapeAttr(unit.id)}" data-chunk="${ch.index}" class="btn btn-sm ${isNext ? 'btn-primary' : ''}">
+                  ${chDone ? 'Replay' : 'Start'}
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : '';
 
       slot.innerHTML = `
         <div class="unit-hero-card">
@@ -3187,10 +3746,12 @@
           </div>
         </div>
 
+        ${lessonPartsHtml}
+
         <div class="guide-card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
             <div>
-              <span class="label-caps" style="color:var(--primary);margin-bottom:0.1rem;">Unit Guidebook</span>
+              <span class="label-caps" style="color:var(--primary);margin-bottom:0.1rem;">Babbel-Style Unit Guidebook</span>
               <h2 style="font-size:1.05rem;font-weight:700;">Grammar &amp; Sound Essentials</h2>
             </div>
           </div>
@@ -3221,22 +3782,23 @@
     // ==================== VIEW 2: REVIEW HUB RENDERER ====================
     function renderReviewView() {
       const heroSlot = document.getElementById('review-hero-slot');
+      const questsSlot = document.getElementById('review-quests-slot');
       if (!heroSlot) return;
 
       const due = getDueItems();
       const masteredCount = appState.items.filter(i => i.status === 'mastered').length;
       const headline = due.length > 0
-        ? `${due.length} card${due.length === 1 ? '' : 's'} ready for review`
+        ? `${due.length} card${due.length === 1 ? '' : 's'} due for spaced review`
         : 'All caught up — try a quick refresher';
       const sub = due.length > 0
-        ? 'Mixes listening, sentence building, and grammar cloze for your due items.'
+        ? '5-level Leitner review mixing match pairs, listening, sentence building, and dialogues.'
         : `You've mastered ${masteredCount} of ${appState.items.length} cards. Run a quick mixed session to stay sharp.`;
 
       heroSlot.innerHTML = `
         <div class="review-hero">
           <div class="review-hero-top">
             <div>
-              <span class="label-caps" style="color:var(--primary);">Smart Spaced Repetition</span>
+              <span class="label-caps" style="color:var(--primary);">5-Level Spaced Repetition</span>
               <h2 class="serif" style="font-size:1.45rem;font-weight:500;line-height:1.2;">${escapeHtml(headline)}</h2>
               <p style="font-size:0.86rem;color:var(--muted);margin-top:0.3rem;">${escapeHtml(sub)}</p>
             </div>
@@ -3246,6 +3808,29 @@
         </div>
       `;
 
+      if (questsSlot) {
+        const { todayXp, dailyGoal, todayLessons } = appState.stats;
+        const quests = [
+          { title: 'Daily XP Goal', sub: `${Math.min(todayXp, dailyGoal)} / ${dailyGoal} XP`, done: todayXp >= dailyGoal },
+          { title: 'Finish 1 Lesson', sub: `${Math.min(todayLessons || 0, 1)} / 1 today`, done: (todayLessons || 0) >= 1 },
+          { title: 'Clear Due Queue', sub: due.length > 0 ? `${due.length} due` : (masteredCount > 0 ? 'All clear' : 'Complete a lesson first'), done: due.length === 0 && masteredCount > 0 }
+        ];
+        questsSlot.innerHTML = `
+          <div style="margin-bottom:0.55rem;"><h2 style="font-size:1.05rem;font-weight:700;">Today's Habits</h2></div>
+          <div class="quest-list">
+            ${quests.map(q => `
+              <div class="quest-row ${q.done ? 'done' : ''}">
+                <div>
+                  <div style="font-size:0.86rem;font-weight:700;">${escapeHtml(q.title)}</div>
+                  <div style="font-size:0.75rem;color:var(--muted);">${escapeHtml(q.sub)}</div>
+                </div>
+                <span class="pill ${q.done ? 'pill-mastered' : ''}">${q.done ? 'Done' : 'Open'}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
       document.querySelectorAll('[data-action="set-review-scope"]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.scope === appState.reviewScope);
       });
@@ -3253,18 +3838,20 @@
 
     // ==================== VIEW 3: REFERENCE RENDERER ====================
     function renderReferenceView() {
-      const isVerbs = appState.ref.tab === 'verbs';
+      const tab = appState.ref.tab;
       const tabCards = document.getElementById('tab-ref-cards');
       const tabVerbs = document.getElementById('tab-ref-verbs');
-      if (tabCards) { tabCards.classList.toggle('active', !isVerbs); tabCards.setAttribute('aria-selected', !isVerbs ? 'true' : 'false'); }
-      if (tabVerbs) { tabVerbs.classList.toggle('active', isVerbs); tabVerbs.setAttribute('aria-selected', isVerbs ? 'true' : 'false'); }
-      document.getElementById('ref-cards-panel')?.classList.toggle('hidden', isVerbs);
-      document.getElementById('ref-verbs-panel')?.classList.toggle('hidden', !isVerbs);
+      const tabGrammar = document.getElementById('tab-ref-grammar');
+      if (tabCards) { tabCards.classList.toggle('active', tab === 'cards'); tabCards.setAttribute('aria-selected', tab === 'cards' ? 'true' : 'false'); }
+      if (tabVerbs) { tabVerbs.classList.toggle('active', tab === 'verbs'); tabVerbs.setAttribute('aria-selected', tab === 'verbs' ? 'true' : 'false'); }
+      if (tabGrammar) { tabGrammar.classList.toggle('active', tab === 'grammar'); tabGrammar.setAttribute('aria-selected', tab === 'grammar' ? 'true' : 'false'); }
 
-      if (isVerbs) {
-        renderVerbTables();
-        return;
-      }
+      document.getElementById('ref-cards-panel')?.classList.toggle('hidden', tab !== 'cards');
+      document.getElementById('ref-verbs-panel')?.classList.toggle('hidden', tab !== 'verbs');
+      document.getElementById('ref-grammar-panel')?.classList.toggle('hidden', tab !== 'grammar');
+
+      if (tab === 'verbs') { renderVerbTables(); return; }
+      if (tab === 'grammar') { renderGrammarReference(); return; }
 
       document.querySelectorAll('[data-action="set-ref-filter"]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.filter === appState.ref.filter);
@@ -3308,6 +3895,42 @@
           </div>
         ` : '';
       }
+    }
+
+    function renderGrammarReference() {
+      const strip = document.getElementById('grammar-topic-strip');
+      const slot = document.getElementById('grammar-sheet-slot');
+      if (!strip || !slot) return;
+
+      const idx = Math.min(GRAMMAR_CHEATSHEETS.length - 1, Math.max(0, appState.ref.grammarIdx || 0));
+      strip.innerHTML = GRAMMAR_CHEATSHEETS.map((s, i) => `
+        <button type="button" data-action="set-grammar-topic" data-idx="${i}" class="chip ${i === idx ? 'active' : ''}">
+          ${escapeHtml(s.label)}
+        </button>
+      `).join('');
+
+      const sheet = GRAMMAR_CHEATSHEETS[idx];
+      slot.innerHTML = `
+        <div class="grammar-sheet-card">
+          <div>
+            <span class="pill pill-cefr" style="margin-bottom:0.4rem;">${escapeHtml(sheet.badge)}</span>
+            <h2 class="serif" style="font-size:1.55rem;font-weight:500;">${escapeHtml(sheet.title)}</h2>
+            <p style="font-size:0.88rem;color:var(--muted);margin-top:0.25rem;">${escapeHtml(sheet.summary)}</p>
+          </div>
+          <div class="rule-grid">
+            ${sheet.rules.map(r => `
+              <div class="rule-item">
+                <div>
+                  <strong style="font-size:0.9rem;color:var(--ink);">${escapeHtml(r.title)}</strong>
+                  <p style="font-size:0.83rem;color:var(--ink-soft);margin-top:0.25rem;line-height:1.48;">${escapeHtml(r.body)}</p>
+                  <div style="font-size:0.8rem;font-weight:600;color:var(--primary);margin-top:0.4rem;">${escapeHtml(r.example)}</div>
+                </div>
+                <button type="button" data-action="speak" data-speak="${escapeAttr(r.speak)}" data-rate="0.92" class="audio-btn" style="width:36px;height:36px;" aria-label="Listen to ${escapeAttr(r.title)}">${SVG.speaker}</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
     }
 
     function renderVerbTables() {
@@ -3360,11 +3983,37 @@
       `;
     }
 
-    // ==================== BABBEL + DUOLINGO LESSON ENGINE ====================
+    // ==================== BABBEL + DUOLINGO + SLA LESSON ENGINE ====================
+    let autoAudioTimer = null;
+    let matchFlashTimer = null;
+    let activeRecognition = null;
+
+    function stopActiveRecognition() {
+      if (activeRecognition) {
+        try { activeRecognition.abort(); } catch (_) {}
+        activeRecognition = null;
+      }
+    }
+
+    function shortFrenchLabel(item) {
+      const raw = (item.kind === 'noun' && item.articlePair) ? item.articlePair : item.french;
+      return raw.split('·')[0].split('—')[0].trim();
+    }
+
+    function shortEnglishLabel(item) {
+      return item.english
+        .replace(/\s*\([^)]*\)\s*/g, ' ')
+        .split('·')[0]
+        .replace(/\s+([.,!?;:])/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     function createStep(type, item, extra = {}) {
       const step = {
         type,
         item,
+        unit: extra.unit || null,
         isRetry: Boolean(extra.isRetry),
         answered: false,
         feedback: null,
@@ -3377,7 +4026,29 @@
         earSubmode: 'match',
         earChoices: [],
         showDialogue: false,
-        flipped: false
+        showPartnerEn: false,
+        flipped: false,
+        // Match pairs state
+        matchLeft: [],
+        matchRight: [],
+        matchedIds: [],
+        selectedLeftId: null,
+        selectedRightId: null,
+        wrongPair: null,
+        matchMistakes: 0,
+        // Dialogue roleplay state
+        dialogueContext: '',
+        partnerSpeaker: '',
+        partnerFr: '',
+        partnerEn: '',
+        replySpeaker: '',
+        dialogueChoices: [],
+        dialogueCorrectIdx: 0,
+        // Shadowing & speaking state
+        heardSlow: false,
+        heardFast: false,
+        isListening: false,
+        heardTranscript: ''
       };
 
       if (type === 'builder') {
@@ -3388,14 +4059,48 @@
       } else if (type === 'ear') {
         const distractors = shuffleArray(appState.items.filter(x => x.id !== item.id)).slice(0, 3);
         step.earChoices = shuffleArray([item, ...distractors]);
+      } else if (type === 'match') {
+        const pairItems = (extra.pairs && extra.pairs.length >= 2) ? extra.pairs.slice(0, 4) : [item];
+        step.matchLeft = shuffleArray(pairItems.map(p => ({ id: p.id, label: shortFrenchLabel(p), speak: p.speechText, gender: p.gender })));
+        step.matchRight = shuffleArray(pairItems.map(p => ({ id: p.id, label: shortEnglishLabel(p) })));
+      } else if (type === 'dialogue') {
+        const dlg = item.dialogues?.[0];
+        const lines = dlg?.lines || [];
+        if (lines.length >= 2) {
+          step.dialogueContext = dlg.context || 'In France';
+          step.partnerSpeaker = lines[0].speaker || 'Camille';
+          step.partnerFr = lines[0].fr || item.speechText;
+          step.partnerEn = lines[0].en || item.english;
+          step.replySpeaker = lines[1].speaker || 'You';
+          const correctFr = lines[1].fr;
+          const correctEn = lines[1].en || '';
+          const distractorPool = [];
+          shuffleArray(appState.items.filter(x => x.id !== item.id)).forEach(other => {
+            const altLine = other.dialogues?.[0]?.lines?.[1]?.fr || other.speechText;
+            if (altLine && altLine !== correctFr && !distractorPool.includes(altLine) && distractorPool.length < 3) {
+              distractorPool.push(altLine);
+            }
+          });
+          const rawChoices = [
+            { fr: correctFr, en: correctEn, isCorrect: true },
+            ...distractorPool.slice(0, 3).map(fr => ({ fr, en: '', isCorrect: false }))
+          ];
+          const shuffled = shuffleArray(rawChoices);
+          step.dialogueChoices = shuffled;
+          step.dialogueCorrectIdx = shuffled.findIndex(c => c.isCorrect);
+        } else {
+          // Graceful fallback to situational quiz if card has a 1-line dialogue
+          step.type = 'quiz';
+          step.quizOrder = shuffleArray([0, 1, 2, 3]);
+        }
       }
       return step;
     }
 
-    function startUnitLesson(unitId) {
+    function startUnitLesson(unitId, chunkIdx = null) {
       const unit = getUnitById(unitId);
-      const cards = getUnitCards(unitId);
-      if (!cards.length) {
+      const chunks = getUnitLessonChunks(unitId);
+      if (!chunks.length) {
         showToast('No cards installed for this unit yet.');
         return;
       }
@@ -3403,31 +4108,57 @@
       appState.activeUnitId = unitId;
       localStorage.setItem(STORAGE_KEYS.ACTIVE_UNIT, unitId);
 
-      // Prioritize unmastered items (Babbel/Duolingo progression)
-      const unmastered = cards.filter(c => c.status !== 'mastered');
-      const selected = (unmastered.length ? unmastered : cards).slice(0, 5);
+      const resolvedIdx = typeof chunkIdx === 'number' && chunks[chunkIdx]
+        ? chunkIdx
+        : Math.max(0, chunks.findIndex(ch => ch.cards.some(c => c.status !== 'mastered')));
+      const chunk = chunks[resolvedIdx] || chunks[0];
+      const selected = chunk.cards;
       const steps = [];
 
-      // Phase 1: Teach up to 3 brand-new cards before quizzing them
-      const newOnes = selected.filter(c => c.status === 'new').slice(0, 3);
+      // Step 0: Babbel explicit 15-second grammar & sound rule before practice
+      if (unit) {
+        steps.push(createStep('grammar', selected[0], { unit }));
+      }
+
+      // Phase 1: Introduce up to 2 brand-new phrases/nouns
+      const newOnes = selected.filter(c => c.status === 'new').slice(0, 2);
       newOnes.forEach(c => steps.push(createStep('teach', c)));
 
-      // Phase 2: Mixed active recall across selected items
-      const modeRotation = ['quiz', 'builder', 'ear', 'cloze'];
+      // Phase 2: Duolingo dual-coding Matching Pairs (audio + text)
+      const matchPool = selected.length >= 4
+        ? selected.slice(0, 4)
+        : [...selected, ...shuffleArray(appState.items.filter(x => !selected.some(s => s.id === x.id)))].slice(0, 4);
+      if (matchPool.length >= 3) {
+        steps.push(createStep('match', selected[0], { pairs: matchPool }));
+      }
+
+      // Phase 3: Mixed active recall across the lesson chunk
+      const modeRotation = ['builder', 'ear', 'cloze', 'quiz'];
       selected.forEach((c, i) => {
         steps.push(createStep(modeRotation[i % modeRotation.length], c));
       });
-      // Add 2 reinforcement steps in complementary modes
-      selected.slice(0, Math.min(2, selected.length)).forEach((c, i) => {
-        steps.push(createStep(modeRotation[(i + 2) % modeRotation.length], c));
-      });
 
+      // Phase 4: Shadowing & Echo Speaking (slow -> natural -> speak aloud)
+      const tailCards = selected.slice(4);
+      const shadowCard = tailCards[0] || selected[Math.min(1, selected.length - 1)] || selected[0];
+      if (shadowCard) {
+        steps.push(createStep('shadow', shadowCard));
+      }
+
+      // Phase 5: Babbel Real-Life Dialogue Roleplay to close the lesson
+      const dlgCandidates = [...tailCards.slice(1), ...selected.slice().reverse()];
+      const dlgCard = dlgCandidates.find(c => c && (c.dialogues?.[0]?.lines?.length || 0) >= 2) || selected[0];
+      if (dlgCard) {
+        steps.push(createStep('dialogue', dlgCard));
+      }
+
+      const titleSuffix = chunks.length > 1 ? ` · Lesson ${chunk.index + 1}` : '';
       openLessonSession({
         kind: 'unit',
-        title: cleanUnitTitle(unit?.name || 'French Lesson'),
+        title: `${cleanUnitTitle(unit?.name || 'French Lesson')}${titleSuffix}`,
         unitId,
         steps,
-        replayFn: () => startUnitLesson(unitId)
+        replayFn: () => startUnitLesson(unitId, resolvedIdx)
       });
     }
 
@@ -3460,18 +4191,21 @@
         return;
       }
 
-      const modes = ['builder', 'ear', 'quiz', 'cloze'];
-      const steps = unique.map((c, idx) => createStep(modes[idx % modes.length], c));
+      const steps = [];
+      if (unique.length >= 4) {
+        steps.push(createStep('match', unique[0], { pairs: unique.slice(0, 4) }));
+      }
+      const modes = ['builder', 'ear', 'cloze', 'dialogue', 'shadow', 'quiz'];
+      unique.forEach((c, idx) => steps.push(createStep(modes[idx % modes.length], c)));
+
       openLessonSession({
         kind: 'review',
-        title: 'Daily Review',
+        title: 'Daily Spaced Review',
         unitId: null,
         steps,
         replayFn: () => startDailyReview()
       });
     }
-
-    let autoAudioTimer = null;
 
     function startFocusedDrill(mode) {
       const scope = appState.reviewScope;
@@ -3488,16 +4222,44 @@
       else pool = appState.items.slice();
 
       if (!pool.length) pool = appState.items.slice();
-      const picked = shuffleArray(pool).slice(0, 6);
-      if (!picked.length) {
+      const shuffled = shuffleArray(pool);
+      if (!shuffled.length) {
         showToast('No cards available in this scope.');
         return;
       }
 
-      const steps = picked.map(c => createStep(mode, c));
+      let steps = [];
+      if (mode === 'match') {
+        const rounds = Math.max(1, Math.min(3, Math.ceil(shuffled.length / 4)));
+        for (let r = 0; r < rounds; r++) {
+          let batch = shuffled.slice(r * 4, r * 4 + 4);
+          if (batch.length < 3) {
+            batch = [...batch, ...shuffleArray(appState.items.filter(x => !batch.some(b => b.id === x.id)))].slice(0, 4);
+          }
+          if (batch.length >= 2) steps.push(createStep('match', batch[0], { pairs: batch }));
+        }
+      } else {
+        steps = shuffled.slice(0, 6).map(c => createStep(mode, c));
+      }
+
+      if (!steps.length) {
+        showToast('Need at least 2 cards installed for this drill.');
+        return;
+      }
+
+      const titles = {
+        match: 'Match Pairs',
+        shadow: 'Shadow & Speak',
+        builder: 'Sentence Builder',
+        dialogue: 'Real-Life Dialogues',
+        ear: 'Listening Lab',
+        cloze: 'Fill in the Blank',
+        quiz: 'Real-Life Situations'
+      };
+
       openLessonSession({
         kind: 'drill',
-        title: mode === 'builder' ? 'Sentence Builder' : mode === 'ear' ? 'Listening Lab' : mode === 'cloze' ? 'Fill in the Blank' : 'Situations',
+        title: titles[mode] || 'Practice Drill',
         unitId: scope === 'unit' ? appState.activeUnitId : null,
         steps,
         replayFn: () => startFocusedDrill(mode)
@@ -3506,6 +4268,8 @@
 
     function openLessonSession(cfg) {
       clearTimeout(autoAudioTimer);
+      clearTimeout(matchFlashTimer);
+      stopActiveRecognition();
       appState.lesson = {
         ...cfg,
         index: 0,
@@ -3513,6 +4277,7 @@
         initialTotal: cfg.steps.length,
         gradedAttempts: 0,
         gradedCorrect: 0,
+        combo: 0,
         xpEarned: 0,
         finished: false
       };
@@ -3524,6 +4289,8 @@
 
     function closeLesson() {
       clearTimeout(autoAudioTimer);
+      clearTimeout(matchFlashTimer);
+      stopActiveRecognition();
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       appState.lesson = null;
       document.body.classList.remove('overlay-open');
@@ -3541,11 +4308,12 @@
       clearTimeout(autoAudioTimer);
       const step = currentLessonStep();
       if (!step) return;
-      if (step.type === 'ear' || step.type === 'teach') {
+      if (step.type === 'ear' || step.type === 'teach' || step.type === 'dialogue') {
         const expectedStep = step;
+        const textToSpeak = step.type === 'dialogue' ? step.partnerFr : step.item.speechText;
         autoAudioTimer = setTimeout(() => {
           if (currentLessonStep() === expectedStep) {
-            speakFrench(expectedStep.item.speechText, 1.0, true);
+            speakFrench(textToSpeak, 1.0, true);
           }
         }, 180);
       }
@@ -3553,14 +4321,169 @@
 
     function canSubmitCurrentStep(step) {
       if (!step) return false;
-      if (step.type === 'teach') return true;
+      if (step.type === 'teach' || step.type === 'grammar') return true;
       if (step.type === 'builder') return step.builderPicked.length > 0;
-      if (step.type === 'quiz') return step.selectedIdx !== null;
+      if (step.type === 'quiz' || step.type === 'dialogue') return step.selectedIdx !== null;
       if (step.type === 'ear') {
         return step.earSubmode === 'dictation' ? step.typedValue.trim().length > 0 : step.selectedId !== null;
       }
       if (step.type === 'cloze') return step.typedValue.trim().length > 0;
       return false;
+    }
+
+    function handleMatchPick(side, id) {
+      const L = appState.lesson;
+      const step = currentLessonStep();
+      if (!L || !step || step.type !== 'match' || step.answered) return;
+      if (step.matchedIds.includes(id)) return;
+
+      clearTimeout(matchFlashTimer);
+      step.wrongPair = null;
+
+      if (side === 'left') {
+        step.selectedLeftId = step.selectedLeftId === id ? null : id;
+        const tile = step.matchLeft.find(t => t.id === id);
+        if (tile && step.selectedLeftId) speakFrench(tile.speak, 1.0, true);
+      } else {
+        step.selectedRightId = step.selectedRightId === id ? null : id;
+      }
+
+      if (step.selectedLeftId && step.selectedRightId) {
+        if (step.selectedLeftId === step.selectedRightId) {
+          const matchedId = step.selectedLeftId;
+          step.matchedIds.push(matchedId);
+          step.selectedLeftId = null;
+          step.selectedRightId = null;
+
+          if (step.matchedIds.length >= step.matchLeft.length) {
+            step.answered = true;
+            L.gradedAttempts++;
+            L.gradedCorrect++;
+            const cleanSweep = step.matchMistakes === 0;
+            if (cleanSweep) L.combo++;
+            const bonus = L.combo > 0 && L.combo % 3 === 0 ? 5 : 0;
+            L.xpEarned += 10 + bonus;
+            step.feedback = {
+              state: 'ok',
+              title: cleanSweep ? 'Perfect match!' : 'All pairs matched!',
+              text: bonus ? `Combo bonus (+${bonus} XP)! Audio + meaning pairing builds fast recall.` : 'Audio + meaning pairing strengthens direct French recognition.'
+            };
+            recordBatchExerciseOutcomes(step.matchedIds, true);
+          }
+          renderLesson();
+        } else {
+          step.matchMistakes++;
+          L.combo = 0;
+          step.wrongPair = { left: step.selectedLeftId, right: step.selectedRightId };
+          step.selectedLeftId = null;
+          step.selectedRightId = null;
+          renderLesson();
+          const expectedStep = step;
+          matchFlashTimer = setTimeout(() => {
+            if (currentLessonStep() === expectedStep) {
+              expectedStep.wrongPair = null;
+              renderLesson();
+            }
+          }, 460);
+        }
+        return;
+      }
+
+      renderLesson();
+    }
+
+    function startShadowListening() {
+      const step = currentLessonStep();
+      if (!step || step.type !== 'shadow' || step.answered) return;
+      if (step.isListening) {
+        stopActiveRecognition();
+        step.isListening = false;
+        renderLesson();
+        return;
+      }
+      const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Rec) {
+        showToast('Voice recognition is unavailable here — tap "I said it aloud ✓" after echoing!');
+        return;
+      }
+      stopActiveRecognition();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      const rec = new Rec();
+      rec.lang = 'fr-FR';
+      rec.interimResults = false;
+      rec.maxAlternatives = 2;
+      activeRecognition = rec;
+      step.isListening = true;
+      step.heardTranscript = '';
+      renderLesson();
+
+      rec.onresult = (event) => {
+        if (activeRecognition !== rec || currentLessonStep() !== step) return;
+        const transcript = event.results?.[0]?.[0]?.transcript || '';
+        step.isListening = false;
+        step.heardTranscript = transcript;
+        activeRecognition = null;
+
+        const targetWords = stripAccentsJs(step.item.speechText).toLowerCase().replace(/[^a-z0-9\s']/g, '').split(/\s+/).filter(Boolean);
+        const heardWords = stripAccentsJs(transcript).toLowerCase().replace(/[^a-z0-9\s']/g, '').split(/\s+/).filter(Boolean);
+        const hits = targetWords.filter(w => heardWords.includes(w)).length;
+        const ratio = targetWords.length ? hits / targetWords.length : 1;
+
+        if (ratio >= 0.5) {
+          completeShadowStep(true, `Heard: "${transcript}" — great French rhythm!`);
+        } else {
+          step.feedback = {
+            state: 'warn',
+            title: 'Almost — try one more echo!',
+            text: `Heard "${transcript}". Listen at 0.72x slow speed once more, or tap "I said it aloud ✓" when ready.`
+          };
+          renderLesson();
+        }
+      };
+
+      rec.onerror = () => {
+        if (activeRecognition !== rec || currentLessonStep() !== step) return;
+        step.isListening = false;
+        activeRecognition = null;
+        showToast('Could not hear microphone — you can use "I said it aloud ✓".');
+        renderLesson();
+      };
+
+      rec.onend = () => {
+        if (activeRecognition !== rec) return;
+        activeRecognition = null;
+        if (currentLessonStep() === step && step.isListening) {
+          step.isListening = false;
+          renderLesson();
+        }
+      };
+
+      try { rec.start(); } catch (_) {
+        if (activeRecognition === rec) activeRecognition = null;
+        step.isListening = false;
+        renderLesson();
+      }
+    }
+
+    async function completeShadowStep(viaMic = false, customMsg = '') {
+      const L = appState.lesson;
+      const step = currentLessonStep();
+      if (!L || !step || step.type !== 'shadow' || step.answered) return;
+      stopActiveRecognition();
+      step.answered = true;
+      L.gradedAttempts++;
+      L.gradedCorrect++;
+      L.combo++;
+      const bonus = L.combo > 0 && L.combo % 3 === 0 ? 5 : 0;
+      L.xpEarned += 10 + bonus;
+      step.feedback = {
+        state: 'ok',
+        title: viaMic ? 'Pronunciation matched!' : 'Nice shadowing!',
+        text: customMsg || `${step.item.pronunciationTip}${bonus ? ` (+${bonus} XP combo!)` : ''}`
+      };
+      renderLesson();
+      await recordExerciseOutcome(step.item.id, true);
     }
 
     async function checkCurrentStep() {
@@ -3569,6 +4492,12 @@
       if (!L || !step || step.answered) return;
 
       const item = step.item;
+
+      if (step.type === 'grammar') {
+        L.xpEarned += 5;
+        advanceLessonStep();
+        return;
+      }
 
       if (step.type === 'teach') {
         L.xpEarned += 5;
@@ -3610,6 +4539,21 @@
           title: exactMatch ? 'Spot on!' : `Expected "${item.clozeAnswer}"`,
           text: exactMatch ? (item.grammarNote || fullSentence) : `${fullSentence} — ${item.clozeHint}`,
           speakText: fullSentence
+        });
+        return;
+      }
+
+      if (step.type === 'dialogue') {
+        if (step.selectedIdx === null) return;
+        const picked = step.dialogueChoices[step.selectedIdx];
+        const correct = step.dialogueChoices[step.dialogueCorrectIdx];
+        const isOk = step.selectedIdx === step.dialogueCorrectIdx;
+        await finalizeGradedStep(step, isOk, {
+          title: isOk ? 'Natural reply!' : 'Best reply in context:',
+          text: isOk
+            ? (correct?.en ? `"${correct.fr}" — ${correct.en}` : item.grammarNote)
+            : `"${correct?.fr || item.speechText}"${correct?.en ? ` (${correct.en})` : ''}`,
+          speakText: correct?.fr || item.speechText
         });
         return;
       }
@@ -3657,17 +4601,23 @@
       if (!L) return;
       step.answered = true;
       L.gradedAttempts++;
+      let comboBonus = 0;
       if (isOk) {
         L.gradedCorrect++;
-        L.xpEarned += 10;
-      } else if (!step.isRetry) {
-        // Duolingo-style mistake re-queue at end of lesson
-        L.steps.push(createStep(step.type, step.item, { isRetry: true }));
+        L.combo++;
+        if (L.combo > 0 && L.combo % 3 === 0) comboBonus = 5;
+        L.xpEarned += 10 + comboBonus;
+      } else {
+        L.combo = 0;
+        if (!step.isRetry) {
+          // Duolingo-style mistake re-queue at end of lesson
+          L.steps.push(createStep(step.type, step.item, { isRetry: true }));
+        }
       }
 
       step.feedback = {
         state: isOk ? 'ok' : 'err',
-        title: fb.title,
+        title: comboBonus ? `${fb.title} (+${comboBonus} XP combo!)` : fb.title,
         text: fb.text + (!isOk && !step.isRetry ? " We'll revisit this before you finish." : '')
       };
 
@@ -3684,9 +4634,11 @@
       L.gradedAttempts++;
       if (known) {
         L.gradedCorrect++;
+        L.combo++;
         L.xpEarned += 5;
-      } else if (!step.isRetry) {
-        L.steps.push(createStep('flashcard', step.item, { isRetry: true }));
+      } else {
+        L.combo = 0;
+        if (!step.isRetry) L.steps.push(createStep('flashcard', step.item, { isRetry: true }));
       }
       const savePromise = recordExerciseOutcome(step.item.id, known);
       advanceLessonStep();
@@ -3697,6 +4649,8 @@
       const L = appState.lesson;
       if (!L || L.finished) return;
       clearTimeout(autoAudioTimer);
+      clearTimeout(matchFlashTimer);
+      stopActiveRecognition();
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       L.completedCount++;
       if (L.index + 1 >= L.steps.length) {
@@ -3705,8 +4659,7 @@
         if (hadEngagement) {
           const bonus = L.xpEarned > 0 ? 15 : 5;
           L.xpEarned += bonus;
-          appState.stats.lessonsCompleted = (appState.stats.lessonsCompleted || 0) + 1;
-          awardXp(L.xpEarned);
+          awardXp(L.xpEarned, true);
         }
 
         // Auto-advance active unit if current unit is now 100% mastered
@@ -3741,11 +4694,18 @@
       const fillEl = document.getElementById('lesson-progress-fill');
       const counterEl = document.getElementById('lesson-step-counter');
       const tipBtn = document.getElementById('btn-lesson-tip');
+      const comboEl = document.getElementById('lesson-combo-pill');
 
       if (!stageEl || !dockEl || !dockSlot) return;
 
       if (tipBtn) {
         tipBtn.classList.toggle('hidden', !L.unitId || L.finished);
+      }
+
+      if (comboEl) {
+        const showCombo = !L.finished && L.combo >= 2;
+        comboEl.textContent = `${L.combo}× combo`;
+        comboEl.classList.toggle('hidden', !showCombo);
       }
 
       const pct = L.finished ? 100 : Math.round((L.index / Math.max(1, L.steps.length)) * 100);
@@ -3815,7 +4775,33 @@
       const retryPill = step.isRetry ? `<span class="pill pill-practicing">Let's try again</span>` : '';
 
       // Render Step Stage
-      if (step.type === 'teach') {
+      if (step.type === 'grammar') {
+        const u = step.unit || getUnitById(appState.activeUnitId);
+        const exHtml = (u?.examples || []).map(ex => `
+          <button type="button" data-action="speak" data-speak="${escapeAttr(ex.fr)}" data-rate="1" class="example-chip">
+            <span><strong>${escapeHtml(ex.fr)}</strong> <span style="color:var(--muted);">— ${escapeHtml(ex.en)}</span></span>
+            <span style="color:var(--primary);display:inline-flex;">${SVG.speaker}</span>
+          </button>
+        `).join('');
+        stageEl.innerHTML = `
+          <div class="step-kicker"><span>Grammar Snapshot · 15-Second Brief</span></div>
+          <div class="teach-card">
+            <div>
+              <span class="pill pill-cefr">Stage ${escapeHtml(u?.cefr || 'A0')} · Unit ${escapeHtml(String(u?.unitNumber || 1))}</span>
+              <h2 class="serif" style="font-size:1.6rem;font-weight:500;margin-top:0.45rem;">${escapeHtml(cleanUnitTitle(u?.name || L.title))}</h2>
+            </div>
+            <div class="guide-box">
+              <span class="label-caps">How It Works (in English)</span>
+              <p>${escapeHtml(u?.grammarBrief || '')}</p>
+            </div>
+            <div class="guide-box">
+              <span class="label-caps">Pronunciation &amp; Liaison Focus</span>
+              <p>${escapeHtml(u?.soundFocus || '')}</p>
+            </div>
+            ${exHtml ? `<div style="display:flex;flex-direction:column;gap:0.45rem;">${exHtml}</div>` : ''}
+          </div>
+        `;
+      } else if (step.type === 'teach') {
         const displayFr = (item.kind === 'noun' && item.articlePair) ? item.articlePair : item.french;
         const dlg = item.dialogues?.[0];
         stageEl.innerHTML = `
@@ -3858,6 +4844,98 @@
                 ` : ''}
               </div>
             ` : ''}
+          </div>
+        `;
+      } else if (step.type === 'match') {
+        stageEl.innerHTML = `
+          <div class="step-kicker"><span>Match the Pairs · Audio + Meaning</span></div>
+          <h2 class="step-prompt" style="font-size:1.35rem;">Tap a French phrase, then its English match</h2>
+          <div class="match-grid">
+            <div class="match-col">
+              ${step.matchLeft.map(t => {
+                const isMatched = step.matchedIds.includes(t.id);
+                const isSelected = step.selectedLeftId === t.id;
+                const isWrong = step.wrongPair?.left === t.id;
+                const cls = isMatched ? 'matched' : (isWrong ? 'wrong' : (isSelected ? 'selected' : ''));
+                return `<button type="button" data-action="lesson-match-pick" data-side="left" data-id="${escapeAttr(t.id)}" ${isMatched ? 'disabled' : ''} class="match-tile ${cls}">${escapeHtml(t.label)}</button>`;
+              }).join('')}
+            </div>
+            <div class="match-col">
+              ${step.matchRight.map(t => {
+                const isMatched = step.matchedIds.includes(t.id);
+                const isSelected = step.selectedRightId === t.id;
+                const isWrong = step.wrongPair?.right === t.id;
+                const cls = isMatched ? 'matched' : (isWrong ? 'wrong' : (isSelected ? 'selected' : ''));
+                return `<button type="button" data-action="lesson-match-pick" data-side="right" data-id="${escapeAttr(t.id)}" ${isMatched ? 'disabled' : ''} class="match-tile ${cls}">${escapeHtml(t.label)}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else if (step.type === 'dialogue') {
+        stageEl.innerHTML = `
+          <div class="step-kicker"><span>Real-Life Dialogue · ${escapeHtml(step.dialogueContext)}</span>${retryPill}</div>
+          <div class="dialogue-stage">
+            <div class="speech-bubble">
+              <button type="button" data-action="speak" data-speak="${escapeAttr(step.partnerFr)}" data-rate="1" class="audio-btn" style="width:36px;height:36px;" aria-label="Play partner line">${SVG.speaker}</button>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:0.74rem;font-weight:700;color:var(--muted);text-transform:uppercase;">${escapeHtml(step.partnerSpeaker)}</div>
+                <div class="serif" style="font-size:1.22rem;font-weight:500;margin-top:0.1rem;">${escapeHtml(step.partnerFr)}</div>
+                ${step.showPartnerEn
+                  ? `<div style="font-size:0.82rem;color:var(--muted);margin-top:0.25rem;">${escapeHtml(step.partnerEn)}</div>`
+                  : `<button type="button" data-action="lesson-toggle-partner-en" style="font-size:0.76rem;font-weight:600;color:var(--primary);margin-top:0.3rem;">Show English hint</button>`
+                }
+              </div>
+            </div>
+            <div class="speech-bubble speech-bubble-reply">
+              <span>Your turn (${escapeHtml(step.replySpeaker)}): pick the natural French reply</span>
+            </div>
+          </div>
+          <div class="choice-list">
+            ${step.dialogueChoices.map((ch, idx) => {
+              let cls = '';
+              if (step.answered) {
+                if (idx === step.dialogueCorrectIdx) cls = 'is-correct';
+                else if (idx === step.selectedIdx) cls = 'is-wrong';
+              } else if (idx === step.selectedIdx) {
+                cls = 'selected';
+              }
+              return `
+                <button type="button" data-action="lesson-select-dialogue" data-idx="${idx}" ${step.answered ? 'disabled' : ''} class="choice-card ${cls}">
+                  <span class="choice-key">${idx + 1}</span>
+                  <span>${escapeHtml(ch.fr)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (step.type === 'shadow') {
+        const hasMic = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+        stageEl.innerHTML = `
+          <div class="step-kicker"><span>Shadow &amp; Speak Aloud</span></div>
+          <div class="teach-card">
+            <div class="shadow-steps">
+              <div class="shadow-step ${step.heardSlow ? 'done' : 'active'}">1. Slow 0.72x</div>
+              <div class="shadow-step ${step.heardFast ? 'done' : (step.heardSlow ? 'active' : '')}">2. Natural 1.0x</div>
+              <div class="shadow-step ${step.answered ? 'done' : (step.heardFast ? 'active' : '')}">3. Echo Aloud</div>
+            </div>
+            <div style="text-align:center;padding:0.35rem 0;">
+              <div class="teach-french">${escapeHtml(step.item.speechText)}</div>
+              <div class="teach-english" style="margin-top:0.3rem;">${escapeHtml(step.item.english)}</div>
+              ${step.item.ipa ? `<div class="mono" style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem;">${escapeHtml(step.item.ipa)}</div>` : ''}
+            </div>
+            <div class="audio-hero-row" style="justify-content:center;">
+              <button type="button" data-action="lesson-shadow-slow" class="btn btn-sm">1. Slow 0.72x</button>
+              <button type="button" data-action="lesson-shadow-fast" class="audio-big-btn">${SVG.speaker}<span>2. Natural 1.0x</span></button>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:0.6rem;padding-top:0.4rem;border-top:1px solid var(--border);">
+              ${hasMic ? `
+                <button type="button" data-action="lesson-shadow-mic" ${step.answered ? 'disabled' : ''} class="mic-btn ${step.isListening ? 'listening' : ''}">
+                  <span>${step.isListening ? 'Listening in French…' : '3. Tap to Speak (fr-FR)'}</span>
+                </button>
+              ` : ''}
+              ${step.heardTranscript ? `<div style="font-size:0.82rem;color:var(--muted);">Heard: “${escapeHtml(step.heardTranscript)}”</div>` : ''}
+              <p style="font-size:0.8rem;color:var(--muted);text-align:center;">${escapeHtml(step.item.pronunciationTip)}</p>
+            </div>
           </div>
         `;
       } else if (step.type === 'flashcard') {
@@ -4009,6 +5087,12 @@
             <button type="button" data-action="flip-flashcard" class="btn btn-primary btn-full">Show Meaning</button>
           </div>
         `;
+      } else if (step.type === 'grammar') {
+        dockSlot.innerHTML = `
+          <div class="dock-actions" style="width:100%;">
+            <button type="button" id="btn-lesson-primary" data-action="lesson-check" class="btn btn-primary btn-full">Got the Rule — Start Practice</button>
+          </div>
+        `;
       } else if (step.type === 'teach') {
         dockSlot.innerHTML = `
           <div class="dock-actions" style="width:100%;">
@@ -4018,16 +5102,41 @@
       } else if (step.answered && fb) {
         const btnCls = fb.state === 'ok' ? 'btn-success' : 'btn-danger';
         const btnLbl = fb.state === 'ok' ? 'Continue' : 'Got it';
+        const dockSpeak = (step.type === 'dialogue' && step.dialogueChoices?.[step.dialogueCorrectIdx]?.fr)
+          ? step.dialogueChoices[step.dialogueCorrectIdx].fr
+          : item.speechText;
         dockSlot.innerHTML = `
           <div class="dock-feedback">
             <div style="flex:1;">
               <div class="dock-fb-title">${escapeHtml(fb.title)}</div>
               <div class="dock-fb-text">${escapeHtml(fb.text)}</div>
             </div>
-            <button type="button" data-action="speak" data-speak="${escapeAttr(item.speechText)}" data-rate="1" class="audio-btn" aria-label="Replay audio">${SVG.speaker}</button>
+            <button type="button" data-action="speak" data-speak="${escapeAttr(dockSpeak)}" data-rate="1" class="audio-btn" aria-label="Replay audio">${SVG.speaker}</button>
           </div>
           <div class="dock-actions">
             <button type="button" id="btn-lesson-primary" data-action="lesson-continue" class="btn ${btnCls} btn-full">${btnLbl}</button>
+          </div>
+        `;
+      } else if (step.type === 'match') {
+        dockSlot.innerHTML = `
+          <div class="dock-actions">
+            <button type="button" data-action="lesson-skip" class="btn btn-ghost">Skip</button>
+            <span style="font-size:0.82rem;font-weight:600;color:var(--muted);">${step.matchedIds.length} / ${step.matchLeft.length} matched</span>
+          </div>
+        `;
+      } else if (step.type === 'shadow') {
+        dockSlot.innerHTML = `
+          ${fb && fb.state === 'warn' ? `
+            <div class="dock-feedback">
+              <div>
+                <div class="dock-fb-title">${escapeHtml(fb.title)}</div>
+                <div class="dock-fb-text">${escapeHtml(fb.text)}</div>
+              </div>
+            </div>
+          ` : ''}
+          <div class="dock-actions">
+            <button type="button" data-action="lesson-skip" class="btn btn-ghost">Skip</button>
+            <button type="button" id="btn-lesson-primary" data-action="lesson-shadow-done" class="btn btn-primary" style="flex:1;max-width:260px;">I said it aloud ✓</button>
           </div>
         `;
       } else {
@@ -4160,7 +5269,7 @@
         if (!Array.isArray(rows)) throw new Error('Invalid backup JSON');
         const valid = rows.filter(r => r && r.id && ['new', 'practicing', 'mastered'].includes(r.status));
         await ClarteDB.putMany('progress', valid);
-        if (parsed.stats && typeof parsed.stats === 'object') {
+        if (parsed.stats && typeof parsed.stats === 'object' && !Array.isArray(parsed.stats)) {
           appState.stats = sanitizeStats(parsed.stats, appState.stats.dailyGoal);
           saveLearnerStats();
         }
@@ -4252,6 +5361,10 @@
       if (action === 'set-stage-filter') { appState.stageFilter = el.dataset.stage || 'All'; renderLearnView(); return; }
       if (action === 'set-review-scope') { appState.reviewScope = el.dataset.scope || 'unit'; renderReviewView(); return; }
       if (action === 'start-unit-lesson') { startUnitLesson(el.dataset.unit || appState.activeUnitId); return; }
+      if (action === 'start-unit-chunk') {
+        startUnitLesson(el.dataset.unit || appState.selectedUnitId, Number(el.dataset.chunk || 0));
+        return;
+      }
       if (action === 'start-flashcards') { startUnitFlashcards(el.dataset.unit || appState.selectedUnitId); return; }
       if (action === 'start-daily-review') { startDailyReview(); return; }
       if (action === 'start-drill') { startFocusedDrill(el.dataset.mode || 'builder'); return; }
@@ -4276,6 +5389,7 @@
       }
       if (action === 'select-verb') { appState.ref.verbIdx = Number(el.dataset.idx || 0); renderVerbTables(); return; }
       if (action === 'select-tense') { appState.ref.verbTense = el.dataset.tense || 'Présent'; renderVerbTables(); return; }
+      if (action === 'set-grammar-topic') { appState.ref.grammarIdx = Number(el.dataset.idx || 0); renderGrammarReference(); return; }
 
       // Settings & Backup actions
       if (action === 'export-progress') { exportProgressBackup(); return; }
@@ -4293,6 +5407,52 @@
       if (action === 'lesson-toggle-dlg') {
         const step = currentLessonStep();
         if (step) { step.showDialogue = !step.showDialogue; renderLesson(); }
+        return;
+      }
+      if (action === 'lesson-match-pick') {
+        handleMatchPick(el.dataset.side || 'left', el.dataset.id || '');
+        return;
+      }
+      if (action === 'lesson-select-dialogue') {
+        const step = currentLessonStep();
+        if (step && step.type === 'dialogue' && !step.answered) {
+          step.selectedIdx = Number(el.dataset.idx);
+          renderLesson();
+        }
+        return;
+      }
+      if (action === 'lesson-toggle-partner-en') {
+        const step = currentLessonStep();
+        if (step && step.type === 'dialogue') {
+          step.showPartnerEn = !step.showPartnerEn;
+          renderLesson();
+        }
+        return;
+      }
+      if (action === 'lesson-shadow-slow') {
+        const step = currentLessonStep();
+        if (step && step.type === 'shadow') {
+          step.heardSlow = true;
+          speakFrench(step.item.speechText, 0.72);
+          renderLesson();
+        }
+        return;
+      }
+      if (action === 'lesson-shadow-fast') {
+        const step = currentLessonStep();
+        if (step && step.type === 'shadow') {
+          step.heardFast = true;
+          speakFrench(step.item.speechText, 1.0);
+          renderLesson();
+        }
+        return;
+      }
+      if (action === 'lesson-shadow-mic') {
+        startShadowListening();
+        return;
+      }
+      if (action === 'lesson-shadow-done') {
+        completeShadowStep(false);
         return;
       }
       if (action === 'flip-flashcard') {
@@ -4434,6 +5594,10 @@
           if (!step.flipped) { step.flipped = true; renderLesson(); }
           return;
         }
+        if (step.type === 'shadow' && !step.answered) {
+          completeShadowStep(false);
+          return;
+        }
         if (step.answered) advanceLessonStep();
         else if (canSubmitCurrentStep(step)) checkCurrentStep();
         return;
@@ -4444,15 +5608,22 @@
 
       if (['1', '2', '3', '4'].includes(e.key) && !step.answered) {
         const idx = Number(e.key) - 1;
-        if (step.type === 'quiz') { step.selectedIdx = idx; renderLesson(); }
-        else if (step.type === 'ear' && step.earSubmode === 'match' && step.earChoices[idx]) {
+        if (step.type === 'quiz' && step.quizOrder[idx] !== undefined) {
+          step.selectedIdx = idx;
+          renderLesson();
+        } else if (step.type === 'dialogue' && step.dialogueChoices[idx]) {
+          step.selectedIdx = idx;
+          renderLesson();
+        } else if (step.type === 'ear' && step.earSubmode === 'match' && step.earChoices[idx]) {
           step.selectedId = step.earChoices[idx].id;
           renderLesson();
         }
       } else if (e.key === 'a' || e.key === 'A') {
-        speakFrench(step.item.speechText, 1.0);
+        const txt = step.type === 'dialogue' ? step.partnerFr : step.item.speechText;
+        speakFrench(txt, 1.0);
       } else if (e.key === 's' || e.key === 'S') {
-        speakFrench(step.item.speechText, 0.72);
+        const txt = step.type === 'dialogue' ? step.partnerFr : step.item.speechText;
+        speakFrench(txt, 0.72);
       }
     });
 

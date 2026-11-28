@@ -6,7 +6,7 @@
     "description": "Masculine and feminine nouns, definite (le/la/l'/les) vs. indefinite (un/une/des) articles, c'est, and il y a.",
     "category": "Survival",
     "cefr": "A0",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "source": "Clarté Curated Curriculum",
     "unitNumber": 2
   },
@@ -493,6 +493,339 @@
         "'La salle de bains' is a private home bathroom with a shower/tub.",
         "Literal calque of 'restroom'.",
         "Singular 'la toilette' and wrong verb 'a'."
+      ],
+      "packId": "u02-a0-gender-cafe"
+    },
+    {
+      "id": "u02-08",
+      "unitId": "u02-a0-gender-cafe",
+      "cefr": "A0",
+      "kind": "phrase",
+      "category": "Survival",
+      "french": "Sur place ou à emporter ?",
+      "english": "For here or to go? (heard at every French café & bakery)",
+      "ipa": "/syʁ plas u a ɑ̃.pɔʁ.te/",
+      "speechText": "Sur place ou à emporter ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Nasal 'em-' in 'emporter' (/ɑ̃/); final '-er' sounds like clean /e/ ('ay').",
+      "grammarNote": "Reply simply with 'Sur place, s'il vous plaît' (staying here) or 'À emporter, s'il vous plaît' (takeaway). In France, drinking coffee at the counter ('au comptoir') is often cheaper than at a terrace table!",
+      "pitfall": "Don't translate 'to go' literally as '*pour aller'—French always uses 'à emporter'.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Paris Café Counter",
+          "lines": [
+            {
+              "speaker": "Barista",
+              "fr": "Un allongé et un croissant — sur place ou à emporter ?",
+              "en": "An americano and a croissant — for here or to go?"
+            },
+            {
+              "speaker": "Liam",
+              "fr": "À emporter, s'il vous plaît.",
+              "en": "To go, please."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "To go, please.",
+      "builderTokens": [
+        "À",
+        "emporter,",
+        "s'il vous plaît."
+      ],
+      "builderDistractors": [
+        "Sur",
+        "aller"
+      ],
+      "clozeSentence": "C'est sur place ou ___ emporter ?",
+      "clozeAnswer": "à",
+      "clozeAccepted": [
+        "à"
+      ],
+      "clozeHint": "Preposition with a grave accent ('to take away').",
+      "quizPrompt": "The bakery cashier asks 'Sur place ou à emporter ?' You want to take your sandwich with you. What do you say?",
+      "quizOptions": [
+        "À emporter, s'il vous plaît.",
+        "Pour aller, merci.",
+        "Sur table, s'il vous plaît.",
+        "De prendre, merci."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Standard French phrase for 'to go / takeaway'.",
+        "English calque of 'to go'—not used for food.",
+        "Non-idiomatic; staying in is 'sur place'.",
+        "Broken construction."
+      ],
+      "packId": "u02-a0-gender-cafe"
+    },
+    {
+      "id": "u02-09",
+      "unitId": "u02-a0-gender-cafe",
+      "cefr": "A0",
+      "kind": "phrase",
+      "category": "Survival",
+      "french": "Un croissant et une baguette tradition, s'il vous plaît.",
+      "english": "A croissant and a traditional baguette, please.",
+      "ipa": "/œ̃ kʁwa.sɑ̃ e yn ba.ɡɛt tʁa.di.sjɔ̃/",
+      "speechText": "Un croissant et une baguette tradition, s'il vous plaît.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Et' (and) is ALWAYS pronounced /e/—the '-t' is NEVER pronounced, even before a vowel!",
+      "grammarNote": "Notice masculine 'un croissant' vs. feminine 'une baguette' right next to each other. Asking for 'une tradition' gets you the crusty artisanal baguette made with only flour, water, yeast, and salt.",
+      "pitfall": "Never link the '-t' of 'et' onto the next word—'et une' is /e yn/, NEVER */e.tyn/.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Morning Bakery Run",
+          "lines": [
+            {
+              "speaker": "Claire",
+              "fr": "Bonjour ! Je vais prendre un croissant et une tradition, s'il vous plaît.",
+              "en": "Hello! I'll have a croissant and a traditional baguette, please."
+            },
+            {
+              "speaker": "Boulanger",
+              "fr": "Bien sûr ! Et avec ceci ?",
+              "en": "Of course! Anything else with that?"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "A croissant and a baguette, please.",
+      "builderTokens": [
+        "Un",
+        "croissant",
+        "et",
+        "une",
+        "baguette,",
+        "s'il vous plaît."
+      ],
+      "builderDistractors": [
+        "la"
+      ],
+      "clozeSentence": "Un croissant et ___ baguette, s'il vous plaît.",
+      "clozeAnswer": "une",
+      "clozeAccepted": [
+        "une"
+      ],
+      "clozeHint": "Feminine indefinite article ('a') matching 'baguette'.",
+      "quizPrompt": "Which bakery order uses the right gender articles?",
+      "quizOptions": [
+        "Un croissant et une baguette, s'il vous plaît.",
+        "Une croissant et un baguette, s'il vous plaît.",
+        "La croissant et le baguette.",
+        "Des croissant et un baguette."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Croissant' is masculine ('un'), 'baguette' is feminine ('une').",
+        "Both genders are reversed.",
+        "Wrong genders and drops 's'il vous plaît'.",
+        "Singular/plural mismatch and wrong gender."
+      ],
+      "packId": "u02-a0-gender-cafe"
+    },
+    {
+      "id": "u02-10",
+      "unitId": "u02-a0-gender-cafe",
+      "cefr": "A0",
+      "kind": "noun",
+      "category": "Survival",
+      "french": "l'eau · une bouteille d'eau",
+      "english": "the water · a bottle of water (plate = still, gazeuse = sparkling)",
+      "ipa": "/lo yn bu.tɛj do/",
+      "speechText": "l'eau, une bouteille d'eau plate",
+      "gender": "f",
+      "articlePair": "l'eau · une eau",
+      "pronunciationTip": "All three letters 'e-a-u' combine into one single clean sound: /o/! 'Bouteille' ends with a soft 'y' glide (/bu.tɛj/).",
+      "grammarNote": "'Eau' is FEMININE ('une eau gazeuse', 'de l'eau fraîche'), hidden behind 'l'' because it begins with a vowel. Always memorize nouns with 'un/une' so you never forget their gender!",
+      "pitfall": "Because 'l'eau' hides the gender, many learners guess masculine '*un eau'—it's feminine ('une bouteille d'eau plate').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Café Terrace",
+          "lines": [
+            {
+              "speaker": "Serveur",
+              "fr": "De l'eau plate ou gazeuse ?",
+              "en": "Still or sparkling water?"
+            },
+            {
+              "speaker": "Maya",
+              "fr": "Une bouteille d'eau plate, s'il vous plaît.",
+              "en": "A bottle of still water, please."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "A bottle of still water, please.",
+      "builderTokens": [
+        "Une",
+        "bouteille",
+        "d'eau",
+        "plate,",
+        "s'il vous plaît."
+      ],
+      "builderDistractors": [
+        "Un",
+        "plat"
+      ],
+      "clozeSentence": "Je voudrais une bouteille ___ plate.",
+      "clozeAnswer": "d'eau",
+      "clozeAccepted": [
+        "d'eau"
+      ],
+      "clozeHint": "'De + eau' elides to one word with an apostrophe.",
+      "quizPrompt": "How do you ask for a bottle of still water?",
+      "quizOptions": [
+        "Une bouteille d'eau plate, s'il vous plaît.",
+        "Un bouteille de eau plat.",
+        "Le eau normal, merci.",
+        "Une eau de bouteille."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Feminine 'une bouteille', elided 'd'eau', feminine adjective 'plate'.",
+        "Wrong gender on 'bouteille' and missing elision ('de eau').",
+        "Missing elision ('l'eau') and 'normal' is not used for still water.",
+        "Reversed noun order."
+      ],
+      "packId": "u02-a0-gender-cafe"
+    },
+    {
+      "id": "u02-11",
+      "unitId": "u02-a0-gender-cafe",
+      "cefr": "A0",
+      "kind": "noun",
+      "category": "Survival",
+      "french": "la carte · une carte bancaire",
+      "english": "the menu / the bank card · paying by card or cash",
+      "ipa": "/la kaʁt yn kaʁt bɑ̃.kɛʁ/",
+      "speechText": "la carte, je paye par carte",
+      "gender": "f",
+      "articlePair": "la carte · une carte",
+      "pronunciationTip": "Pronounce the 'r' softly in the back of the throat; final '-e' in 'carte' lets you hear the 't' (/kaʁt/).",
+      "grammarNote": "'La carte' is a Swiss-army word in France: at a restaurant it means 'the menu' ('Vous avez la carte ?'), and at checkout it means 'card' ('par carte' vs. 'en espèces' = in cash).",
+      "pitfall": "At a French restaurant, 'le menu' usually means a fixed-price set meal (prix fixe), while 'la carte' is the full menu!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Checking Out at a Shop",
+          "lines": [
+            {
+              "speaker": "Caissier",
+              "fr": "Ça fait douze euros. Par carte ou en espèces ?",
+              "en": "That comes to twelve euros. By card or in cash?"
+            },
+            {
+              "speaker": "Sam",
+              "fr": "Par carte, sans contact, s'il vous plaît.",
+              "en": "By card, contactless, please."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "By card, please.",
+      "builderTokens": [
+        "Par",
+        "carte,",
+        "s'il vous plaît."
+      ],
+      "builderDistractors": [
+        "Avec",
+        "le"
+      ],
+      "clozeSentence": "Je paye ___ carte bancaire.",
+      "clozeAnswer": "par",
+      "clozeAccepted": [
+        "par"
+      ],
+      "clozeHint": "3-letter preposition used for payment methods ('by card').",
+      "quizPrompt": "The waiter asks how you'd like to pay. How do you say 'By card, please'?",
+      "quizOptions": [
+        "Par carte, s'il vous plaît.",
+        "En carte, merci.",
+        "Sur espèce, s'il vous plaît.",
+        "À le carte."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Always 'par carte' (by card) and 'en espèces' (in cash).",
+        "Cash takes 'en' ('en espèces'), card takes 'par' ('par carte').",
+        "Wrong preposition and singular 'espèce'.",
+        "Wrong preposition and gender."
+      ],
+      "packId": "u02-a0-gender-cafe"
+    },
+    {
+      "id": "u02-12",
+      "unitId": "u02-a0-gender-cafe",
+      "cefr": "A0",
+      "kind": "noun",
+      "category": "Survival",
+      "french": "le billet · un billet de train",
+      "english": "the ticket · a train ticket",
+      "ipa": "/lə bi.jɛ œ̃ bi.jɛ də tʁɛ̃/",
+      "speechText": "le billet, un billet de train",
+      "gender": "m",
+      "articlePair": "le billet · un billet",
+      "pronunciationTip": "'-ill-' in 'billet' sounds like 'y' (/bi.jɛ/), and the final '-t' is silent.",
+      "grammarNote": "Masculine noun ending in '-et' (almost all '-et' nouns are masculine: le billet, le ticket, le paquet). Use 'un billet' for trains/planes/museums, and 'un ticket' for metro/bus.",
+      "pitfall": "Don't pronounce the 'l's in 'billet'—it rhymes with 'be-yay' (/bi.jɛ/), not 'bil-let'.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "SNCF Train Station",
+          "lines": [
+            {
+              "speaker": "Noah",
+              "fr": "Bonjour, un billet pour Marseille, s'il vous plaît.",
+              "en": "Hello, a ticket to Marseille, please."
+            },
+            {
+              "speaker": "Agent",
+              "fr": "Aller simple ou aller-retour ?",
+              "en": "One-way or round-trip?"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "A train ticket for Lyon, please.",
+      "builderTokens": [
+        "Un",
+        "billet",
+        "de",
+        "train",
+        "pour",
+        "Lyon,",
+        "s'il vous plaît."
+      ],
+      "builderDistractors": [
+        "Une",
+        "à"
+      ],
+      "clozeSentence": "Bonjour, je voudrais ___ billet pour Nice.",
+      "clozeAnswer": "un",
+      "clozeAccepted": [
+        "un"
+      ],
+      "clozeHint": "Masculine indefinite article matching 'billet'.",
+      "quizPrompt": "Which article correctly pairs with 'billet' (ticket)?",
+      "quizOptions": [
+        "un billet · le billet",
+        "une billet · la billet",
+        "l'billet · un billet",
+        "du billet · la billet"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Billet' is masculine and starts with a consonant ('un / le').",
+        "'Billet' is masculine, not feminine.",
+        "'l'' is only used before vowels or mute 'h'.",
+        "Wrong definite/partitive forms."
       ],
       "packId": "u02-a0-gender-cafe"
     }

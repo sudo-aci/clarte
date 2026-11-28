@@ -6,7 +6,7 @@
     "description": "Irregular verbs aller, venir, and prendre, mandatory contractions (au, aux, du, des, chez), clock time, and transit.",
     "category": "Everyday",
     "cefr": "A1",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "source": "Clarté Curated Curriculum",
     "unitNumber": 5
   },
@@ -454,6 +454,278 @@
         "Reverses the sequence and direction.",
         "No mention of the metro.",
         "No bridge ('pont') or left ('gauche') mentioned."
+      ],
+      "packId": "u05-a1-city-movement"
+    },
+    {
+      "id": "u05-07",
+      "unitId": "u05-a1-city-movement",
+      "cefr": "A1",
+      "kind": "phrase",
+      "category": "Everyday",
+      "french": "Un aller-retour pour Bordeaux · C'est quel quai ?",
+      "english": "A round-trip ticket to Bordeaux · Which platform is it?",
+      "ipa": "/œ̃.n‿a.le ʁə.tuʁ puʁ bɔʁ.do sɛ kɛl kɛ/",
+      "speechText": "Un aller-retour pour Bordeaux, s'il vous plaît. C'est quel quai ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Quai' (platform) sounds like /kɛ/ (like 'keh'); 'aller-retour' links cleanly from 'un' (/œ̃.na.le/).",
+      "grammarNote": "Two must-know French train terms: 'un aller simple' (one-way) vs. 'un aller-retour' (round-trip), and 'la voie / le quai' (the track / platform—announced 20 minutes before TGV departure!).",
+      "pitfall": "At French train stations, look for 'Voie' (track) on the departure board—and always use 'pour' ('pour Bordeaux') for destinations on tickets.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Gare Montparnasse",
+          "lines": [
+            {
+              "speaker": "Elena",
+              "fr": "Excusez-moi, le train pour Bordeaux part de quel quai ?",
+              "en": "Excuse me, which platform does the train to Bordeaux leave from?"
+            },
+            {
+              "speaker": "Agent",
+              "fr": "Il part du quai numéro neuf, dans dix minutes.",
+              "en": "It leaves from platform nine, in ten minutes."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "A round-trip ticket to Bordeaux, please.",
+      "builderTokens": [
+        "Un",
+        "aller-retour",
+        "pour",
+        "Bordeaux,",
+        "s'il vous plaît."
+      ],
+      "builderDistractors": [
+        "Une",
+        "à"
+      ],
+      "clozeSentence": "Excusez-moi, le train pour Lyon part de ___ quai ?",
+      "clozeAnswer": "quel",
+      "clozeAccepted": [
+        "quel"
+      ],
+      "clozeHint": "Masculine question adjective ('which') matching 'le quai'.",
+      "quizPrompt": "You want a round-trip ticket to Lyon. What do you ask for?",
+      "quizOptions": [
+        "Un aller-retour pour Lyon, s'il vous plaît.",
+        "Un aller simple pour Lyon, s'il vous plaît.",
+        "Un retour seul à Lyon.",
+        "Une voie pour Lyon."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Un aller-retour' = round-trip ('go-and-return').",
+        "'Un aller simple' means one-way only.",
+        "Non-idiomatic.",
+        "'Une voie' is a train track, not a ticket."
+      ],
+      "packId": "u05-a1-city-movement"
+    },
+    {
+      "id": "u05-08",
+      "unitId": "u05-a1-city-movement",
+      "cefr": "A1",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "lundi, mardi, mercredi, jeudi, vendredi · le samedi",
+      "english": "Monday–Friday · on Saturdays (every Saturday)",
+      "ipa": "/lœ̃.di maʁ.di mɛʁ.kʁə.di ʒø.di vɑ̃.dʁə.di lə sam.di/",
+      "speechText": "Lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Drop the middle 'e' in spoken 'samedi' (/sam.di/). All days of the week are MASCULINE and NOT capitalized in French!",
+      "grammarNote": "Huge Babbel rule: WITHOUT 'le', a day means ONE specific day ('Samedi, je vais à Nice' = This Saturday). WITH 'le', it means EVERY week ('Le samedi, je vais au marché' = On Saturdays)!",
+      "pitfall": "Never say '*sur lundi' for 'on Monday'—French uses NO preposition for days ('Je travaille lundi', 'Le lundi, je cours').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Booking a Haircut",
+          "lines": [
+            {
+              "speaker": "Coiffeur",
+              "fr": "Vous préférez jeudi matin ou vendredi après-midi ?",
+              "en": "Do you prefer Thursday morning or Friday afternoon?"
+            },
+            {
+              "speaker": "Lucas",
+              "fr": "Jeudi matin à dix heures, c'est parfait !",
+              "en": "Thursday morning at 10 a.m., that's perfect!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "On Saturdays, I go to the market.",
+      "builderTokens": [
+        "Le",
+        "samedi,",
+        "je",
+        "vais",
+        "au",
+        "marché."
+      ],
+      "builderDistractors": [
+        "Sur",
+        "à le"
+      ],
+      "clozeSentence": "___ dimanche, les boulangeries ferment l'après-midi.",
+      "clozeAnswer": "Le",
+      "clozeAccepted": [
+        "Le"
+      ],
+      "clozeHint": "Masculine definite article used before a day to mean 'every Sunday'.",
+      "quizPrompt": "What is the difference between 'Je joue au tennis samedi' and 'Je joue au tennis le samedi'?",
+      "quizOptions": [
+        "'samedi' = this Saturday; 'le samedi' = every Saturday",
+        "'samedi' = every Saturday; 'le samedi' = last Saturday",
+        "They mean the exact same thing",
+        "'le samedi' is feminine plural"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Adding 'le' before a weekday turns it into a weekly habit ('on Saturdays').",
+        "Reversed meaning.",
+        "The article 'le' changes one-time to habitual.",
+        "All days of the week are masculine singular."
+      ],
+      "packId": "u05-a1-city-movement"
+    },
+    {
+      "id": "u05-09",
+      "unitId": "u05-a1-city-movement",
+      "cefr": "A1",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "à côté de · en face de · devant · derrière",
+      "english": "next to · across from · in front of · behind",
+      "ipa": "/a ko.te də ɑ̃ fas də də.vɑ̃ dɛ.ʁjɛʁ/",
+      "speechText": "La pharmacie est à côté de la boulangerie, en face du métro.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Côté' has a circumflex 'ô' and acute 'é' (/ko.te/); silent final '-t' in 'devant' (/də.vɑ̃/).",
+      "grammarNote": "Remember contractions after 'de': 'à côté de + le -> à côté du' ('à côté du parc'), 'en face de + la -> en face de la' ('en face de la gare'). 'Devant' and 'derrière' need NO 'de'!",
+      "pitfall": "Never write '*en face de le métro'—always contract 'de + le' to 'du' ('en face du métro').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Finding a Café",
+          "lines": [
+            {
+              "speaker": "Maya",
+              "fr": "Le café est où exactement ?",
+              "en": "Where is the café exactly?"
+            },
+            {
+              "speaker": "Théo",
+              "fr": "Il est juste en face de la gare, à côté du cinéma.",
+              "en": "It's right across from the station, next to the movie theater."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "The bakery is across from the station.",
+      "builderTokens": [
+        "La",
+        "boulangerie",
+        "est",
+        "en face",
+        "de",
+        "la",
+        "gare."
+      ],
+      "builderDistractors": [
+        "du",
+        "devant"
+      ],
+      "clozeSentence": "L'hôtel est juste à côté ___ parc.",
+      "clozeAnswer": "du",
+      "clozeAccepted": [
+        "du"
+      ],
+      "clozeHint": "Mandatory contraction of 'de + le' before masculine 'parc'.",
+      "quizPrompt": "How do you say 'Wait for me in front of the museum' (le musée)?",
+      "quizOptions": [
+        "Attends-moi devant le musée.",
+        "Attends-moi devant du musée.",
+        "Attends-moi à côté le musée.",
+        "Attends-moi en face le musée."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Devant' connects directly to 'le musée' with no 'de'.",
+        "Do not add 'de/du' after 'devant'.",
+        "'À côté' requires 'de/du' ('à côté du musée').",
+        "'En face' requires 'de/du' ('en face du musée')."
+      ],
+      "packId": "u05-a1-city-movement"
+    },
+    {
+      "id": "u05-10",
+      "unitId": "u05-a1-city-movement",
+      "cefr": "A1",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "à pied · à vélo · en métro · en train",
+      "english": "on foot · by bike · by subway · by train",
+      "ipa": "/a pje a ve.lo ɑ̃ me.tʁo ɑ̃ tʁɛ̃/",
+      "speechText": "C'est à cinq minutes à pied, ou deux arrêts en métro.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Silent final '-d' in 'pied' (/pje/); nasal 'en' (/ɑ̃/) before enclosed vehicles.",
+      "grammarNote": "Easy memory rule for French transport: if you go INSIDE the vehicle, use 'en' (en métro, en bus, en train, en voiture, en avion). If you are ON TOP or walking, use 'à' (à pied, à vélo)!",
+      "pitfall": "Avoid English calque '*par métro' or '*sur pied'—it's always 'en métro' and 'à pied' (singular 'pied'!).",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Hotel Concierge",
+          "lines": [
+            {
+              "speaker": "Alex",
+              "fr": "Le Louvre est loin d'ici ?",
+              "en": "Is the Louvre far from here?"
+            },
+            {
+              "speaker": "Concierge",
+              "fr": "Non, c'est à dix minutes à pied, ou deux stations en métro.",
+              "en": "No, it's ten minutes on foot, or two stops by metro."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I go to work by subway.",
+      "builderTokens": [
+        "Je",
+        "vais",
+        "au",
+        "travail",
+        "en",
+        "métro."
+      ],
+      "builderDistractors": [
+        "à",
+        "par"
+      ],
+      "clozeSentence": "Le musée est tout près : cinq minutes ___ pied !",
+      "clozeAnswer": "à",
+      "clozeAccepted": [
+        "à"
+      ],
+      "clozeHint": "Preposition used for walking ('on foot') and biking (with grave accent).",
+      "quizPrompt": "Which pair uses the right French transport prepositions?",
+      "quizOptions": [
+        "à pied · en train",
+        "en pied · à train",
+        "par pied · sur train",
+        "sur pieds · dans train"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'À' for open/walking ('à pied, à vélo'); 'en' for enclosed transit ('en train, en métro, en voiture').",
+        "Prepositions are reversed.",
+        "English calques.",
+        "Singular 'à pied' and 'en train' are required."
       ],
       "packId": "u05-a1-city-movement"
     }

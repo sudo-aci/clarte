@@ -6,7 +6,7 @@
     "description": "Essential French greetings, the Bonjour reflex, tu vs. vous, introductions, and foundational sound rules.",
     "category": "Survival",
     "cefr": "A0",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "source": "Clarté Curated Curriculum",
     "unitNumber": 1
   },
@@ -476,6 +476,341 @@
         "'Plus vite' means 'faster'!",
         "Missing a verb ('je ne parle pas français').",
         "Ungrammatical combination."
+      ],
+      "packId": "u01-a0-bonjour"
+    },
+    {
+      "id": "u01-08",
+      "unitId": "u01-a0-bonjour",
+      "cefr": "A0",
+      "kind": "phrase",
+      "category": "Survival",
+      "french": "Au revoir, bonne journée ! · À bientôt !",
+      "english": "Goodbye, have a great day! · See you soon!",
+      "ipa": "/o ʁə.vwaʁ bɔn ʒuʁ.ne a bjɛ̃.to/",
+      "speechText": "Au revoir, bonne journée !",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "In fast speech, 'au revoir' often drops the middle 'e' (/oʁ.vwaʁ/). 'Bonne journée' stresses the final '-née' (/ʒuʁ.ne/).",
+      "grammarNote": "Leaving a shop or café without saying 'Merci, au revoir, bonne journée !' (or 'bonne soirée !' after ~6 p.m.) feels incomplete in France.",
+      "pitfall": "Use 'Bonne journée' (daytime) and 'Bonne soirée' (evening) when leaving—NOT 'Bon jour' or 'Bon soir'!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Leaving a Bakery",
+          "lines": [
+            {
+              "speaker": "Boulangère",
+              "fr": "Et voilà votre baguette ! Bonne journée !",
+              "en": "Here's your baguette! Have a great day!"
+            },
+            {
+              "speaker": "Maya",
+              "fr": "Merci beaucoup, bonne journée à vous aussi ! Au revoir !",
+              "en": "Thank you very much, have a great day too! Goodbye!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Goodbye, have a great day!",
+      "builderTokens": [
+        "Au",
+        "revoir,",
+        "bonne",
+        "journée",
+        "!"
+      ],
+      "builderDistractors": [
+        "bonjour",
+        "nuit"
+      ],
+      "clozeSentence": "Merci beaucoup, bonne ___ !",
+      "clozeAnswer": "journée",
+      "clozeAccepted": [
+        "journée"
+      ],
+      "clozeHint": "Feminine noun for 'daytime' used in polite goodbyes (with an acute accent).",
+      "quizPrompt": "You're leaving a Paris shop at 2 p.m. What is the most natural French farewell?",
+      "quizOptions": [
+        "Merci, bonne journée ! Au revoir !",
+        "Merci, bonjour ! Au revoir !",
+        "Merci, bonne nuit !",
+        "Salut, bon jour !"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Warm, standard French daytime farewell.",
+        "'Bonjour' is for arriving, not leaving.",
+        "'Bonne nuit' is only for bedtime.",
+        "Combines informal 'Salut' with an arrival greeting."
+      ],
+      "packId": "u01-a0-bonjour"
+    },
+    {
+      "id": "u01-09",
+      "unitId": "u01-a0-bonjour",
+      "cefr": "A0",
+      "kind": "phrase",
+      "category": "Survival",
+      "french": "Je ne comprends pas. Vous parlez anglais ?",
+      "english": "I don't understand. Do you speak English?",
+      "ipa": "/ʒə nə kɔ̃.pʁɑ̃ pa vu paʁ.le ɑ̃.ɡlɛ/",
+      "speechText": "Je ne comprends pas. Vous parlez anglais ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Final '-ds' in 'comprends' and '-s' in 'pas' and 'anglais' are completely silent. Raise your voice slightly at the end of 'anglais ?'.",
+      "grammarNote": "Wrap the verb with 'ne ... pas' to say 'I don't understand'. Asking 'Vous parlez anglais ?' with rising intonation is polite and direct.",
+      "pitfall": "Never say 'Je ne comprends pas' abruptly—soften it with 'Excusez-moi' or 'Désolé(e)' first.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Train Station Counter",
+          "lines": [
+            {
+              "speaker": "Alex",
+              "fr": "Désolé, je ne comprends pas. Vous parlez un peu anglais ?",
+              "en": "Sorry, I don't understand. Do you speak a little English?"
+            },
+            {
+              "speaker": "Agent",
+              "fr": "Un petit peu ! Pas de souci, je vais vous aider.",
+              "en": "A little bit! No problem, I'll help you."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I don't understand.",
+      "builderTokens": [
+        "Je",
+        "ne",
+        "comprends",
+        "pas."
+      ],
+      "builderDistractors": [
+        "suis",
+        "parle"
+      ],
+      "clozeSentence": "Désolé, je ne ___ pas.",
+      "clozeAnswer": "comprends",
+      "clozeAccepted": [
+        "comprends"
+      ],
+      "clozeHint": "'Je' present form of 'comprendre' (ends in -ds).",
+      "quizPrompt": "You didn't catch what a clerk said. How do you politely say 'Sorry, I don't understand'?",
+      "quizOptions": [
+        "Désolé, je ne comprends pas.",
+        "Désolé, je suis pas comprendre.",
+        "Pardon, je ne pas comprends.",
+        "Excusez-moi, je comprends rien toi."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Clean 'ne + verb + pas' negation with polite opener.",
+        "Never use 'être' + infinitive for English 'I don't'.",
+        "'Pas' must come AFTER the verb, not before it.",
+        "Broken syntax and overly blunt."
+      ],
+      "packId": "u01-a0-bonjour"
+    },
+    {
+      "id": "u01-10",
+      "unitId": "u01-a0-bonjour",
+      "cefr": "A0",
+      "kind": "pattern",
+      "category": "Survival",
+      "french": "Je viens des États-Unis · J'habite à Lyon.",
+      "english": "I'm from the United States · I live in Lyon.",
+      "ipa": "/ʒə vjɛ̃ de.z‿e.ta.z‿y.ni ʒa.bit a ljɔ̃/",
+      "speechText": "Je viens des États-Unis, j'habite à Lyon.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Double liaison in 'des‿États‿Unis' (/de.ze.ta.zy.ni/); the 'h' in 'j'habite' is completely silent (/ʒa.bit/).",
+      "grammarNote": "Cities ALWAYS take 'à' ('j'habite à Paris / à Lyon'). For 'from' + countries: 'de' (feminine: de France), 'du' (masculine: du Canada), 'des' (plural: des États-Unis).",
+      "pitfall": "Never say '*j'habite en Paris'—cities use 'à', while feminine countries use 'en' ('en France').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Meetup · First Conversation",
+          "lines": [
+            {
+              "speaker": "Chloé",
+              "fr": "Vous venez d'où ?",
+              "en": "Where are you from?"
+            },
+            {
+              "speaker": "Sam",
+              "fr": "Je viens du Canada, mais j'habite à Lyon maintenant.",
+              "en": "I'm from Canada, but I live in Lyon now."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I live in Lyon.",
+      "builderTokens": [
+        "J'habite",
+        "à",
+        "Lyon."
+      ],
+      "builderDistractors": [
+        "en",
+        "de"
+      ],
+      "clozeSentence": "Je viens du Canada, mais j'habite ___ Paris.",
+      "clozeAnswer": "à",
+      "clozeAccepted": [
+        "à"
+      ],
+      "clozeHint": "Preposition always used before city names (with a grave accent).",
+      "quizPrompt": "How do you say 'I live in Paris' in French?",
+      "quizOptions": [
+        "J'habite à Paris.",
+        "J'habite en Paris.",
+        "Je habite dans Paris.",
+        "Je suis habiter à Paris."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Elided 'j'habite' + 'à' before any city name.",
+        "'En' is for feminine countries ('en France'), not cities.",
+        "Must elide 'je' -> 'j'' before mute 'h', and use 'à'.",
+        "French does not use 'être' as a helper for present tense."
+      ],
+      "packId": "u01-a0-bonjour"
+    },
+    {
+      "id": "u01-11",
+      "unitId": "u01-a0-bonjour",
+      "cefr": "A0",
+      "kind": "pattern",
+      "category": "Survival",
+      "french": "Un, deux, trois, quatre, cinq · dix, vingt",
+      "english": "1, 2, 3, 4, 5 · 10, 20 (essential survival numbers)",
+      "ipa": "/œ̃ dø tʁwa katʁ sɛ̃k dis vɛ̃/",
+      "speechText": "Un, deux, trois, quatre, cinq, dix, vingt.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Alone, 'six' (/sis/) and 'dix' (/dis/) pronounce final /s/; before a consonant they drop it ('dix minutes' -> /di mi.nyt/), and before a vowel they link with /z/ ('dix euros' -> /di.z‿ø.ʁo/). 'Vingt' ends in silent '-gt' (/vɛ̃/).",
+      "grammarNote": "Numbers 1–20 unlock prices, café orders ('deux cafés'), platform numbers, and telling time. Notice 'un' becomes 'une' before feminine nouns ('une baguette').",
+      "pitfall": "Watch 'un' vs. 'une': say 'un café' (masc.) but 'une table pour deux' (fem.).",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Bistro Host Stand",
+          "lines": [
+            {
+              "speaker": "Serveur",
+              "fr": "Bonjour ! Une table pour combien de personnes ?",
+              "en": "Hello! A table for how many people?"
+            },
+            {
+              "speaker": "Elena",
+              "fr": "Pour trois personnes, s'il vous plaît.",
+              "en": "For three people, please."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "A table for three people, please.",
+      "builderTokens": [
+        "Une",
+        "table",
+        "pour",
+        "trois",
+        "personnes,",
+        "s'il vous plaît."
+      ],
+      "builderDistractors": [
+        "Un",
+        "quatre"
+      ],
+      "clozeSentence": "Bonjour, une table pour ___ personnes, s'il vous plaît.",
+      "clozeAnswer": "deux",
+      "clozeAccepted": [
+        "deux",
+        "trois",
+        "quatre",
+        "cinq"
+      ],
+      "clozeHint": "French number '2' (spelled d-e-u-x).",
+      "quizPrompt": "You want to ask for a table for two at a restaurant. Which is natural?",
+      "quizOptions": [
+        "Bonjour, une table pour deux, s'il vous plaît.",
+        "Bonjour, un table pour deux.",
+        "Table deux merci.",
+        "Une table de vingt pour deux."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Polite 'Bonjour', feminine 'une table', and 'pour deux'.",
+        "'Table' is feminine ('une table', not 'un table').",
+        "Too telegraphic and misses 'Bonjour'.",
+        "Nonsensical phrasing."
+      ],
+      "packId": "u01-a0-bonjour"
+    },
+    {
+      "id": "u01-12",
+      "unitId": "u01-a0-bonjour",
+      "cefr": "A0",
+      "kind": "phrase",
+      "category": "Survival",
+      "french": "Comment ça s'écrit ? · Ça s'écrit…",
+      "english": "How is that spelled? · It's spelled…",
+      "ipa": "/kɔ.mɑ̃ sa se.kʁi/",
+      "speechText": "Comment ça s'écrit ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Smooth linking across 'ça s'écrit' (/sa.se.kʁi/); final '-t' is completely silent.",
+      "grammarNote": "Literally 'How does it write itself?' ('s'écrire'). Essential when checking into hotels, giving your email, or learning a new street name.",
+      "pitfall": "English learners try '*Comment épeler ?'—native French speakers almost always say 'Comment ça s'écrit ?'.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Hotel Check-In",
+          "lines": [
+            {
+              "speaker": "Réceptionniste",
+              "fr": "Votre nom, s'il vous plaît ? Comment ça s'écrit ?",
+              "en": "Your name, please? How is it spelled?"
+            },
+            {
+              "speaker": "Noah",
+              "fr": "Ça s'écrit B-R-O-W-N.",
+              "en": "It's spelled B-R-O-W-N."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "How is that spelled?",
+      "builderTokens": [
+        "Comment",
+        "ça",
+        "s'écrit",
+        "?"
+      ],
+      "builderDistractors": [
+        "est",
+        "parle"
+      ],
+      "clozeSentence": "Pardon, comment ça ___ ?",
+      "clozeAnswer": "s'écrit",
+      "clozeAccepted": [
+        "s'écrit"
+      ],
+      "clozeHint": "Reflexive form of 'écrire' ('writes itself', with acute accent on é).",
+      "quizPrompt": "You hear an unfamiliar French street name and want to ask how to spell it. What do you ask?",
+      "quizOptions": [
+        "Excusez-moi, comment ça s'écrit ?",
+        "Comment c'est lettre ?",
+        "Quoi est l'alphabet ?",
+        "Où ça s'écrit ?"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "The exact everyday French question for 'How do you spell that?'.",
+        "Literal word-by-word translation.",
+        "Means 'What is the alphabet?'.",
+        "'Où' means 'where', not 'how'."
       ],
       "packId": "u01-a0-bonjour"
     }

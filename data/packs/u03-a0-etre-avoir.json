@@ -6,7 +6,7 @@
     "description": "Core verbs être (to be) and avoir (to have), casual 'on' for 'we', feelings with avoir, and ne…pas negation.",
     "category": "Grammar",
     "cefr": "A0",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "source": "Clarté Curated Curriculum",
     "unitNumber": 3
   },
@@ -507,6 +507,271 @@
         "'Besoin' is a noun ('need'), not a verb.",
         "Requires 'avoir', not 'être'.",
         "Missing mandatory 'de -> d''."
+      ],
+      "packId": "u03-a0-etre-avoir"
+    },
+    {
+      "id": "u03-08",
+      "unitId": "u03-a0-etre-avoir",
+      "cefr": "A0",
+      "kind": "pattern",
+      "category": "Grammar",
+      "french": "J'ai trente ans. · Quel âge avez-vous ?",
+      "english": "I am thirty years old. · How old are you?",
+      "ipa": "/ʒe tʁɑ̃t ɑ̃ kɛl ɑʒ a.ve vu/",
+      "speechText": "J'ai trente ans. Et vous, quel âge avez-vous ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Link 'trente' to 'ans' (/tʁɑ̃.tɑ̃/) and 'vous' to nothing at the end; final '-s' in 'ans' is silent.",
+      "grammarNote": "French ALWAYS uses 'avoir' (to have) for age, NEVER 'être': literally 'I have 30 years' ('J'ai trente ans'). Never drop the word 'ans'!",
+      "pitfall": "Saying '*Je suis trente' is the #1 beginner error—always use 'J'ai [number] ans'.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Doctor's Reception",
+          "lines": [
+            {
+              "speaker": "Secrétaire",
+              "fr": "Quel âge avez-vous, monsieur ?",
+              "en": "How old are you, sir?"
+            },
+            {
+              "speaker": "Lucas",
+              "fr": "J'ai vingt-huit ans.",
+              "en": "I'm twenty-eight years old."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I am thirty years old.",
+      "builderTokens": [
+        "J'ai",
+        "trente",
+        "ans."
+      ],
+      "builderDistractors": [
+        "Je suis",
+        "âge"
+      ],
+      "clozeSentence": "J'___ vingt-cinq ans.",
+      "clozeAnswer": "ai",
+      "clozeAccepted": [
+        "ai"
+      ],
+      "clozeHint": "'Je' form of 'avoir' used to state your age.",
+      "quizPrompt": "How do you say 'I am 30 years old' in French?",
+      "quizOptions": [
+        "J'ai trente ans.",
+        "Je suis trente ans.",
+        "Je suis trente.",
+        "J'ai trente."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "French uses 'avoir' + number + 'ans'.",
+        "Never use 'être' ('je suis') for age.",
+        "Wrong verb and missing 'ans'.",
+        "Missing mandatory 'ans' ('years')."
+      ],
+      "packId": "u03-a0-etre-avoir"
+    },
+    {
+      "id": "u03-09",
+      "unitId": "u03-a0-etre-avoir",
+      "cefr": "A0",
+      "kind": "phrase",
+      "category": "Grammar",
+      "french": "J'ai faim · J'ai soif · J'ai froid · J'ai chaud",
+      "english": "I'm hungry · I'm thirsty · I'm cold · I'm hot",
+      "ipa": "/ʒe fɛ̃ ʒe swaf ʒe fʁwa ʒe ʃo/",
+      "speechText": "J'ai faim, j'ai soif, j'ai froid, j'ai chaud.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Silent final '-d' in 'froid' (/fʁwa/) and 'chaud' (/ʃo/), whereas final '-f' in 'soif' (/swaf/) IS pronounced!",
+      "grammarNote": "Core physical sensations use 'avoir' + noun ('I have hunger/thirst/cold/heat'), NOT 'être'. Add 'très' to intensify: 'J'ai très soif !'.",
+      "pitfall": "Never say '*Je suis chaud(e)' for feeling hot in warm weather—in French that has a suggestive slang meaning! Always say 'J'ai chaud'.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Walking in Winter",
+          "lines": [
+            {
+              "speaker": "Nina",
+              "fr": "Brrr, j'ai froid ! On prend un chocolat chaud ?",
+              "en": "Brrr, I'm cold! Shall we get a hot chocolate?"
+            },
+            {
+              "speaker": "Théo",
+              "fr": "Bonne idée, j'ai faim aussi !",
+              "en": "Good idea, I'm hungry too!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I'm cold and I'm hungry.",
+      "builderTokens": [
+        "J'ai",
+        "froid",
+        "et",
+        "j'ai",
+        "faim."
+      ],
+      "builderDistractors": [
+        "Je suis",
+        "chaud"
+      ],
+      "clozeSentence": "On s'arrête au café ? J'___ très soif.",
+      "clozeAnswer": "ai",
+      "clozeAccepted": [
+        "ai"
+      ],
+      "clozeHint": "'Avoir' (not 'être') is required for thirst, hunger, cold, and heat.",
+      "quizPrompt": "It's 35°C outside and you want to say 'I'm hot'. Which is right?",
+      "quizOptions": [
+        "J'ai très chaud !",
+        "Je suis très chaud !",
+        "C'est chaud moi !",
+        "Je fais chaud !"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Avoir chaud' is the only natural, safe way to say you feel warm/hot.",
+        "Never use 'être chaud' for body temperature—it has an unintended slang meaning!",
+        "Ungrammatical.",
+        "'Il fait chaud' describes the weather, not your personal sensation."
+      ],
+      "packId": "u03-a0-etre-avoir"
+    },
+    {
+      "id": "u03-10",
+      "unitId": "u03-a0-etre-avoir",
+      "cefr": "A0",
+      "kind": "pattern",
+      "category": "Grammar",
+      "french": "Il est français · Elle est française.",
+      "english": "He is French · She is French. (adjective gender agreement)",
+      "ipa": "/il ɛ fʁɑ̃.sɛ ɛl ɛ fʁɑ̃.sɛz/",
+      "speechText": "Il est français, elle est française.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Adding feminine '-e' wakes up the silent final consonant! 'Français' (/fʁɑ̃.sɛ/, silent -s) -> 'française' (/fʁɑ̃.sɛz/, audible /z/). Same for 'petit / petite' and 'grand / grande'!",
+      "grammarNote": "French adjectives match the gender of the person or noun they describe. Usually add '-e' for feminine (content -> contente, fatigué -> fatiguée). Note: nationalities are NOT capitalized as adjectives!",
+      "pitfall": "Don't add an article before professions or nationalities after 'être': say 'Elle est française / Elle est médecin', NOT '*Elle est une française'.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Introducing a Friend",
+          "lines": [
+            {
+              "speaker": "Camille",
+              "fr": "C'est Sofia. Elle est espagnole et elle est architecte.",
+              "en": "This is Sofia. She's Spanish and she's an architect."
+            },
+            {
+              "speaker": "Liam",
+              "fr": "Enchanté Sofia !",
+              "en": "Nice to meet you, Sofia!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "She is French.",
+      "builderTokens": [
+        "Elle",
+        "est",
+        "française."
+      ],
+      "builderDistractors": [
+        "français.",
+        "une"
+      ],
+      "clozeSentence": "Claire habite à Bordeaux ; elle est ___.",
+      "clozeAnswer": "française",
+      "clozeAccepted": [
+        "française"
+      ],
+      "clozeHint": "Feminine form of 'français' (add -e, lowercase).",
+      "quizPrompt": "How do you say 'She is ready' (using 'prêt / prête')?",
+      "quizOptions": [
+        "Elle est prête.",
+        "Elle est prêt.",
+        "Elle a prête.",
+        "Elle est une prête."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Feminine subject 'elle' takes 'être' + feminine adjective 'prête' (with audible /t/).",
+        "Masculine form does not agree with 'elle'.",
+        "'Ready' takes 'être', not 'avoir'.",
+        "No article before a standalone adjective."
+      ],
+      "packId": "u03-a0-etre-avoir"
+    },
+    {
+      "id": "u03-11",
+      "unitId": "u03-a0-etre-avoir",
+      "cefr": "A0",
+      "kind": "pattern",
+      "category": "Grammar",
+      "french": "Il n'y a pas de problème · Il n'y a plus de pain.",
+      "english": "There is no problem · There is no more bread.",
+      "ipa": "/il nja pa də pʁɔ.blɛm il nja ply də pɛ̃/",
+      "speechText": "Il n'y a pas de problème.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "In everyday spoken French, 'il n'y a pas' glides smoothly into /ja pa/ ('ya pa')—know both the full written form and the fast spoken rhythm!",
+      "grammarNote": "Negate 'il y a' by wrapping 'y a' with 'n' ... pas' ('il n'y a pas'). Replace 'pas' with 'plus' for 'no more / out of' ('il n'y a plus de croissants'). After negation, 'un/une/des' collapse to 'de'!",
+      "pitfall": "Never say '*Il n'y a pas un problème'—after 'pas', indefinite articles collapse to bare 'de' ('pas de problème').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Café · Late Afternoon",
+          "lines": [
+            {
+              "speaker": "Serveur",
+              "fr": "Désolé, il n'y a plus de croissants aujourd'hui.",
+              "en": "Sorry, there are no croissants left today."
+            },
+            {
+              "speaker": "Maya",
+              "fr": "Il n'y a pas de problème, je prends un café.",
+              "en": "No problem, I'll take an espresso."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "There is no problem.",
+      "builderTokens": [
+        "Il",
+        "n'y",
+        "a",
+        "pas",
+        "de",
+        "problème."
+      ],
+      "builderDistractors": [
+        "un",
+        "est"
+      ],
+      "clozeSentence": "Il n'y a pas ___ problème !",
+      "clozeAnswer": "de",
+      "clozeAccepted": [
+        "de"
+      ],
+      "clozeHint": "After 'pas', 'un/une/des' always collapse to this 2-letter word.",
+      "quizPrompt": "How do you say 'There is no Wi-Fi here'?",
+      "quizOptions": [
+        "Il n'y a pas de wifi ici.",
+        "Il n'y a pas un wifi ici.",
+        "Il ne est pas wifi ici.",
+        "Pas il y a le wifi ici."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Exact 'il n'y a pas de + noun' pattern.",
+        "Indefinite 'un' must collapse to 'de' after negation.",
+        "Wrong verb ('être' instead of 'il y a').",
+        "Wrong word order."
       ],
       "packId": "u03-a0-etre-avoir"
     }
