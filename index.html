@@ -1919,8 +1919,6 @@
     }
 
     /* ==================== PEDAGOGY & HABIT COMPONENTS ==================== */
-    .seg-tabs-3 { grid-template-columns: repeat(3, 1fr); }
-
     .week-strip {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -4638,7 +4636,9 @@
         gradedCorrect: 0,
         combo: 0,
         xpEarned: 0,
-        xpAwarded: false,
+        xpCommitted: 0,
+        bonusAwarded: false,
+        lessonCounted: false,
         finished: false
       };
       document.body.classList.add('overlay-open');
@@ -5056,25 +5056,28 @@
       L.completedCount++;
       if (L.index + 1 >= L.steps.length) {
         L.finished = true;
-        if (!L.xpAwarded) {
-          L.xpAwarded = true;
-          const hadEngagement = L.xpEarned > 0 || L.gradedAttempts > 0;
-          if (hadEngagement) {
-            const bonus = L.xpEarned > 0 ? 15 : 5;
-            L.xpEarned += bonus;
-            awardXp(L.xpEarned, true);
-          }
+        const hadEngagement = L.xpEarned > 0 || L.gradedAttempts > 0;
+        if (hadEngagement && !L.bonusAwarded) {
+          L.bonusAwarded = true;
+          L.xpEarned += (L.xpEarned > 0 ? 15 : 5);
+        }
+        const deltaXp = Math.max(0, L.xpEarned - (L.xpCommitted || 0));
+        if (deltaXp > 0) {
+          const countLessonNow = hadEngagement && !L.lessonCounted;
+          if (countLessonNow) L.lessonCounted = true;
+          L.xpCommitted = L.xpEarned;
+          awardXp(deltaXp, countLessonNow);
+        }
 
-          // Auto-advance active unit if current unit is now 100% mastered
-          if (L.unitId) {
-            const cards = getUnitCards(L.unitId);
-            if (cards.length && cards.every(c => c.status === 'mastered')) {
-              const all = getAllUnitEntries();
-              const idx = all.findIndex(u => u.id === L.unitId);
-              if (idx >= 0 && all[idx + 1]) {
-                appState.activeUnitId = all[idx + 1].id;
-                localStorage.setItem(STORAGE_KEYS.ACTIVE_UNIT, appState.activeUnitId);
-              }
+        // Auto-advance active unit if current unit is now 100% mastered
+        if (L.unitId) {
+          const cards = getUnitCards(L.unitId);
+          if (cards.length && cards.every(c => c.status === 'mastered')) {
+            const all = getAllUnitEntries();
+            const idx = all.findIndex(u => u.id === L.unitId);
+            if (idx >= 0 && all[idx + 1]) {
+              appState.activeUnitId = all[idx + 1].id;
+              localStorage.setItem(STORAGE_KEYS.ACTIVE_UNIT, appState.activeUnitId);
             }
           }
         }
@@ -5149,9 +5152,9 @@
 
       if (railEl) {
         const maxIdx = Math.max(L.maxIndex || 0, L.index);
-        railEl.innerHTML = L.steps.map((_, sIdx) => {
+        railEl.innerHTML = L.steps.map((st, sIdx) => {
           const isCurrent = !L.finished && sIdx === L.index;
-          const isDone = L.finished || sIdx < L.index || (sIdx <= maxIdx && L.steps[sIdx]?.answered);
+          const isDone = L.finished || sIdx < L.index || (sIdx <= maxIdx && Boolean(st?.answered || st?.visited));
           const canJump = sIdx <= maxIdx;
           const cls = isCurrent ? 'is-current' : (isDone ? 'is-done' : '');
           return `<button type="button" data-action="lesson-jump-step" data-step="${sIdx}" ${canJump ? '' : 'disabled'} class="step-seg ${cls}" title="Step ${sIdx + 1} of ${L.steps.length}" aria-label="Go to step ${sIdx + 1}"></button>`;
@@ -5814,6 +5817,13 @@
 
     // ==================== ROUTER, HISTORY & RENDER ORCHESTRATOR ====================
     const ROOT_VIEWS = new Set(['learn', 'review', 'grammar', 'reference']);
+    let currentHistoryDepth = 0;
+
+    function cloneNavStack(stack = appState.navHistory) {
+      return Array.isArray(stack)
+        ? stack.map(e => ({ view: e.view, unitId: e.unitId, refTab: e.refTab }))
+        : [];
+    }
 
     function describeNavEntry(entry) {
       if (!entry) return 'All Units';
@@ -5830,10 +5840,51 @@
       return 'Previous';
     }
 
-    function buildRouteHash(view, unitId) {
+    function buildRouteHash(view, unitId = appState.selectedUnitId, refTab = appState.ref.tab) {
       if (view === 'unit' && unitId) return `#unit/${encodeURIComponent(unitId)}`;
-      if (view === 'learn') return '#learn';
-      return `#${view}`;
+      if (view === 'reference') return refTab === 'verbs' ? '#phrasebook/verbs' : '#phrasebook';
+      if (view === 'grammar') return '#grammar';
+      if (view === 'review') return '#review';
+      return '#learn';
+    }
+
+    function buildHistoryState(view, unitId, refTab, navStack, depth) {
+      return {
+        clarte: true,
+        view,
+        unitId,
+        refTab,
+        navStack: cloneNavStack(navStack),
+        depth: Math.max(0, Math.floor(Number(depth) || 0))
+      };
+    }
+
+    function parseHashRoute(hashStr = window.location.hash) {
+      const raw = (hashStr || '').replace(/^#/, '').trim();
+      if (!raw) return null;
+      if (raw.startsWith('unit/')) {
+        let uId = '';
+        try {
+          uId = decodeURIComponent(raw.slice(5)).trim();
+        } catch (_) {
+          return { view: 'learn', unitId: appState.selectedUnitId, refTab: appState.ref.tab, invalid: true };
+        }
+        if (uId && getAllUnitEntries().some(u => u.id === uId)) {
+          return { view: 'unit', unitId: uId, refTab: appState.ref.tab };
+        }
+        return { view: 'learn', unitId: appState.selectedUnitId, refTab: appState.ref.tab, invalid: true };
+      }
+      const lower = raw.toLowerCase();
+      if (lower === 'learn') return { view: 'learn', unitId: appState.selectedUnitId, refTab: appState.ref.tab };
+      if (lower === 'review') return { view: 'review', unitId: appState.selectedUnitId, refTab: appState.ref.tab };
+      if (lower === 'grammar') return { view: 'grammar', unitId: appState.selectedUnitId, refTab: appState.ref.tab };
+      if (lower === 'phrasebook' || lower === 'reference' || lower === 'phrasebook/vocab' || lower === 'reference/vocab') {
+        return { view: 'reference', unitId: appState.selectedUnitId, refTab: 'cards' };
+      }
+      if (lower === 'phrasebook/verbs' || lower === 'reference/verbs') {
+        return { view: 'reference', unitId: appState.selectedUnitId, refTab: 'verbs' };
+      }
+      return { view: 'learn', unitId: appState.selectedUnitId, refTab: appState.ref.tab, invalid: true };
     }
 
     function syncNavTabs() {
@@ -5888,15 +5939,16 @@
     function navigate(view, opts = {}) {
       const validViews = ['learn', 'unit', 'review', 'grammar', 'reference'];
       const targetView = validViews.includes(view) ? view : 'learn';
-      const targetRefTab = opts.refTab || null;
       const targetUnitId = opts.unitId || appState.selectedUnitId;
-      const nextRefTab = targetRefTab || (appState.ref.tab === 'verbs' ? 'verbs' : 'cards');
+      const nextRefTab = opts.refTab
+        ? (opts.refTab === 'verbs' ? 'verbs' : 'cards')
+        : (appState.ref.tab === 'verbs' ? 'verbs' : 'cards');
 
       const isSame = appState.view === targetView
         && (targetView !== 'unit' || appState.selectedUnitId === targetUnitId)
         && (targetView !== 'reference' || appState.ref.tab === nextRefTab);
 
-      if (!opts.fromBack && !opts.fromHash && !isSame) {
+      if (!opts.fromHistory && !isSame) {
         if (ROOT_VIEWS.has(targetView) && !opts.keepContext) {
           // Switching between peer top-level tabs resets drill-down stack cleanly (UX standard)
           appState.navHistory = [];
@@ -5908,16 +5960,30 @@
           });
           if (appState.navHistory.length > 30) appState.navHistory.shift();
         }
-        try {
-          const hash = buildRouteHash(targetView, targetUnitId);
-          window.history.pushState({ clarte: true, view: targetView, unitId: targetUnitId, refTab: nextRefTab }, '', hash);
-        } catch (_) {}
+        const hash = buildRouteHash(targetView, targetUnitId, nextRefTab);
+        if (opts.replace) {
+          try {
+            window.history.replaceState(
+              buildHistoryState(targetView, targetUnitId, nextRefTab, appState.navHistory, currentHistoryDepth),
+              '',
+              hash
+            );
+          } catch (_) {}
+        } else {
+          currentHistoryDepth += 1;
+          try {
+            window.history.pushState(
+              buildHistoryState(targetView, targetUnitId, nextRefTab, appState.navHistory, currentHistoryDepth),
+              '',
+              hash
+            );
+          } catch (_) {}
+        }
       }
 
       appState.view = targetView;
       if (opts.unitId) appState.selectedUnitId = opts.unitId;
-      if (targetRefTab) appState.ref.tab = targetRefTab;
-      else if (appState.ref.tab !== 'verbs') appState.ref.tab = 'cards';
+      appState.ref.tab = nextRefTab;
 
       validViews.forEach(v => {
         document.getElementById(`view-${v}`)?.classList.toggle('hidden', v !== targetView);
@@ -5930,52 +5996,101 @@
     }
 
     function goBack() {
-      const prev = appState.navHistory.pop();
-      if (prev) {
-        try {
-          window.history.replaceState({ clarte: true, view: prev.view, unitId: prev.unitId }, '', buildRouteHash(prev.view, prev.unitId));
-        } catch (_) {}
-        navigate(prev.view, { unitId: prev.unitId, refTab: prev.refTab, fromBack: true });
-      } else {
-        try {
-          window.history.replaceState({ clarte: true, view: 'learn' }, '', '#learn');
-        } catch (_) {}
-        navigate('learn', { fromBack: true });
+      const stateDepth = Number(window.history.state?.depth);
+      const activeDepth = Number.isFinite(stateDepth) ? stateDepth : currentHistoryDepth;
+      if (appState.navHistory.length > 0 && activeDepth > 0) {
+        window.history.back();
+        return;
       }
+      const prev = appState.navHistory.pop();
+      const nextView = prev ? prev.view : 'learn';
+      const nextUnitId = prev?.unitId || appState.selectedUnitId;
+      const nextRefTab = prev?.refTab || appState.ref.tab;
+      if (ROOT_VIEWS.has(nextView)) appState.navHistory = [];
+      try {
+        const hash = buildRouteHash(nextView, nextUnitId, nextRefTab);
+        window.history.replaceState(
+          buildHistoryState(nextView, nextUnitId, nextRefTab, appState.navHistory, activeDepth),
+          '',
+          hash
+        );
+      } catch (_) {}
+      navigate(nextView, { unitId: nextUnitId, refTab: nextRefTab, fromHistory: true });
     }
 
-    function applyRouteFromHash() {
-      const raw = (window.location.hash || '').replace(/^#/, '').trim();
-      if (!raw) return false;
-      if (raw.startsWith('unit/')) {
-        const uId = decodeURIComponent(raw.slice(5));
-        if (uId && getAllUnitEntries().some(u => u.id === uId)) {
-          navigate('unit', { unitId: uId, fromHash: true });
-          return true;
+    function applyRouteFromHash(opts = {}) {
+      const initial = Boolean(opts.initial);
+      const parsed = parseHashRoute();
+      if (!parsed) {
+        if (initial) {
+          currentHistoryDepth = 0;
+          appState.navHistory = [];
+          try {
+            const hash = buildRouteHash(appState.view, appState.selectedUnitId, appState.ref.tab);
+            window.history.replaceState(
+              buildHistoryState(appState.view, appState.selectedUnitId, appState.ref.tab, [], 0),
+              '',
+              hash
+            );
+          } catch (_) {}
+          return false;
         }
-      }
-      if (['learn', 'review', 'grammar', 'reference'].includes(raw)) {
-        navigate(raw, { fromHash: true });
+        currentHistoryDepth += 1;
+        appState.navHistory = [];
+        try {
+          window.history.replaceState(
+            buildHistoryState('learn', appState.selectedUnitId, appState.ref.tab, [], currentHistoryDepth),
+            '',
+            '#learn'
+          );
+        } catch (_) {}
+        navigate('learn', { fromHistory: true });
         return true;
       }
-      return false;
+
+      if (initial) {
+        currentHistoryDepth = 0;
+        appState.navHistory = [];
+      } else {
+        currentHistoryDepth += 1;
+        if (ROOT_VIEWS.has(parsed.view)) {
+          appState.navHistory = [];
+        } else if (appState.view !== 'unit' || appState.selectedUnitId !== parsed.unitId) {
+          appState.navHistory.push({
+            view: appState.view,
+            unitId: appState.selectedUnitId,
+            refTab: appState.ref.tab
+          });
+          if (appState.navHistory.length > 30) appState.navHistory.shift();
+        }
+      }
+
+      const canonicalHash = buildRouteHash(parsed.view, parsed.unitId, parsed.refTab);
+      try {
+        window.history.replaceState(
+          buildHistoryState(parsed.view, parsed.unitId, parsed.refTab, appState.navHistory, currentHistoryDepth),
+          '',
+          canonicalHash
+        );
+      } catch (_) {}
+      navigate(parsed.view, { unitId: parsed.unitId, refTab: parsed.refTab, fromHistory: true });
+      return true;
     }
 
     window.addEventListener('popstate', (e) => {
       const guidebookOpen = !document.getElementById('guidebook-modal')?.classList.contains('hidden');
       const settingsOpen = !document.getElementById('settings-modal')?.classList.contains('hidden');
-      if (guidebookOpen) { closeModal('guidebook-modal'); return; }
-      if (settingsOpen) { closeModal('settings-modal'); return; }
-      if (appState.lesson) { closeLesson(); return; }
+      if (guidebookOpen) closeModal('guidebook-modal');
+      if (settingsOpen) closeModal('settings-modal');
+      if (appState.lesson) closeLesson();
+
       if (e.state && e.state.clarte && e.state.view) {
-        if (ROOT_VIEWS.has(e.state.view)) appState.navHistory = [];
-        else if (appState.navHistory.length) appState.navHistory.pop();
-        navigate(e.state.view, { unitId: e.state.unitId, refTab: e.state.refTab, fromHash: true });
+        currentHistoryDepth = Math.max(0, Math.floor(Number(e.state.depth) || 0));
+        appState.navHistory = ROOT_VIEWS.has(e.state.view) ? [] : cloneNavStack(e.state.navStack);
+        navigate(e.state.view, { unitId: e.state.unitId, refTab: e.state.refTab, fromHistory: true });
         return;
       }
-      if (!applyRouteFromHash() && (appState.navHistory.length > 0 || appState.view !== 'learn')) {
-        goBack();
-      }
+      applyRouteFromHash({ initial: false });
     });
 
     function renderAll() {
@@ -6027,7 +6142,7 @@
       }
 
       // Reference & Grammar actions
-      if (action === 'set-ref-tab') { appState.ref.tab = el.dataset.tab || 'cards'; renderReferenceView(); return; }
+      if (action === 'set-ref-tab') { navigate('reference', { refTab: el.dataset.tab || 'cards' }); return; }
       if (action === 'set-ref-filter') { appState.ref.filter = el.dataset.filter || 'all'; appState.ref.page = 1; renderReferenceView(); return; }
       if (action === 'clear-ref-search') {
         appState.ref.query = '';
@@ -6326,7 +6441,7 @@
       }
 
       await initStorageAndPacks();
-      if (!applyRouteFromHash()) {
+      if (!applyRouteFromHash({ initial: true })) {
         renderAll();
       }
     });
