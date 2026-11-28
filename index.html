@@ -2570,7 +2570,7 @@
         title: 'French Sound Rules & Silent Letters',
         summary: 'French spelling looks tricky until you learn 4 reliable patterns that unlock 80% of pronunciation.',
         rules: [
-          { title: 'The CaReFuL Rule', body: 'Final consonants are usually SILENT (-s, -t, -d, -x, -p, -z), EXCEPT C, R, F, L are often pronounced.', example: 'bonjour, merci, soif, hôtel', speak: 'bonjour, merci, soif, hôtel' },
+          { title: 'The CaReFuL Rule', body: 'Final consonants are usually SILENT (-s, -t, -d, -x, -p, -z), EXCEPT C, R, F, L are often pronounced.', example: 'sac, bonjour, soif, hôtel', speak: 'sac, bonjour, soif, hôtel' },
           { title: 'Silent Verb Endings', body: 'In regular -er verbs, -e, -es, and -ent are 100% silent: je parle, tu parles, ils parlent sound identical (/paʁl/).', example: 'je parle · ils parlent', speak: 'je parle, ils parlent' },
           { title: 'Nasal Vowels (on / an / in)', body: 'When a vowel + n/m ends a syllable, let air flow through your nose without tapping the hard "n".', example: 'bon, croissant, matin, un', speak: 'bon, croissant, matin, un' },
           { title: 'Mandatory Liaison', body: 'Link a normally silent final -s, -z, -x, or -n onto a following vowel for smooth French flow.', example: 'les‿amis · nous‿avons · un‿hôtel', speak: 'les amis, nous avons, un hôtel' }
@@ -2638,7 +2638,8 @@
           { title: '1. Explicit Rule → Immediate Use', body: 'Understand the 15-second English grammar rule first (Babbel), then apply it immediately in active exercises instead of guessing blindly.', example: 'Grammar Snapshot → Sentence Builder', speak: 'Bonjour, je voudrais un café.' },
           { title: '2. Expanding Spaced Repetition', body: 'Cards move across 5 memory levels (4h → 1d → 3d → 7d → 21d) so you review right before you forget—not too early, not too late.', example: 'Review tab → Daily Review', speak: "C'est combien, s'il vous plaît ?" },
           { title: '3. Shadowing & Echo Speaking', body: 'Listen slow (0.72x) for liaison, listen at 1.0x for French melody, then speak aloud immediately to train your mouth muscles.', example: 'Review → Shadow & Speak', speak: 'Excusez-moi, pouvez-vous répéter plus lentement ?' },
-          { title: '4. Chunking & Dual Coding', body: 'Learn full practical chunks (J’ai besoin d’aide) paired with audio and gender colors rather than isolated word lists.', example: 'Match Pairs + Real-Life Dialogues', speak: "J'ai besoin d'aide, s'il vous plaît." }
+          { title: '4. Chunking & Dual Coding', body: 'Learn full practical chunks (J’ai besoin d’aide) paired with audio and gender colors rather than isolated word lists.', example: 'Match Pairs + Real-Life Dialogues', speak: "J'ai besoin d'aide, s'il vous plaît." },
+          { title: '5. Interleaving & Mistake Re-Queuing', body: 'Mixing listening, building, cloze typing, and dialogues strengthens flexible recall—and missed items automatically return before a lesson ends.', example: 'Bite-Sized Lessons + Daily Quests', speak: 'Je ne comprends pas, pouvez-vous répéter ?' }
         ]
       }
     ];
@@ -4000,7 +4001,12 @@
     }
 
     function shortEnglishLabel(item) {
-      return item.english.split('·')[0].replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+      return item.english
+        .replace(/\s*\([^)]*\)\s*/g, ' ')
+        .split('·')[0]
+        .replace(/\s+([.,!?;:])/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
     }
 
     function createStep(type, item, extra = {}) {
@@ -4133,13 +4139,15 @@
       });
 
       // Phase 4: Shadowing & Echo Speaking (slow -> natural -> speak aloud)
-      const shadowCard = selected[Math.min(1, selected.length - 1)] || selected[0];
+      const tailCards = selected.slice(4);
+      const shadowCard = tailCards[0] || selected[Math.min(1, selected.length - 1)] || selected[0];
       if (shadowCard) {
         steps.push(createStep('shadow', shadowCard));
       }
 
       // Phase 5: Babbel Real-Life Dialogue Roleplay to close the lesson
-      const dlgCard = selected.find(c => (c.dialogues?.[0]?.lines?.length || 0) >= 2) || selected[0];
+      const dlgCandidates = [...tailCards.slice(1), ...selected.slice().reverse()];
+      const dlgCard = dlgCandidates.find(c => c && (c.dialogues?.[0]?.lines?.length || 0) >= 2) || selected[0];
       if (dlgCard) {
         steps.push(createStep('dialogue', dlgCard));
       }
@@ -4188,7 +4196,7 @@
         steps.push(createStep('match', unique[0], { pairs: unique.slice(0, 4) }));
       }
       const modes = ['builder', 'ear', 'cloze', 'dialogue', 'shadow', 'quiz'];
-      unique.slice(0, 5).forEach((c, idx) => steps.push(createStep(modes[idx % modes.length], c)));
+      unique.forEach((c, idx) => steps.push(createStep(modes[idx % modes.length], c)));
 
       openLessonSession({
         kind: 'review',
@@ -4232,6 +4240,11 @@
         }
       } else {
         steps = shuffled.slice(0, 6).map(c => createStep(mode, c));
+      }
+
+      if (!steps.length) {
+        showToast('Need at least 2 cards installed for this drill.');
+        return;
       }
 
       const titles = {
@@ -4382,6 +4395,12 @@
     function startShadowListening() {
       const step = currentLessonStep();
       if (!step || step.type !== 'shadow' || step.answered) return;
+      if (step.isListening) {
+        stopActiveRecognition();
+        step.isListening = false;
+        renderLesson();
+        return;
+      }
       const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!Rec) {
         showToast('Voice recognition is unavailable here — tap "I said it aloud ✓" after echoing!');
@@ -4400,7 +4419,7 @@
       renderLesson();
 
       rec.onresult = (event) => {
-        if (currentLessonStep() !== step) return;
+        if (activeRecognition !== rec || currentLessonStep() !== step) return;
         const transcript = event.results?.[0]?.[0]?.transcript || '';
         step.isListening = false;
         step.heardTranscript = transcript;
@@ -4424,7 +4443,7 @@
       };
 
       rec.onerror = () => {
-        if (currentLessonStep() !== step) return;
+        if (activeRecognition !== rec || currentLessonStep() !== step) return;
         step.isListening = false;
         activeRecognition = null;
         showToast('Could not hear microphone — you can use "I said it aloud ✓".');
@@ -4432,16 +4451,17 @@
       };
 
       rec.onend = () => {
+        if (activeRecognition !== rec) return;
+        activeRecognition = null;
         if (currentLessonStep() === step && step.isListening) {
           step.isListening = false;
-          activeRecognition = null;
           renderLesson();
         }
       };
 
       try { rec.start(); } catch (_) {
+        if (activeRecognition === rec) activeRecognition = null;
         step.isListening = false;
-        activeRecognition = null;
         renderLesson();
       }
     }
@@ -5082,13 +5102,16 @@
       } else if (step.answered && fb) {
         const btnCls = fb.state === 'ok' ? 'btn-success' : 'btn-danger';
         const btnLbl = fb.state === 'ok' ? 'Continue' : 'Got it';
+        const dockSpeak = (step.type === 'dialogue' && step.dialogueChoices?.[step.dialogueCorrectIdx]?.fr)
+          ? step.dialogueChoices[step.dialogueCorrectIdx].fr
+          : item.speechText;
         dockSlot.innerHTML = `
           <div class="dock-feedback">
             <div style="flex:1;">
               <div class="dock-fb-title">${escapeHtml(fb.title)}</div>
               <div class="dock-fb-text">${escapeHtml(fb.text)}</div>
             </div>
-            <button type="button" data-action="speak" data-speak="${escapeAttr(item.speechText)}" data-rate="1" class="audio-btn" aria-label="Replay audio">${SVG.speaker}</button>
+            <button type="button" data-action="speak" data-speak="${escapeAttr(dockSpeak)}" data-rate="1" class="audio-btn" aria-label="Replay audio">${SVG.speaker}</button>
           </div>
           <div class="dock-actions">
             <button type="button" id="btn-lesson-primary" data-action="lesson-continue" class="btn ${btnCls} btn-full">${btnLbl}</button>

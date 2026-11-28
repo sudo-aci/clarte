@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T09:46:51Z",
+  "generatedAt": "2026-11-28T10:14:02Z",
   "totalItems": 105,
   "units": [
     {
@@ -255,8 +255,8 @@
       "source": "Clarté Curated Curriculum",
       "file": "data/packs/u01-a0-bonjour.json",
       "itemCount": 12,
-      "sizeBytes": 29885,
-      "sha256": "0ab9c9fb0bc59578",
+      "sizeBytes": 29942,
+      "sha256": "749f92117679312b",
       "default": true,
       "unitNumber": 1
     },

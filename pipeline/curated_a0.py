@@ -388,7 +388,7 @@ UNITS_A0: dict[str, list[dict[str, Any]]] = {
             "english": "1, 2, 3, 4, 5 · 10, 20 (essential survival numbers)",
             "ipa": "/œ̃ dø tʁwa katʁ sɛ̃k dis vɛ̃/",
             "speechText": "Un, deux, trois, quatre, cinq, dix, vingt.",
-            "pronunciationTip": "Alone, 'six' (/sis/) and 'dix' (/dis/) pronounce the final /s/, but before a consonant ('dix euros' -> /di.z‿ø.ʁo/ with /z/ liaison!). 'Vingt' ends in silent '-gt' (/vɛ̃/).",
+            "pronunciationTip": "Alone, 'six' (/sis/) and 'dix' (/dis/) pronounce final /s/; before a consonant they drop it ('dix minutes' -> /di mi.nyt/), and before a vowel they link with /z/ ('dix euros' -> /di.z‿ø.ʁo/). 'Vingt' ends in silent '-gt' (/vɛ̃/).",
             "grammarNote": "Numbers 1–20 unlock prices, café orders ('deux cafés'), platform numbers, and telling time. Notice 'un' becomes 'une' before feminine nouns ('une baguette').",
             "pitfall": "Watch 'un' vs. 'une': say 'un café' (masc.) but 'une table pour deux' (fem.).",
             "dialogues": [{
