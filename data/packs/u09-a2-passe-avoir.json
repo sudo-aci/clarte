@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "pack": {
+    "id": "u09-a2-passe-avoir",
+    "name": "Unit 9 · Past Events I (Passé composé + avoir)",
+    "description": "Narrating completed past actions with avoir + regular (-é, -i, -u) and high-frequency irregular past participles.",
+    "category": "Grammar",
+    "cefr": "A2",
+    "version": "1.0.0",
+    "source": "Clarté Curated Curriculum",
+    "unitNumber": 9
+  },
+  "items": [
+    {
+      "id": "u09-01",
+      "unitId": "u09-a2-passe-avoir",
+      "cefr": "A2",
+      "kind": "verb",
+      "category": "Grammar",
+      "french": "Passé composé (-er → -é) — J'ai acheté les billets hier.",
+      "english": "Past events with regular -er verbs (avoir + -é)",
+      "ipa": "/ʒe aʃ.te le bi.jɛ jɛʁ/",
+      "speechText": "Hier soir, on a dîné dans une petite crêperie.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'J'ai acheté' (/ʒe aʃ.te/) vs. present 'j'achète' (/ʒa.ʃɛt/)—listen for 'j'ai' (/ʒe/) + final /e/!",
+      "grammarNote": "Form 'passé composé' for 90% of verbs with present 'avoir' ('j'ai, tu as, on a, nous avons, vous avez, ils ont') + past participle. EVERY '-er' verb simply turns '-er' into '-é' (parler -> parlé, acheter -> acheté, manger -> mangé)!",
+      "pitfall": "Omitting helper 'avoir' ('*Je parlé hier' instead of 'J'ai parlé hier') or dropping the acute accent on '-é'!",
+      "verbMini": {
+        "infinitive": "parler (passé composé)",
+        "gloss": "spoke / have spoken",
+        "tense": "Passé composé",
+        "forms": {
+          "je": "j'ai parlé",
+          "tu": "tu as parlé",
+          "il/elle/on": "il / on a parlé",
+          "nous": "nous avons parlé",
+          "vous": "vous avez parlé",
+          "ils/elles": "ils / elles ont parlé"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Monday Morning Catch-Up",
+          "lines": [
+            {
+              "speaker": "Sonia",
+              "fr": "Tu as passé un bon week-end ?",
+              "en": "Did you have a nice weekend?"
+            },
+            {
+              "speaker": "Liam",
+              "fr": "Super ! Samedi soir, on a dîné chez des amis.",
+              "en": "Great! Saturday night, we had dinner at friends' place."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Yesterday, I bought the train tickets.",
+      "builderTokens": [
+        "Hier,",
+        "j'ai",
+        "acheté",
+        "les",
+        "billets",
+        "de",
+        "train."
+      ],
+      "builderDistractors": [
+        "achète",
+        "suis"
+      ],
+      "clozeSentence": "Est-ce que tu as ___ le match hier soir ? (regarder)",
+      "clozeAnswer": "regardé",
+      "clozeAccepted": [
+        "regardé"
+      ],
+      "clozeHint": "Past participle of 'regarder' (replace -er with -é).",
+      "quizPrompt": "How do you say 'Did you work yesterday?' (informal 'tu')?",
+      "quizOptions": [
+        "Est-ce que tu as travaillé hier ?",
+        "Est-ce que tu travailles hier ?",
+        "As-tu travailler hier ?",
+        "Es-tu travaillé hier ?"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Tu as' + past participle 'travaillé' for a completed past day ('hier').",
+        "Present tense mismatches 'hier' ('yesterday').",
+        "Uses infinitive 'travailler' instead of participle 'travaillé' (same sound /tʁa.va.je/, crucial spelling difference!).",
+        "'Travailler' takes helper 'avoir', never 'être'."
+      ],
+      "packId": "u09-a2-passe-avoir"
+    },
+    {
+      "id": "u09-02",
+      "unitId": "u09-a2-passe-avoir",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Grammar",
+      "french": "Regular -ir → -i & -re → -u : J'ai fini · On a attendu",
+      "english": "Past participles for -ir ('fini, choisi') and -re ('attendu, vendu')",
+      "ipa": "/ʒe fi.ni ɔ̃.n‿a a.tɑ̃.dy/",
+      "speechText": "J'ai déjà fini mon rapport, et on a attendu le bus dix minutes.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Notice 'attendre' already includes 'for' ('attendu le bus' = waited FOR the bus)!",
+      "grammarNote": "Regular '-ir' verbs drop '-r' -> '-i' (finir -> fini, choisir -> choisi). Regular '-re' verbs replace '-re' -> '-u' (attendre -> attendu, entendre -> entendu, répondre -> répondu, perdre -> perdu).",
+      "pitfall": "Never put 'pour' after 'attendre' ('*J'ai attendu pour toi' -> 'Je t'ai attendu' / 'J'ai attendu le bus')!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Waiting Outside the Cinema",
+          "lines": [
+            {
+              "speaker": "Claire",
+              "fr": "Désolée pour le retard ! Vous avez attendu longtemps ?",
+              "en": "Sorry for being late! Did you wait long?"
+            },
+            {
+              "speaker": "Marc",
+              "fr": "Non, cinq minutes ! On a déjà choisi les places.",
+              "en": "No, five minutes! We already chose the seats."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "We waited ten minutes for the bus. (using 'on')",
+      "builderTokens": [
+        "On",
+        "a",
+        "attendu",
+        "le",
+        "bus",
+        "dix",
+        "minutes."
+      ],
+      "builderDistractors": [
+        "pour",
+        "attendre"
+      ],
+      "clozeSentence": "Tu as ___ mon message vocal ? (entendre — heard)",
+      "clozeAnswer": "entendu",
+      "clozeAccepted": [
+        "entendu"
+      ],
+      "clozeHint": "Regular -re past participle of 'entendre' (-re -> -u).",
+      "quizPrompt": "Translate 'I lost my keys this morning' ('perdre' = regular -re):",
+      "quizOptions": [
+        "J'ai perdu mes clés ce matin.",
+        "J'ai perdé mes clés ce matin.",
+        "Je suis perdu mes clés ce matin.",
+        "Je perds mes clés hier."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Perdre' -> 'perdu' with helper 'avoir'.",
+        "Applies -er ending '*-é' to an -re verb.",
+        "'Je suis perdu' means 'I am lost'!",
+        "Present tense with 'hier'."
+      ],
+      "packId": "u09-a2-passe-avoir"
+    },
+    {
+      "id": "u09-03",
+      "unitId": "u09-a2-passe-avoir",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Grammar",
+      "french": "Top Irregular Participles I : fait, pris, mis, dit, écrit",
+      "english": "High-frequency irregular past participles (did, took, put, said, wrote)",
+      "ipa": "/fɛ pʁi mi di e.kʁi/",
+      "speechText": "Qu'est-ce que tu as fait dimanche ? J'ai pris le train.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "All five end in silent '-s' or '-t': fait /fɛ/, pris /pʁi/, mis /mi/, dit /di/, écrit /e.kʁi/!",
+      "grammarNote": "Memorize this rhythmic family together: faire -> fait ('j'ai fait'), prendre -> pris ('j'ai pris', comprendre -> compris, apprendre -> appris!), mettre -> mis ('j'ai mis'), dire -> dit ('il a dit'), écrire -> écrit.",
+      "pitfall": "Inventing regular forms like '*prendu' or '*faisé'—these 5 verbs appear in almost every French conversation!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Sunday Recap",
+          "lines": [
+            {
+              "speaker": "Nina",
+              "fr": "Qu'est-ce que tu as fait dimanche ?",
+              "en": "What did you do on Sunday?"
+            },
+            {
+              "speaker": "Hugo",
+              "fr": "J'ai fait une randonnée et j'ai pris plein de photos.",
+              "en": "I went on a hike and took tons of photos."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I understood the question, and I took notes.",
+      "builderTokens": [
+        "J'ai",
+        "compris",
+        "la",
+        "question,",
+        "et",
+        "j'ai",
+        "pris",
+        "des",
+        "notes."
+      ],
+      "builderDistractors": [
+        "comprendu",
+        "fait"
+      ],
+      "clozeSentence": "Où est-ce que tu as ___ mon parapluie ? (mettre — put)",
+      "clozeAnswer": "mis",
+      "clozeAccepted": [
+        "mis"
+      ],
+      "clozeHint": "3-letter irregular past participle of 'mettre'.",
+      "quizPrompt": "How do you say 'Did you understand?' (polite 'vous')?",
+      "quizOptions": [
+        "Vous avez compris ?",
+        "Vous avez comprendu ?",
+        "Êtes-vous compris ?",
+        "Vous comprenez hier ?"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Comprendre' follows 'prendre -> pris' ('compris') with helper 'avoir'.",
+        "'*Comprendu' does not exist.",
+        "Uses 'être' instead of 'avoir'.",
+        "Present tense with 'hier'."
+      ],
+      "packId": "u09-a2-passe-avoir"
+    },
+    {
+      "id": "u09-04",
+      "unitId": "u09-a2-passe-avoir",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Grammar",
+      "french": "Top Irregular Participles II : eu, été, vu, bu, lu, pu, voulu",
+      "english": "Short '-u' irregular participles + 'été' (had, was/been, saw, drank, read)",
+      "ipa": "/y e.te vy by ly py vu.ly/",
+      "speechText": "J'ai eu de la chance, j'ai vu un super film.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Surprise pronunciation: 'eu' (had, from avoir) is pronounced simply /y/ ('ew' with tight rounded lips), NOT /ø/!",
+      "grammarNote": "Both 'avoir' ('j'ai eu' = I had) AND 'être' ('j'ai été surpris' = I was surprised) use helper 'AVOIR' in the passé composé! Plus the tiny '-u' club: voir -> vu, boire -> bu, lire -> lu, pouvoir -> pu, vouloir -> voulu, devoir -> dû.",
+      "pitfall": "Saying '*Je suis été' for 'I have been' (Italian calque)—French ALWAYS says 'J'ai été'!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Book Recommendation",
+          "lines": [
+            {
+              "speaker": "Alice",
+              "fr": "Tu as déjà lu ce roman ?",
+              "en": "Have you read this novel yet?"
+            },
+            {
+              "speaker": "Sam",
+              "fr": "Pas encore, mais j'ai vu le film et j'ai eu un vrai coup de cœur !",
+              "en": "Not yet, but I saw the movie and totally fell in love with it!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "We were lucky! (Literally: We had luck — using 'on')",
+      "builderTokens": [
+        "On",
+        "a",
+        "eu",
+        "de",
+        "la",
+        "chance",
+        "!"
+      ],
+      "builderDistractors": [
+        "est",
+        "avait"
+      ],
+      "clozeSentence": "Est-ce que tu as ___ mon SMS ce matin ? (voir — seen)",
+      "clozeAnswer": "vu",
+      "clozeAccepted": [
+        "vu"
+      ],
+      "clozeHint": "2-letter irregular past participle of 'voir'.",
+      "quizPrompt": "How do you say 'I didn't have time yesterday'?",
+      "quizOptions": [
+        "Je n'ai pas eu le temps hier.",
+        "Je n'ai pas avait le temps hier.",
+        "Je ne suis pas eu le temps hier.",
+        "Je pas eu temps hier."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Helper 'avoir' negated ('je n'ai pas') + participle 'eu' ('had').",
+        "Combines helper 'ai' with conjugated 'avait'.",
+        "'Avoir' takes helper 'avoir', never 'être'.",
+        "Missing helper verb and 'ne'."
+      ],
+      "packId": "u09-a2-passe-avoir"
+    },
+    {
+      "id": "u09-05",
+      "unitId": "u09-a2-passe-avoir",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Grammar",
+      "french": "Désolé, je n'ai pas vu ton message · Je n'ai rien dit",
+      "english": "Negation & short adverbs in the passé composé",
+      "ipa": "/de.zɔ.le ʒə ne pa vy tɔ̃ mɛ.saʒ/",
+      "speechText": "Désolé, je n'ai pas vu ton message, j'ai déjà mangé.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Rien' is one nasal syllable (/ʁjɛ̃/).",
+      "grammarNote": "In compound tenses, 'ne ... pas', 'ne ... rien' (nothing), 'ne ... jamais' (never), AND short adverbs ('déjà, bien, beaucoup, encore') sit BETWEEN helper 'avoir' and the past participle: 'Je n'ai PAS vu', 'J'ai DÉJÀ mangé', 'Tu as BIEN dormi ?'!",
+      "pitfall": "Putting 'pas' or 'déjà' after the participle ('*J'ai vu pas', '*J'ai mangé déjà').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Late Reply",
+          "lines": [
+            {
+              "speaker": "Léo",
+              "fr": "Désolé, je n'ai pas entendu mon téléphone ! Tu as déjà déjeuné ?",
+              "en": "Sorry, I didn't hear my phone! Have you already had lunch?"
+            },
+            {
+              "speaker": "Jade",
+              "fr": "Non, je n'ai encore rien mangé, on y va ?",
+              "en": "No, I haven't eaten anything yet—shall we go?"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Have you slept well? (informal 'tu')",
+      "builderTokens": [
+        "Tu",
+        "as",
+        "bien",
+        "dormi",
+        "?"
+      ],
+      "builderDistractors": [
+        "es",
+        "bonne"
+      ],
+      "clozeSentence": "Nous n'avons ___ visité Marseille. (never)",
+      "clozeAnswer": "jamais",
+      "clozeAccepted": [
+        "jamais"
+      ],
+      "clozeHint": "Negative word ('never') placed right between 'n'avons' and 'visité'.",
+      "quizPrompt": "Choose the natural word order for 'I have already finished':",
+      "quizOptions": [
+        "J'ai déjà fini.",
+        "Je déjà ai fini.",
+        "J'ai fini déjà hier.",
+        "Je suis déjà fini."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Short common adverbs ('déjà, bien, mal, beaucoup, toujours') go right between the helper verb and past participle!",
+        "English adverb placement before the auxiliary.",
+        "Unnatural trailing 'déjà'.",
+        "'Je suis fini' means 'I am doomed/ruined'!"
+      ],
+      "packId": "u09-a2-passe-avoir"
+    },
+    {
+      "id": "u09-06",
+      "unitId": "u09-a2-passe-avoir",
+      "cefr": "A2",
+      "kind": "phrase",
+      "category": "Grammar",
+      "french": "Il a plu toute la journée · Il a fait super beau",
+      "english": "Talking about past weather (pleuvoir -> plu, faire -> fait)",
+      "ipa": "/i.l‿a ply tut la ʒuʁ.ne/",
+      "speechText": "Dimanche, il a plu toute la journée, donc on est restés à la maison.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Plu' (rained, past participle of pleuvoir) = /ply/—exact homophone of 'plus' (/ply/)!",
+      "grammarNote": "Weather expressions use helper 'avoir' in the passé composé: 'Il a plu' (it rained), 'Il a neigé' (it snowed), 'Il a fait beau / froid' (it was nice / cold out).",
+      "pitfall": "Watch time nouns: 'le jour / matin / soir' = unit of time, while feminine '-ée' ('toute la journée / matinée / soirée') emphasizes the whole duration!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Back from Normandy",
+          "lines": [
+            {
+              "speaker": "Collègue",
+              "fr": "Vous avez eu beau temps en Normandie ?",
+              "en": "Did you get nice weather in Normandy?"
+            },
+            {
+              "speaker": "Paul",
+              "fr": "Samedi il a fait super beau, mais dimanche il a plu toute la journée !",
+              "en": "Saturday it was super nice out, but Sunday it rained all day long!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "It rained all day long on Sunday.",
+      "builderTokens": [
+        "Dimanche,",
+        "il",
+        "a",
+        "plu",
+        "toute",
+        "la",
+        "journée."
+      ],
+      "builderDistractors": [
+        "est",
+        "pleut"
+      ],
+      "clozeSentence": "Hier matin, il a ___ très froid à Montréal. (it was cold out)",
+      "clozeAnswer": "fait",
+      "clozeAccepted": [
+        "fait"
+      ],
+      "clozeHint": "Past participle of 'faire' in weather expressions ('il a ___ froid').",
+      "quizPrompt": "How do you say 'It snowed last night'?",
+      "quizOptions": [
+        "Il a neigé cette nuit.",
+        "Il est neigé dernière nuit.",
+        "C'était neiger hier nuit.",
+        "La neige a fait hier."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Neiger' is a regular -er impersonal verb ('il a neigé'), and 'last night' (while sleeping) is idiomatic 'cette nuit'!",
+        "'Neiger' takes 'avoir', and '*dernière nuit' is an English calque.",
+        "Broken infinitive mix.",
+        "Unnatural phrasing."
+      ],
+      "packId": "u09-a2-passe-avoir"
+    }
+  ]
+}

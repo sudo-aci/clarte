@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "pack": {
+    "id": "u07-a1-daily-reflexives",
+    "name": "Unit 7 · Routines, Family & Possessives",
+    "description": "Possessive adjectives (mon/ma/mes), reflexive daily-routine verbs (se lever, se coucher), and weather expressions.",
+    "category": "Everyday",
+    "cefr": "A1",
+    "version": "1.0.0",
+    "source": "Clarté Curated Curriculum",
+    "unitNumber": 7
+  },
+  "items": [
+    {
+      "id": "u07-01",
+      "unitId": "u07-a1-daily-reflexives",
+      "cefr": "A1",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "mon frère, ma sœur, mes amis · mon amie !",
+      "english": "Possessive adjectives (matching the noun owned, NOT the owner)",
+      "ipa": "/mɔ̃ fʁɛʁ ma sœʁ me.z‿a.mi mɔ̃.n‿a.mi/",
+      "speechText": "Voici mon frère, ma sœur et mon amie Claire.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Sœur' uses the 'œ' ligature (/sœʁ/, like 'sir' with rounded lips); 'mon‿amie' links smoothly with /n/ (/mɔ̃.na.mi/).",
+      "grammarNote": "TWO GOLDEN RULES: (1) 'Son/sa/ses' agrees with the NOUN, not the owner: 'sa voiture' can mean 'his car' OR 'her car'! (2) Before a feminine singular noun starting with a vowel/mute h, 'ma/ta/sa' become 'mon/ton/son' for sound ('mon amie', 'ton idée', 'son adresse')!",
+      "pitfall": "Saying '*ma amie' or '*sa idée' (vowel clash!), OR saying '*sa frère' when talking about a woman's brother ('son frère'!).",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Introducing Friends at a Party",
+          "lines": [
+            {
+              "speaker": "Lucas",
+              "fr": "Je te présente Sophie : c'est mon amie d'université, et voici son frère.",
+              "en": "Let me introduce Sophie: she's my college friend, and here's her brother."
+            },
+            {
+              "speaker": "Nina",
+              "fr": "Enchantée tous les deux !",
+              "en": "Nice to meet both of you!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "She is my university friend, and here is her brother.",
+      "builderTokens": [
+        "C'est",
+        "mon",
+        "amie",
+        "d'université,",
+        "et",
+        "voici",
+        "son",
+        "frère."
+      ],
+      "builderDistractors": [
+        "ma",
+        "sa"
+      ],
+      "clozeSentence": "Tu peux me donner ___ adresse e-mail ? (your — tu form, adresse is feminine)",
+      "clozeAnswer": "ton",
+      "clozeAccepted": [
+        "ton"
+      ],
+      "clozeHint": "'Ta' switches to this form before vowel-initial feminine 'adresse'!",
+      "quizPrompt": "How do you say 'her father and his mother' in French?",
+      "quizOptions": [
+        "son père et sa mère",
+        "sa père et son mère",
+        "elle père et il mère",
+        "leur père et ses mère"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Possessives match the noun's gender: 'père' is masculine ('son père' = his/her father) and 'mère' is feminine ('sa mère' = his/her mother)!",
+        "Matches the English owner's gender instead of the French noun's gender.",
+        "Subject pronouns instead of possessives.",
+        "Plural mismatch."
+      ],
+      "packId": "u07-a1-daily-reflexives"
+    },
+    {
+      "id": "u07-02",
+      "unitId": "u07-a1-daily-reflexives",
+      "cefr": "A1",
+      "kind": "verb",
+      "category": "Everyday",
+      "french": "se lever — je me lève à sept heures",
+      "english": "to get up (reflexive daily-routine verbs)",
+      "ipa": "/sə lə.ve ʒə mə lɛv a sɛ.t‿œʁ/",
+      "speechText": "La semaine, je me lève à sept heures, mais le dimanche je me lève tard.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "In 'sept heures', silent '-p-' drops while '-t' pronounces and links: /sɛ.tœʁ/! Notice grave accent 'è' (/ɛ/) in 'lève / lèves / lèvent'.",
+      "grammarNote": "Reflexive verbs carry a mirror pronoun matching the subject: je ME, tu TE, il/elle/on SE, nous NOUS, vous VOUS, ils/elles SE. Negation wraps the pronoun + verb block together: 'Je ne me lève pas tôt'!",
+      "pitfall": "Putting 'ne' between 'me' and 'lève' ('*Je me ne lève pas')—keep 'me lève' glued together ('Je ne me lève pas').",
+      "verbMini": {
+        "infinitive": "se lever",
+        "gloss": "to get up",
+        "tense": "Présent",
+        "forms": {
+          "je": "je me lève",
+          "tu": "tu te lèves",
+          "il/elle/on": "il / on se lève",
+          "nous": "nous nous levons",
+          "vous": "vous vous levez",
+          "ils/elles": "ils / elles se lèvent"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Morning Schedule",
+          "lines": [
+            {
+              "speaker": "Collègue",
+              "fr": "Tu te lèves à quelle heure le matin ?",
+              "en": "What time do you get up in the morning?"
+            },
+            {
+              "speaker": "Max",
+              "fr": "Je me lève à sept heures, mais le week-end je ne me lève pas avant neuf heures !",
+              "en": "I get up at 7, but on weekends I don't get up before 9!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I don't get up early on Sundays.",
+      "builderTokens": [
+        "Je",
+        "ne",
+        "me",
+        "lève",
+        "pas",
+        "tôt",
+        "le",
+        "dimanche."
+      ],
+      "builderDistractors": [
+        "se",
+        "lever"
+      ],
+      "clozeSentence": "À quelle heure est-ce que vous ___ couchez d'habitude ?",
+      "clozeAnswer": "vous",
+      "clozeAccepted": [
+        "vous"
+      ],
+      "clozeHint": "Reflexive pronoun matching subject 'vous' ('vous ___ couchez').",
+      "quizPrompt": "Choose the grammatically accurate negative reflexive sentence ('We don't go to bed late'):",
+      "quizOptions": [
+        "On ne se couche pas tard.",
+        "On se ne couche pas tard.",
+        "On ne couche pas se tard.",
+        "On ne nous couche pas tard."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'On' pairs with reflexive 'se', and 'ne ... pas' wraps 'se couche' as a single unit.",
+        "Splits 'se' from 'couche'.",
+        "Misplaces reflexive pronoun after 'pas'.",
+        "Mismatches 'on' with 'nous'."
+      ],
+      "packId": "u07-a1-daily-reflexives"
+    },
+    {
+      "id": "u07-03",
+      "unitId": "u07-a1-daily-reflexives",
+      "cefr": "A1",
+      "kind": "phrase",
+      "category": "Everyday",
+      "french": "On se dépêche ! · Je me prépare en dix minutes.",
+      "english": "Let's hurry up! · I get ready in ten minutes.",
+      "ipa": "/ɔ̃ sə de.pɛʃ ʒə mə pʁe.paʁ ɑ̃ di mi.nyt/",
+      "speechText": "On se dépêche !",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Before a consonant ('dix minutes'), the '-x' of 'dix' is silent (/di mi.nyt/), though alone 'dix' is /dis/ and before vowels /diz/!",
+      "grammarNote": "French uses reflexives where English uses 'get + adj' or phrasal verbs: 'se préparer' (get ready), 's'habiller' (get dressed), 'se dépêcher' (hurry up), 'se reposer' (rest).",
+      "pitfall": "Using 'en dix minutes' = how long it takes ('in 10 mins' duration), whereas 'dans dix minutes' = 10 minutes from now ('we leave in 10 mins')!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Catching a Train",
+          "lines": [
+            {
+              "speaker": "Sarah",
+              "fr": "Le taxi arrive dans cinq minutes, on se dépêche !",
+              "en": "The taxi arrives in five minutes, let's hurry!"
+            },
+            {
+              "speaker": "Léo",
+              "fr": "C'est bon, je prends mon manteau et je suis prêt.",
+              "en": "All good, I'm grabbing my coat and I'm ready."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "The bus leaves in five minutes, let's hurry!",
+      "builderTokens": [
+        "Le",
+        "bus",
+        "part",
+        "dans",
+        "cinq",
+        "minutes,",
+        "on",
+        "se",
+        "dépêche",
+        "!"
+      ],
+      "builderDistractors": [
+        "en",
+        "me"
+      ],
+      "clozeSentence": "Attends-moi deux secondes, je ___ prépare ! (I'm getting ready)",
+      "clozeAnswer": "me",
+      "clozeAccepted": [
+        "me"
+      ],
+      "clozeHint": "First-person reflexive pronoun before 'prépare'.",
+      "quizPrompt": "What is the difference between 'dans dix minutes' and 'en dix minutes'?",
+      "quizOptions": [
+        "'Dans 10 min' = 10 minutes from now; 'en 10 min' = takes 10 minutes to complete",
+        "They are 100% interchangeable in all contexts",
+        "'Dans' is only used in the past tense",
+        "'En' is only used with hours, never minutes"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Essential time distinction: 'On part dans 10 minutes' (at T+10) vs 'Je me prépare en 10 minutes' (duration needed).",
+        "Mixing them up changes the meaning completely!",
+        "'Dans + time' points to the future from now.",
+        "Both work with minutes, hours, or days."
+      ],
+      "packId": "u07-a1-daily-reflexives"
+    },
+    {
+      "id": "u07-04",
+      "unitId": "u07-a1-daily-reflexives",
+      "cefr": "A1",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "Quel temps fait-il ? — Il fait beau, mais il pleut demain.",
+      "english": "What's the weather like? — It's nice out, but it's raining tomorrow.",
+      "ipa": "/kɛl tɑ̃ fɛ.t‿il il fɛ bo mɛ il plø də.mɛ̃/",
+      "speechText": "Quel temps fait-il ? — Il fait beau, mais il pleut demain.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Pleut' sounds like /plø/ (silent '-t'); 'beau' = /bo/.",
+      "grammarNote": "French weather NEVER uses 'c'est chaud/froid'! Use 'Il fait + adj' ('Il fait beau / chaud / frais / froid'), 'Il y a du soleil / du vent', or dedicated verbs 'Il pleut' (it's raining) and 'Il neige' (it's snowing).",
+      "pitfall": "Saying '*C'est pleuvoir' or '*C'est froid dehors'—outdoor weather takes 'Il fait froid' or 'Il pleut'!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Checking the Forecast",
+          "lines": [
+            {
+              "speaker": "Mère",
+              "fr": "Quel temps fait-il à Bruxelles aujourd'hui ?",
+              "en": "What's the weather like in Brussels today?"
+            },
+            {
+              "speaker": "Fils",
+              "fr": "Aujourd'hui il fait super beau, mais il pleut demain.",
+              "en": "Today it's really nice out, but it's raining tomorrow."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Today it is nice out, but it is cold.",
+      "builderTokens": [
+        "Aujourd'hui",
+        "il",
+        "fait",
+        "beau,",
+        "mais",
+        "il",
+        "fait",
+        "froid."
+      ],
+      "builderDistractors": [
+        "est",
+        "a"
+      ],
+      "clozeSentence": "Prends ton parapluie, il ___ beaucoup dehors ! (it's raining)",
+      "clozeAnswer": "pleut",
+      "clozeAccepted": [
+        "pleut"
+      ],
+      "clozeHint": "Impersonal present form of 'pleuvoir' ('il ___').",
+      "quizPrompt": "How do you say 'It's sunny and warm today'?",
+      "quizOptions": [
+        "Il y a du soleil et il fait chaud aujourd'hui.",
+        "C'est ensoleillé et j'ai chaud le temps.",
+        "Le temps a chaud aujourd'hui.",
+        "Il est beau et chaud."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Il y a du soleil' (there is sun) + 'il fait chaud' (it is warm out) is completely natural.",
+        "Unnatural mix of personal 'j'ai chaud' with weather.",
+        "Weather uses 'il fait', not 'le temps a'.",
+        "'Il est beau et chaud' describes a handsome guy, not the weather!"
+      ],
+      "packId": "u07-a1-daily-reflexives"
+    },
+    {
+      "id": "u07-05",
+      "unitId": "u07-a1-daily-reflexives",
+      "cefr": "A1",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "Ce manteau vert · Cet immeuble · Cette veste",
+      "english": "Demonstrative adjectives ('this / that': ce, cet, cette, ces)",
+      "ipa": "/sə mɑ̃.to vɛʁ sɛ.t‿i.mœbl sɛt vɛst/",
+      "speechText": "J'adore cette veste bleue et ce manteau vert.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Cet‿immeuble' (/sɛ.ti.mœbl/) and 'cette veste' (/sɛt vɛst/) both pronounce /sɛt/!",
+      "grammarNote": "One word covers BOTH 'this' and 'that': 'ce' (masc. consonant: 'ce livre'), 'cet' (masc. vowel/mute-h: 'cet hôtel', 'cet été'), 'cette' (ALL fem. singular: 'cette rue', 'cette idée'), and 'ces' (ALL plural: 'ces chaussures').",
+      "pitfall": "Writing '*cette été' or '*cette hôtel' because they sound like /sɛt/—'été' and 'hôtel' are MASCULINE, so spell them 'cet été / cet hôtel'! Also place color adjectives AFTER the noun ('cette veste bleue').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Clothing Shop",
+          "lines": [
+            {
+              "speaker": "Vendeuse",
+              "fr": "Je peux vous aider ?",
+              "en": "Can I help you?"
+            },
+            {
+              "speaker": "Client",
+              "fr": "Oui, j'aime beaucoup cette veste noire, vous l'avez en taille M ?",
+              "en": "Yes, I really like this black jacket—do you have it in medium?"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I really like this blue jacket. (la veste = feminine)",
+      "builderTokens": [
+        "J'aime",
+        "beaucoup",
+        "cette",
+        "veste",
+        "bleue."
+      ],
+      "builderDistractors": [
+        "cet",
+        "bleu"
+      ],
+      "clozeSentence": "Qu'est-ce que tu fais ___ été ? (this summer — été is masculine!)",
+      "clozeAnswer": "cet",
+      "clozeAccepted": [
+        "cet"
+      ],
+      "clozeHint": "Masculine demonstrative ('this') used before a vowel ('été').",
+      "quizPrompt": "Choose the phrase with accurate demonstrative AND color placement for 'this green bag' (le sac = masculine):",
+      "quizOptions": [
+        "ce sac vert",
+        "ce vert sac",
+        "cette sac verte",
+        "cet sac vert"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Sac' is masculine consonant-initial ('ce') and colors ALWAYS follow the noun in French ('sac vert').",
+        "English word order—colors never precede the noun.",
+        "Feminine forms applied to masculine 'sac'.",
+        "'Cet' is only used before vowels or mute 'h'."
+      ],
+      "packId": "u07-a1-daily-reflexives"
+    },
+    {
+      "id": "u07-06",
+      "unitId": "u07-a1-daily-reflexives",
+      "cefr": "A1",
+      "kind": "verb",
+      "category": "Everyday",
+      "french": "finir & choisir — on choisit ensemble ?",
+      "english": "Regular -ir verbs (-is, -is, -it, -issons, -issez, -issent)",
+      "ipa": "/fi.niʁ ʃwa.ziʁ ɔ̃ ʃwa.zi ɑ̃.sɑ̃bl/",
+      "speechText": "Je finis le travail à dix-huit heures, puis on choisit un film.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Singular 'finis / finit' = /fi.ni/ (silent -s/-t), while plural adds '-iss-': 'nous finissons' (/fi.ni.sɔ̃/), 'ils finissent' (/fi.nis/)!",
+      "grammarNote": "The second regular verb family ('finir' to finish, 'choisir' to choose, 'réfléchir' to think over, 'remplir' to fill out) inserts '-iss-' in all plural persons.",
+      "pitfall": "Forgetting '-iss-' in the plural ('*ils finent' -> 'ils finissent', '*vous choisez' -> 'vous choisissez').",
+      "verbMini": {
+        "infinitive": "choisir",
+        "gloss": "to choose",
+        "tense": "Présent",
+        "forms": {
+          "je": "je choisis",
+          "tu": "tu choisis",
+          "il/elle/on": "il / on choisit",
+          "nous": "nous choisissons",
+          "vous": "vous choisissez",
+          "ils/elles": "ils / elles choisissent"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Menu Decision",
+          "lines": [
+            {
+              "speaker": "Serveur",
+              "fr": "Vous choisissez le menu ou à la carte ?",
+              "en": "Are you choosing the set menu or à la carte?"
+            },
+            {
+              "speaker": "Inès",
+              "fr": "Je finis de lire la carte, encore une petite minute !",
+              "en": "I'm finishing reading the menu—just one more minute!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I finish work at six p.m.",
+      "builderTokens": [
+        "Je",
+        "finis",
+        "le",
+        "travail",
+        "à",
+        "dix-huit",
+        "heures."
+      ],
+      "builderDistractors": [
+        "finit",
+        "finissez"
+      ],
+      "clozeSentence": "Veuillez remplir ce formulaire : vous ___ à quelle heure ? (finir)",
+      "clozeAnswer": "finissez",
+      "clozeAccepted": [
+        "finissez"
+      ],
+      "clozeHint": "'Vous' present form of regular -ir verb 'finir' (uses '-issez').",
+      "quizPrompt": "How do you say 'They always choose the same restaurant'?",
+      "quizOptions": [
+        "Ils choisissent toujours le même restaurant.",
+        "Ils choisent toujours le même restaurant.",
+        "Ils choisir toujours le même restaurant.",
+        "Ils choisit toujours le même restaurant."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Regular -ir 3rd-plural adds '-issent' ('ils choisissent' /ʃwa.zis/).",
+        "Drops the mandatory '-iss-' bridge.",
+        "Unconjugated infinitive.",
+        "Singular 'choisit' with plural 'ils'."
+      ],
+      "packId": "u07-a1-daily-reflexives"
+    }
+  ]
+}

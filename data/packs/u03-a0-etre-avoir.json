@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 1,
+  "pack": {
+    "id": "u03-a0-etre-avoir",
+    "name": "Unit 3 · Être, Avoir & Negation",
+    "description": "Core verbs être (to be) and avoir (to have), casual 'on' for 'we', feelings with avoir, and ne…pas negation.",
+    "category": "Grammar",
+    "cefr": "A0",
+    "version": "1.0.0",
+    "source": "Clarté Curated Curriculum",
+    "unitNumber": 3
+  },
+  "items": [
+    {
+      "id": "u03-01",
+      "unitId": "u03-a0-etre-avoir",
+      "cefr": "A0",
+      "kind": "verb",
+      "category": "Grammar",
+      "french": "être — je suis, tu es, on est, vous êtes",
+      "english": "to be (present tense)",
+      "ipa": "/ɛtʁ ʒə sɥi ty ɛ ɔ̃.n‿ɛ vu.z‿ɛt/",
+      "speechText": "Je suis prêt, on est à Paris.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Tu es' and 'il/elle/on est' both sound like /ɛ/; 'vous‿êtes' links with /z/ (/vu.zɛt/).",
+      "grammarNote": "'Être' expresses identity, nationality, profession (without 'un/une'!), location, and adjectives ('Je suis fatigué').",
+      "pitfall": "Drop 'a/an' before professions after 'être': 'Je suis ingénieur' (NOT '*Je suis un ingénieur').",
+      "verbMini": {
+        "infinitive": "être",
+        "gloss": "to be",
+        "tense": "Présent",
+        "forms": {
+          "je": "je suis",
+          "tu": "tu es",
+          "il/elle/on": "il / elle / on est",
+          "nous": "nous sommes",
+          "vous": "vous êtes",
+          "ils/elles": "ils / elles sont"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Meeting on the Platform",
+          "lines": [
+            {
+              "speaker": "Julie",
+              "fr": "Tu es prête ? On est déjà un peu en retard.",
+              "en": "Are you ready? We're already a bit late."
+            },
+            {
+              "speaker": "Camille",
+              "fr": "Oui, je suis prête, on y va !",
+              "en": "Yes, I'm ready, let's go!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "We are a little late. (using casual 'on')",
+      "builderTokens": [
+        "On",
+        "est",
+        "un",
+        "peu",
+        "en",
+        "retard."
+      ],
+      "builderDistractors": [
+        "sommes",
+        "a"
+      ],
+      "clozeSentence": "Bonjour, vous ___ d'où ?",
+      "clozeAnswer": "êtes",
+      "clozeAccepted": [
+        "êtes"
+      ],
+      "clozeHint": "'Vous' present form of 'être' (starts with circumflex ê).",
+      "quizPrompt": "How do you say 'I am a journalist' in natural French?",
+      "quizOptions": [
+        "Je suis journaliste.",
+        "Je suis un journaliste.",
+        "J'ai journaliste.",
+        "Je être journaliste."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "After 'être', bare professions omit the indefinite article 'un/une'.",
+        "English calque ('*a journalist')—only use 'un/une' with 'C'est un bon journaliste'.",
+        "Uses 'avoir' (to have) instead of 'être'.",
+        "Unconjugated infinitive."
+      ],
+      "packId": "u03-a0-etre-avoir"
+    },
+    {
+      "id": "u03-02",
+      "unitId": "u03-a0-etre-avoir",
+      "cefr": "A0",
+      "kind": "verb",
+      "category": "Grammar",
+      "french": "avoir — j'ai, tu as, il a, vous avez, ils ont",
+      "english": "to have (present tense + age & feelings)",
+      "ipa": "/a.vwaʁ ʒe ty a i.l‿a vu.z‿a.ve il.z‿ɔ̃/",
+      "speechText": "J'ai vingt-huit ans et j'ai faim.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'J'ai' sounds like /ʒe/; watch the crucial /z/ liaison in 'ils‿ont' (/il.zɔ̃/, they have) vs. 'ils sont' (/il sɔ̃/, they are)!",
+      "grammarNote": "French uses 'avoir' (to have) where English uses 'to be' for AGE ('J'ai 30 ans'), hunger ('j'ai faim'), thirst ('j'ai soif'), heat/cold ('j'ai froid'), and need ('j'ai besoin de').",
+      "pitfall": "Never say '*Je suis trente ans' or '*Je suis faim' ('je suis faim' is nonsensical; '*je suis froid' sounds like 'I'm an emotionally cold person'!).",
+      "verbMini": {
+        "infinitive": "avoir",
+        "gloss": "to have",
+        "tense": "Présent",
+        "forms": {
+          "je": "j'ai",
+          "tu": "tu as",
+          "il/elle/on": "il / elle / on a",
+          "nous": "nous avons",
+          "vous": "vous avez",
+          "ils/elles": "ils / elles ont"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Walking Back from a Museum",
+          "lines": [
+            {
+              "speaker": "Sam",
+              "fr": "J'ai super faim ! Tu as envie d'une crêpe ?",
+              "en": "I'm super hungry! Do you feel like having a crêpe?"
+            },
+            {
+              "speaker": "Inès",
+              "fr": "Carrément, et j'ai soif aussi.",
+              "en": "Definitely, and I'm thirsty too."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I am hungry and I am thirsty.",
+      "builderTokens": [
+        "J'ai",
+        "faim",
+        "et",
+        "j'ai",
+        "soif."
+      ],
+      "builderDistractors": [
+        "suis",
+        "une"
+      ],
+      "clozeSentence": "Quel âge ___-vous ? — J'ai vingt-six ans.",
+      "clozeAnswer": "avez",
+      "clozeAccepted": [
+        "avez"
+      ],
+      "clozeHint": "'Vous' present form of 'avoir' (used for age in French).",
+      "quizPrompt": "How do you say 'I'm cold' while sitting outside at a café?",
+      "quizOptions": [
+        "J'ai froid.",
+        "Je suis froid.",
+        "Je fais froid.",
+        "Il a froid moi."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Physical sensations of cold/heat on a person use 'avoir' ('avoir froid / chaud').",
+        "'Je suis froid(e)' describes a cold/aloof personality!",
+        "'Il fait froid' describes the outdoor weather, never 'Je fais froid'.",
+        "Ungrammatical."
+      ],
+      "packId": "u03-a0-etre-avoir"
+    },
+    {
+      "id": "u03-03",
+      "unitId": "u03-a0-etre-avoir",
+      "cefr": "A0",
+      "kind": "pattern",
+      "category": "Grammar",
+      "french": "Je ne parle pas encore très bien français.",
+      "english": "I don't speak French very well yet.",
+      "ipa": "/ʒə nə paʁl pa.z‿ɑ̃.kɔʁ tʁɛ bjɛ̃ fʁɑ̃.sɛ/",
+      "speechText": "Je ne parle pas encore très bien français.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "In casual speech 'ne' often softens or drops ('J'parle pas...'), though keeping 'ne...pas' is always clear and polite.",
+      "grammarNote": "Standard negation sandwiches the conjugated verb between 'ne' and 'pas': Subject + ne + VERB + pas ('Je ne parle pas').",
+      "pitfall": "Language names after 'parler' omit the article ('parler français', NOT '*parler le français') and are NOT capitalized in French!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Pharmacy Visit",
+          "lines": [
+            {
+              "speaker": "Client",
+              "fr": "Désolé, je ne parle pas encore très bien français.",
+              "en": "Sorry, I don't speak French very well yet."
+            },
+            {
+              "speaker": "Pharmacienne",
+              "fr": "Pas de souci, vous vous débrouillez très bien !",
+              "en": "No worries, you're managing very well!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I don't speak French very well yet.",
+      "builderTokens": [
+        "Je",
+        "ne",
+        "parle",
+        "pas",
+        "encore",
+        "très",
+        "bien",
+        "français."
+      ],
+      "builderDistractors": [
+        "non",
+        "Français"
+      ],
+      "clozeSentence": "Désolé, je ___ comprends pas la question.",
+      "clozeAnswer": "ne",
+      "clozeAccepted": [
+        "ne"
+      ],
+      "clozeHint": "First half of the 'ne ... pas' negation sandwich before a consonant.",
+      "quizPrompt": "Where do 'ne' and 'pas' go in 'I do not work today'?",
+      "quizOptions": [
+        "Je ne travaille pas aujourd'hui.",
+        "Je pas travaille aujourd'hui.",
+        "Je travaille ne pas aujourd'hui.",
+        "Non je travaille aujourd'hui."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Ne' goes right before the conjugated verb 'travaille' and 'pas' right after.",
+        "Missing 'ne' and 'pas' is placed before the verb.",
+        "Both parts placed after the verb.",
+        "Spanish/Italian style negation—invalid in French."
+      ],
+      "packId": "u03-a0-etre-avoir"
+    },
+    {
+      "id": "u03-04",
+      "unitId": "u03-a0-etre-avoir",
+      "cefr": "A0",
+      "kind": "pattern",
+      "category": "Grammar",
+      "french": "Ce n'est pas grave ! · Je n'ai pas le temps.",
+      "english": "It's no big deal! · I don't have time.",
+      "ipa": "/sə nɛ pa ɡʁav ʒə ne pa lə tɑ̃/",
+      "speechText": "Ce n'est pas grave, je n'ai pas le temps.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Temps' is /tɑ̃/ (both '-m-' nasalizes and '-ps' is silent!).",
+      "grammarNote": "Before a verb starting with a vowel or mute 'h' ('est', 'ai', 'habite'), 'ne' contracts to 'n'' ('Ce n'est pas', 'Je n'ai pas').",
+      "pitfall": "Writing '*Ce ne est pas' or '*Je ne ai pas' without eliding 'ne -> n''.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Bumping Shoulders on the Bus",
+          "lines": [
+            {
+              "speaker": "Voyageur",
+              "fr": "Oh pardon, excusez-moi !",
+              "en": "Oh sorry, excuse me!"
+            },
+            {
+              "speaker": "Alice",
+              "fr": "Ce n'est pas grave du tout !",
+              "en": "It's no problem at all!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "It's no big deal! (It is not serious)",
+      "builderTokens": [
+        "Ce",
+        "n'est",
+        "pas",
+        "grave",
+        "!"
+      ],
+      "builderDistractors": [
+        "ne",
+        "c'est"
+      ],
+      "clozeSentence": "Désolé, je ___ pas de monnaie sur moi.",
+      "clozeAnswer": "n'ai",
+      "clozeAccepted": [
+        "n'ai"
+      ],
+      "clozeHint": "Elided 'ne + ai' ('do not have').",
+      "quizPrompt": "Someone apologizes for stepping near your bag. How do you reassure them warmly?",
+      "quizOptions": [
+        "Ce n'est pas grave !",
+        "C'est ne pas grave !",
+        "Il n'a pas grave !",
+        "De rien pardon !"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "High-frequency French reassurance ('No worries / No big deal!').",
+        "'C'est' splits into 'Ce + n'est + pas' in negation.",
+        "Uses 'avoir' instead of 'être'.",
+        "Mismatched polite formulas."
+      ],
+      "packId": "u03-a0-etre-avoir"
+    },
+    {
+      "id": "u03-05",
+      "unitId": "u03-a0-etre-avoir",
+      "cefr": "A0",
+      "kind": "pattern",
+      "category": "Grammar",
+      "french": "On est prêts ? — Oui, on est en avance !",
+      "english": "Are we ready? — Yes, we're early!",
+      "ipa": "/ɔ̃.n‿ɛ pʁɛ wi ɔ̃.n‿ɛ.t‿ɑ̃.n‿a.vɑ̃s/",
+      "speechText": "On est prêts ? — Oui, on est en avance !",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Notice 'prêt' (/pʁɛ/, silent -t) vs. feminine 'prête' (/pʁɛt/, audible -t!).",
+      "grammarNote": "In 95% of spoken French, 'on' replaces 'nous' for 'we'. Even though 'on' means 'we', its verb ALWAYS takes the 3rd-person singular form ('on est', 'on a', 'on va')!",
+      "pitfall": "Saying '*on sommes'—always conjugate 'on' exactly like 'il/elle' ('on est').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Leaving for Cinema",
+          "lines": [
+            {
+              "speaker": "Hugo",
+              "fr": "On est prêts ? Le film commence à vingt heures.",
+              "en": "Are we ready? The movie starts at 8 p.m."
+            },
+            {
+              "speaker": "Zoé",
+              "fr": "Oui, tranquille, on est même en avance !",
+              "en": "Yes, easy, we're even early!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Yes, we are early! (using 'on')",
+      "builderTokens": [
+        "Oui,",
+        "on",
+        "est",
+        "en",
+        "avance",
+        "!"
+      ],
+      "builderDistractors": [
+        "sommes",
+        "tôt"
+      ],
+      "clozeSentence": "En France, ___ utilise presque toujours « on » à l'oral.",
+      "clozeAnswer": "on",
+      "clozeAccepted": [
+        "on"
+      ],
+      "clozeHint": "Everyday 2-letter pronoun meaning 'we / people in general'.",
+      "quizPrompt": "Which verb form is correct after 'on' ('we' in everyday speech)?",
+      "quizOptions": [
+        "On a deux billets pour le concert.",
+        "On avons deux billets pour le concert.",
+        "On ont deux billets pour le concert.",
+        "On êtes au concert."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'On' always takes the singular 'il/elle' verb form ('on a', 'on est', 'on va').",
+        "'Avons' only pairs with 'nous'.",
+        "'Ont' only pairs with 'ils/elles'.",
+        "'Êtes' only pairs with 'vous'."
+      ],
+      "packId": "u03-a0-etre-avoir"
+    },
+    {
+      "id": "u03-06",
+      "unitId": "u03-a0-etre-avoir",
+      "cefr": "A0",
+      "kind": "pattern",
+      "category": "Grammar",
+      "french": "L'appartement est petit, mais très lumineux.",
+      "english": "The apartment is small, but very bright.",
+      "ipa": "/la.paʁ.tə.mɑ̃ ɛ pə.ti mɛ tʁɛ ly.mi.nø/",
+      "speechText": "L'appartement est petit, mais très lumineux.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Masculine 'petit' drops final '-t' (/pə.ti/), while feminine 'petite' pronounces it (/pə.tit/). '-eux' = /ø/.",
+      "grammarNote": "Adjectives agree in gender and number with the noun they describe: masculine 'petit / lumineux' -> feminine 'petite / lumineuse' ('La chambre est petite mais lumineuse').",
+      "pitfall": "Forgetting feminine adjective agreement when describing 'la chambre', 'la rue', or yourself (if female).",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Apartment Viewing",
+          "lines": [
+            {
+              "speaker": "Agent",
+              "fr": "Voici le salon : il est calme et très lumineux.",
+              "en": "Here's the living room: it's quiet and very bright."
+            },
+            {
+              "speaker": "Clara",
+              "fr": "L'appartement est un peu petit, mais j'adore la vue.",
+              "en": "The apartment is a bit small, but I love the view."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "The apartment is small, but very bright.",
+      "builderTokens": [
+        "L'appartement",
+        "est",
+        "petit,",
+        "mais",
+        "très",
+        "lumineux."
+      ],
+      "builderDistractors": [
+        "petite",
+        "beaucoup"
+      ],
+      "clozeSentence": "La cuisine est ___, mais très pratique. (petit)",
+      "clozeAnswer": "petite",
+      "clozeAccepted": [
+        "petite"
+      ],
+      "clozeHint": "Feminine singular form of 'petit' matching 'la cuisine'.",
+      "quizPrompt": "Choose the sentence with accurate feminine adjective agreement for 'la chambre' (the bedroom):",
+      "quizOptions": [
+        "La chambre est grande et calme.",
+        "La chambre est grand et calme.",
+        "Le chambre est grande et calme.",
+        "La chambre a grande."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Chambre' is feminine ('la'), so 'grand' adds '-e' ('grande'), while 'calme' already ends in '-e'.",
+        "Masculine 'grand' mismatches feminine 'la chambre'.",
+        "'Chambre' is feminine ('la'), not 'le'.",
+        "Uses 'avoir' instead of 'être' before an adjective."
+      ],
+      "packId": "u03-a0-etre-avoir"
+    },
+    {
+      "id": "u03-07",
+      "unitId": "u03-a0-etre-avoir",
+      "cefr": "A0",
+      "kind": "phrase",
+      "category": "Grammar",
+      "french": "J'ai besoin d'aide · J'ai envie d'un thé",
+      "english": "I need help · I feel like having a tea",
+      "ipa": "/ʒe bə.zwɛ̃ dɛd ʒe ɑ̃.vi dœ̃ te/",
+      "speechText": "Excusez-moi, j'ai besoin d'un renseignement.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Besoin' ends with nasal /wɛ̃/ ('buh-zwan'); 'thé' is /te/ (French 'th' is ALWAYS plain /t/, never English /θ/!).",
+      "grammarNote": "Two ultra-useful 'avoir + noun + de' chunks: 'avoir besoin de' (to need) and 'avoir envie de' (to feel like / fancy).",
+      "pitfall": "Don't forget 'de / d'' after 'avoir besoin' or 'avoir envie': 'J'ai besoin de repos' (NOT '*J'ai besoin repos').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Information Desk",
+          "lines": [
+            {
+              "speaker": "Voyageuse",
+              "fr": "Bonjour ! Excusez-moi, j'ai besoin d'un petit renseignement.",
+              "en": "Hello! Excuse me, I need a quick piece of information."
+            },
+            {
+              "speaker": "Employé",
+              "fr": "Bien sûr, je vous écoute !",
+              "en": "Of course, I'm listening (how can I help)!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I feel like having a hot tea.",
+      "builderTokens": [
+        "J'ai",
+        "envie",
+        "d'un",
+        "thé",
+        "chaud."
+      ],
+      "builderDistractors": [
+        "suis",
+        "un"
+      ],
+      "clozeSentence": "Tu as ___ d'un coup de main ?",
+      "clozeAnswer": "besoin",
+      "clozeAccepted": [
+        "besoin"
+      ],
+      "clozeHint": "Noun in 'avoir ___ de' meaning 'to need'.",
+      "quizPrompt": "How do you say 'I need a ticket'?",
+      "quizOptions": [
+        "J'ai besoin d'un billet.",
+        "Je besoin un billet.",
+        "Je suis besoin d'un billet.",
+        "J'ai besoin un billet."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Avoir besoin de' + 'un' -> 'd'un billet' (note: 'de + un' does NOT contract to 'du'; 'de' simply elides to 'd'un'!).",
+        "'Besoin' is a noun ('need'), not a verb.",
+        "Requires 'avoir', not 'être'.",
+        "Missing mandatory 'de -> d''."
+      ],
+      "packId": "u03-a0-etre-avoir"
+    }
+  ]
+}

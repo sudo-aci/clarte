@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "pack": {
+    "id": "u06-a1-modals-food",
+    "name": "Unit 6 · Wants, Modals & Ordering Food",
+    "description": "Modal verbs vouloir, pouvoir, devoir, and faire, polite requests, and partitive articles (du, de la, pas de).",
+    "category": "Social",
+    "cefr": "A1",
+    "version": "1.0.0",
+    "source": "Clarté Curated Curriculum",
+    "unitNumber": 6
+  },
+  "items": [
+    {
+      "id": "u06-01",
+      "unitId": "u06-a1-modals-food",
+      "cefr": "A1",
+      "kind": "verb",
+      "category": "Social",
+      "french": "vouloir — je voudrais un croissant, s'il vous plaît",
+      "english": "to want · 'je voudrais' (I would like)",
+      "ipa": "/vu.lwaʁ ʒə vu.dʁɛ œ̃ kʁwa.sɑ̃/",
+      "speechText": "Bonjour, je voudrais une table pour deux, s'il vous plaît.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Je veux' = /ʒə vø/ (tight rounded lips), 'ils veulent' = /il vœl/ (open vowel + audible 'l'), 'je voudrais' = /ʒə vu.dʁɛ/.",
+      "grammarNote": "Present 'je veux / tu veux / on veut' expresses desire with friends ('Tu veux un café ?'), while conditional 'je voudrais' is your golden key for polite ordering anywhere.",
+      "pitfall": "Saying 'Je veux un café' to a waiter sounds demanding—always soften to 'Je voudrais...' or 'Je vais prendre...'.",
+      "verbMini": {
+        "infinitive": "vouloir",
+        "gloss": "to want",
+        "tense": "Présent (+ Polite)",
+        "forms": {
+          "je": "je veux (polite: je voudrais)",
+          "tu": "tu veux",
+          "il/elle/on": "il / on veut",
+          "nous": "nous voulons",
+          "vous": "vous voulez",
+          "ils/elles": "ils / elles veulent"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Restaurant Host Stand",
+          "lines": [
+            {
+              "speaker": "Hôte",
+              "fr": "Bonsoir ! Vous avez une réservation ?",
+              "en": "Good evening! Do you have a reservation?"
+            },
+            {
+              "speaker": "Emma",
+              "fr": "Non, mais je voudrais une table pour deux en terrasse, si possible.",
+              "en": "No, but I'd like a table for two on the terrace, if possible."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I would like a table for two, please.",
+      "builderTokens": [
+        "Je",
+        "voudrais",
+        "une",
+        "table",
+        "pour",
+        "deux,",
+        "s'il",
+        "vous",
+        "plaît."
+      ],
+      "builderDistractors": [
+        "veux",
+        "à"
+      ],
+      "clozeSentence": "Tu ___ goûter mon dessert ? (vouloir — tu form)",
+      "clozeAnswer": "veux",
+      "clozeAccepted": [
+        "veux"
+      ],
+      "clozeHint": "'Tu' present form of 'vouloir' (ends in silent -x).",
+      "quizPrompt": "Which phrase politely orders a pain au chocolat at a bakery?",
+      "quizOptions": [
+        "Bonjour ! Je voudrais un pain au chocolat, s'il vous plaît.",
+        "Donne-moi un pain au chocolat.",
+        "Je veux maintenant un pain au chocolat.",
+        "Je voulons un pain au chocolat."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Combines 'Bonjour', polite 'je voudrais', and 's'il vous plaît'.",
+        "Blunt imperative in 'tu' form.",
+        "Blunt 'I want now'.",
+        "Subject-verb mismatch ('je' + 'voulons')."
+      ],
+      "packId": "u06-a1-modals-food"
+    },
+    {
+      "id": "u06-02",
+      "unitId": "u06-a1-modals-food",
+      "cefr": "A1",
+      "kind": "verb",
+      "category": "Social",
+      "french": "pouvoir — je peux payer par carte ?",
+      "english": "can / to be able to",
+      "ipa": "/pu.vwaʁ ʒə pø pe.je paʁ kaʁt/",
+      "speechText": "Excusez-moi, je peux payer par carte sans contact ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Exact same vowel pattern as vouloir: 'peux/peut' = /pø/, 'pouvez' = /pu.ve/, 'peuvent' = /pœv/!",
+      "grammarNote": "Modal + bare infinitive (NO preposition in between!): 'Je peux venir', 'On peut s'asseoir ici ?', 'Vous pouvez m'aider ?'. Pay 'par carte' (by card) or 'en espèces' (in cash).",
+      "pitfall": "Never put 'à' or 'de' between 'pouvoir' and the next verb ('*Je peux à venir' -> 'Je peux venir').",
+      "verbMini": {
+        "infinitive": "pouvoir",
+        "gloss": "can / be able to",
+        "tense": "Présent",
+        "forms": {
+          "je": "je peux",
+          "tu": "tu peux",
+          "il/elle/on": "il / on peut",
+          "nous": "nous pouvons",
+          "vous": "vous pouvez",
+          "ils/elles": "ils / elles peuvent"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Market Cheese Stand",
+          "lines": [
+            {
+              "speaker": "Client",
+              "fr": "Ça fait huit euros ? Je peux payer par carte ?",
+              "en": "That's eight euros? Can I pay by card?"
+            },
+            {
+              "speaker": "Fromager",
+              "fr": "Oui bien sûr, sans contact ça marche !",
+              "en": "Yes of course, contactless works!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Can we sit here? (using 'on')",
+      "builderTokens": [
+        "On",
+        "peut",
+        "s'asseoir",
+        "ici",
+        "?"
+      ],
+      "builderDistractors": [
+        "peux",
+        "peuvent"
+      ],
+      "clozeSentence": "Désolé, je ne ___ pas venir ce soir. (cannot)",
+      "clozeAnswer": "peux",
+      "clozeAccepted": [
+        "peux"
+      ],
+      "clozeHint": "'Je' present form of 'pouvoir' (ends in -x).",
+      "quizPrompt": "How do you ask 'Can I pay by card?' at a café?",
+      "quizOptions": [
+        "Je peux payer par carte ?",
+        "Je peux à payer avec carte ?",
+        "Je sais payer sur carte ?",
+        "Est-ce que je pouvoir payer ?"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Je peux' + bare infinitive 'payer' + idiomatic 'par carte'.",
+        "Extra 'à' and English calque 'avec carte'.",
+        "'Savoir' means 'to know how to', not permission/possibility.",
+        "Unconjugated 'pouvoir' after 'je'."
+      ],
+      "packId": "u06-a1-modals-food"
+    },
+    {
+      "id": "u06-03",
+      "unitId": "u06-a1-modals-food",
+      "cefr": "A1",
+      "kind": "verb",
+      "category": "Social",
+      "french": "devoir — je dois y aller · vous devez composter",
+      "english": "must / to have to",
+      "ipa": "/də.vwaʁ ʒə dwa i a.le/",
+      "speechText": "Désolé, je dois partir tôt demain matin.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Dois / doit' = /dwa/ (silent -s/-t); 'doivent' = /dwav/ (audible /v/!).",
+      "grammarNote": "'Devoir' + infinitive expresses personal obligation ('Je dois travailler', 'Tu dois goûter ça !'). Bonus chunk: 'Je dois y aller' = 'I have got to get going'.",
+      "pitfall": "Don't translate 'have to' with 'avoir à'—use 'devoir + infinitive' ('Je dois partir') or 'Il faut partir'.",
+      "verbMini": {
+        "infinitive": "devoir",
+        "gloss": "must / have to",
+        "tense": "Présent",
+        "forms": {
+          "je": "je dois",
+          "tu": "tu dois",
+          "il/elle/on": "il / on doit",
+          "nous": "nous devons",
+          "vous": "vous devez",
+          "ils/elles": "ils / elles doivent"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Wrapping Up Coffee",
+          "lines": [
+            {
+              "speaker": "Marc",
+              "fr": "Il est déjà quatorze heures ! Je dois retourner au bureau.",
+              "en": "It's already 2 p.m.! I have to head back to the office."
+            },
+            {
+              "speaker": "Léa",
+              "fr": "Moi aussi, je dois passer à la banque.",
+              "en": "Me too, I have to stop by the bank."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I have to leave early tomorrow morning.",
+      "builderTokens": [
+        "Je",
+        "dois",
+        "partir",
+        "tôt",
+        "demain",
+        "matin."
+      ],
+      "builderDistractors": [
+        "ai",
+        "à"
+      ],
+      "clozeSentence": "Les voyageurs ___ présenter leur billet. (devoir — ils form)",
+      "clozeAnswer": "doivent",
+      "clozeAccepted": [
+        "doivent"
+      ],
+      "clozeHint": "'Ils' present form of 'devoir' (/dwav/).",
+      "quizPrompt": "How do you naturally say 'I have to finish this report'?",
+      "quizOptions": [
+        "Je dois finir ce rapport.",
+        "J'ai à finir ce rapport.",
+        "Je dois de finir ce rapport.",
+        "Je devoir finir ce rapport."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Devoir' conjugates to 'je dois' + direct infinitive 'finir'.",
+        "Awkward calque of English 'have to'.",
+        "No 'de' between 'devoir' and infinitive.",
+        "Unconjugated infinitive."
+      ],
+      "packId": "u06-a1-modals-food"
+    },
+    {
+      "id": "u06-04",
+      "unitId": "u06-a1-modals-food",
+      "cefr": "A1",
+      "kind": "pattern",
+      "category": "Social",
+      "french": "du pain, de la soupe, de l'eau → pas de sucre",
+      "english": "Partitive articles ('some/any') & negation collapse",
+      "ipa": "/dy pɛ̃ də la sup də lo pa də sykʁ/",
+      "speechText": "Je mange du pain et du fromage, mais je ne prends pas de sucre.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Contrast 'du' (/dy/, tight front 'u') with 'doux' (/du/, 'oo').",
+      "grammarNote": "English drops 'some' ('I drink water / eat bread'), but French REQUIRES a partitive article: 'du' (masc.), 'de la' (fem.), 'de l'' (vowel), 'des' (plural). After 'ne...pas', ALL of them collapse to 'de / d'' ('Je ne bois pas d'alcool', 'Il n'y a pas de pain')!",
+      "pitfall": "Saying '*Je bois eau' (missing 'de l'') OR saying '*Je ne bois pas du café' (forgetting 'du -> de' after 'pas'!).",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Breakfast Host",
+          "lines": [
+            {
+              "speaker": "Hôte",
+              "fr": "Tu prends du lait ou du sucre dans ton café ?",
+              "en": "Do you take milk or sugar in your coffee?"
+            },
+            {
+              "speaker": "Invité",
+              "fr": "Un peu de lait, mais je ne prends pas de sucre, merci !",
+              "en": "A little milk, but I don't take any sugar, thanks!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I don't drink coffee in the evening.",
+      "builderTokens": [
+        "Je",
+        "ne",
+        "bois",
+        "pas",
+        "de",
+        "café",
+        "le",
+        "soir."
+      ],
+      "builderDistractors": [
+        "du",
+        "la"
+      ],
+      "clozeSentence": "Est-ce que vous voulez ___ eau plate ou gazeuse ? (some water)",
+      "clozeAnswer": "de l'",
+      "clozeAccepted": [
+        "de l'"
+      ],
+      "clozeHint": "Partitive article ('some') before vowel-initial 'eau'.",
+      "quizPrompt": "Turn 'Il y a du fromage' ('There is some cheese') into the negative ('There isn't any cheese'):",
+      "quizOptions": [
+        "Il n'y a pas de fromage.",
+        "Il n'y a pas du fromage.",
+        "Il n'y a pas le fromage.",
+        "Il pas a fromage."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "After negation ('ne ... pas'), 'du / de la / de l' / des' always reduce to 'de / d''!",
+        "Keeps 'du' instead of reducing to 'de'.",
+        "Wrongly switches to definite 'le'.",
+        "Broken negation."
+      ],
+      "packId": "u06-a1-modals-food"
+    },
+    {
+      "id": "u06-05",
+      "unitId": "u06-a1-modals-food",
+      "cefr": "A1",
+      "kind": "phrase",
+      "category": "Social",
+      "french": "Une carafe d'eau, s'il vous plaît !",
+      "english": "A pitcher of tap water, please! (free at every French restaurant)",
+      "ipa": "/yn ka.ʁaf do sil vu plɛ/",
+      "speechText": "Une carafe d'eau, s'il vous plaît !",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'D'eau' sounds simply like /do/ ('e-a-u' = /o/).",
+      "grammarNote": "Insider cultural rule: asking for 'de l'eau' may bring a €6 bottle of mineral water ('eau minérale / gazeuse'). Asking for 'une carafe d'eau' always brings free, chilled tap water by law! Notice quantity expressions ('une carafe de', 'un verre de', 'beaucoup de') always use bare 'de / d''.",
+      "pitfall": "Saying '*un verre de l'eau' or '*beaucoup du pain'—after quantities, ALWAYS use bare 'de / d'' ('un verre d'eau', 'beaucoup de pain')!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Bistro Lunch",
+          "lines": [
+            {
+              "speaker": "Serveuse",
+              "fr": "Et comme boisson, je vous apporte quoi ?",
+              "en": "And to drink, what can I bring you?"
+            },
+            {
+              "speaker": "Clara",
+              "fr": "Juste une carafe d'eau pour la table, s'il vous plaît.",
+              "en": "Just a pitcher of tap water for the table, please."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "A pitcher of tap water for the table, please.",
+      "builderTokens": [
+        "Une",
+        "carafe",
+        "d'eau",
+        "pour",
+        "la",
+        "table,",
+        "s'il",
+        "vous",
+        "plaît."
+      ],
+      "builderDistractors": [
+        "de l'eau",
+        "du"
+      ],
+      "clozeSentence": "En été, il faut boire beaucoup ___ eau. (a lot of water)",
+      "clozeAnswer": "d'",
+      "clozeAccepted": [
+        "d'"
+      ],
+      "clozeHint": "Elided 'de' required after quantity word 'beaucoup' before 'eau'.",
+      "quizPrompt": "Why do we say 'beaucoup de monde' instead of 'beaucoup du monde'?",
+      "quizOptions": [
+        "Quantity expressions ('beaucoup de, un peu de, un verre de') always take bare 'de / d''",
+        "Because 'monde' is feminine",
+        "Because 'beaucoup' is negative",
+        "Only in questions"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Fixed rule: quantities ('un kilo de pommes', 'trop de bruit', 'beaucoup d'amis') never use 'du/de la/des'!",
+        "'Le monde' is masculine.",
+        "'Beaucoup' is affirmative ('a lot').",
+        "Applies in statements and questions alike."
+      ],
+      "packId": "u06-a1-modals-food"
+    },
+    {
+      "id": "u06-06",
+      "unitId": "u06-a1-modals-food",
+      "cefr": "A1",
+      "kind": "verb",
+      "category": "Social",
+      "french": "faire — je fais les courses · vous faites du sport ?",
+      "english": "to do / to make (+ sports, chores & activities)",
+      "ipa": "/fɛʁ ʒə fɛ le kuʁs vu fɛt dy spɔʁ/",
+      "speechText": "Le samedi, je fais les courses et je fais du vélo.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Watch 'vous faites' (/vu fɛt/, NOT '*faisez'!) and 'ils font' (/il fɔ̃/).",
+      "grammarNote": "'Faire' covers both 'do' and 'make', plus activities with 'faire du / de la' ('faire du vélo', 'faire de la natation') and household idioms ('faire les courses' = grocery shopping, 'faire la cuisine' = cook).",
+      "pitfall": "FALSE FRIEND: 'faire les courses' = grocery shopping, whereas clothes/window shopping is 'faire les magasins / du shopping'!",
+      "verbMini": {
+        "infinitive": "faire",
+        "gloss": "to do / make",
+        "tense": "Présent",
+        "forms": {
+          "je": "je fais",
+          "tu": "tu fais",
+          "il/elle/on": "il / on fait",
+          "nous": "nous faisons (/fə.zɔ̃/)",
+          "vous": "vous faites",
+          "ils/elles": "ils / elles font"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Weekend Routine",
+          "lines": [
+            {
+              "speaker": "Julien",
+              "fr": "Vous faites du sport le week-end ?",
+              "en": "Do you play sports / work out on weekends?"
+            },
+            {
+              "speaker": "Amélie",
+              "fr": "Oui, je fais du vélo le dimanche matin.",
+              "en": "Yes, I go cycling on Sunday mornings."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Do you work out / play sports on weekends? (polite 'vous')",
+      "builderTokens": [
+        "Vous",
+        "faites",
+        "du",
+        "sport",
+        "le",
+        "week-end",
+        "?"
+      ],
+      "builderDistractors": [
+        "faisez",
+        "fait"
+      ],
+      "clozeSentence": "Qu'est-ce que vous ___ dans la vie ? (What do you do for a living?)",
+      "clozeAnswer": "faites",
+      "clozeAccepted": [
+        "faites"
+      ],
+      "clozeHint": "Irregular 'vous' present form of 'faire'.",
+      "quizPrompt": "Which sentence has the correct 'vous' and 'ils' forms of 'faire'?",
+      "quizOptions": [
+        "Vous faites la cuisine et ils font la vaisselle.",
+        "Vous faisez la cuisine et ils faisent la vaisselle.",
+        "Vous fait la cuisine et ils sont la vaisselle.",
+        "Vous ferons la cuisine et ils ont la vaisselle."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Faire' has two famous irregular plural forms: 'vous faites' and 'ils font' (just like 'ils ont / vont / sont'!).",
+        "Regularized '*faisez / *faisent' do not exist.",
+        "Wrong person and wrong second verb.",
+        "Mismatched tenses and verbs."
+      ],
+      "packId": "u06-a1-modals-food"
+    }
+  ]
+}
