@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "pack": {
+    "id": "u02-a0-gender-cafe",
+    "name": "Unit 2 · Gender, Articles & Café Survival",
+    "description": "Masculine and feminine nouns, definite (le/la/l'/les) vs. indefinite (un/une/des) articles, c'est, and il y a.",
+    "category": "Survival",
+    "cefr": "A0",
+    "version": "1.0.0",
+    "source": "Clarté Curated Curriculum",
+    "unitNumber": 2
+  },
+  "items": [
+    {
+      "id": "u02-01",
+      "unitId": "u02-a0-gender-cafe",
+      "cefr": "A0",
+      "kind": "noun",
+      "category": "Survival",
+      "french": "la boulangerie · une boulangerie",
+      "english": "the bakery · a bakery",
+      "ipa": "/la bu.lɑ̃ʒ.ʁi/",
+      "speechText": "la boulangerie",
+      "gender": "f",
+      "articlePair": "la boulangerie · une boulangerie",
+      "pronunciationTip": "Nasal 'an' (/ɑ̃/), soft French 'j' sound for 'g' before 'e' (/ʒ/), silent final '-e'.",
+      "grammarNote": "Nouns ending in '-erie' (la boulangerie, la pharmacie, l'épicerie) are feminine ('la / une').",
+      "pitfall": "Never drill 'boulangerie' alone—memorize 'la boulangerie' so the feminine rhythm sticks automatically.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Morning Walk",
+          "lines": [
+            {
+              "speaker": "Chloé",
+              "fr": "Il y a une bonne boulangerie dans le quartier ?",
+              "en": "Is there a good bakery in the neighborhood?"
+            },
+            {
+              "speaker": "Marc",
+              "fr": "Oui, la boulangerie au coin fait des croissants incroyables.",
+              "en": "Yes, the bakery on the corner makes incredible croissants."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Is there a bakery in the neighborhood?",
+      "builderTokens": [
+        "Il",
+        "y",
+        "a",
+        "une",
+        "boulangerie",
+        "dans",
+        "le",
+        "quartier",
+        "?"
+      ],
+      "builderDistractors": [
+        "un",
+        "la"
+      ],
+      "clozeSentence": "Je cherche ___ boulangerie ouverte le dimanche.",
+      "clozeAnswer": "une",
+      "clozeAccepted": [
+        "une"
+      ],
+      "clozeHint": "Feminine indefinite article ('a') matching 'boulangerie'.",
+      "quizPrompt": "Which article pair matches 'boulangerie' (bakery)?",
+      "quizOptions": [
+        "la boulangerie · une boulangerie",
+        "le boulangerie · un boulangerie",
+        "l'boulangerie · des boulangerie",
+        "les boulangerie · un boulangerie"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Feminine '-erie' noun takes 'la' (the) and 'une' (a).",
+        "'Boulangerie' is feminine, not masculine.",
+        "'L'' is only used before vowels or mute 'h'.",
+        "'Les' requires plural '-s' ('les boulangeries')."
+      ],
+      "packId": "u02-a0-gender-cafe"
+    },
+    {
+      "id": "u02-02",
+      "unitId": "u02-a0-gender-cafe",
+      "cefr": "A0",
+      "kind": "noun",
+      "category": "Survival",
+      "french": "le café · un café",
+      "english": "the coffee / café · an espresso / a café",
+      "ipa": "/lə ka.fe/",
+      "speechText": "le café",
+      "gender": "m",
+      "articlePair": "le café · un café",
+      "pronunciationTip": "Final '-é' with acute accent is ALWAYS pronounced (/e/), unlike plain final '-e'!",
+      "grammarNote": "In France, ordering 'un café' brings a single espresso shot, not a large mug of drip coffee ('un café allongé').",
+      "pitfall": "Don't drop the accent on 'café'—without the accent, final '-e' would be silent.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Terrace Table",
+          "lines": [
+            {
+              "speaker": "Serveur",
+              "fr": "Bonjour ! Qu'est-ce que je vous sers ?",
+              "en": "Hello! What can I get you?"
+            },
+            {
+              "speaker": "Léa",
+              "fr": "Un café et un verre d'eau, s'il vous plaît.",
+              "en": "An espresso and a glass of water, please."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "An espresso and a glass of water, please.",
+      "builderTokens": [
+        "Un",
+        "café",
+        "et",
+        "un",
+        "verre",
+        "d'eau,",
+        "s'il",
+        "vous",
+        "plaît."
+      ],
+      "builderDistractors": [
+        "une",
+        "la"
+      ],
+      "clozeSentence": "On prend ___ café en terrasse ?",
+      "clozeAnswer": "un",
+      "clozeAccepted": [
+        "un"
+      ],
+      "clozeHint": "Masculine indefinite article ('a/an') for 'café'.",
+      "quizPrompt": "If you ask for 'un café' in Paris, what will the waiter bring?",
+      "quizOptions": [
+        "A small espresso ('un express')",
+        "An iced latte with oat milk",
+        "A large pot of tea",
+        "Hot chocolate"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Un café' defaults to a short espresso; ask for 'un allongé' for an americano or 'un crème' with steamed milk.",
+        "That would be 'un café glacé au lait d'avoine'.",
+        "Tea is 'du thé'.",
+        "Hot chocolate is 'un chocolat chaud'."
+      ],
+      "packId": "u02-a0-gender-cafe"
+    },
+    {
+      "id": "u02-03",
+      "unitId": "u02-a0-gender-cafe",
+      "cefr": "A0",
+      "kind": "noun",
+      "category": "Survival",
+      "french": "l'addition · une addition",
+      "english": "the bill / check · a bill",
+      "ipa": "/la.di.sjɔ̃/",
+      "speechText": "l'addition",
+      "gender": "f",
+      "articlePair": "l'addition · une addition",
+      "pronunciationTip": "'-tion' in French is /sjɔ̃/ ('syon' with nasal 'on'); 'l'addition' flows as /la.di.sjɔ̃/.",
+      "grammarNote": "Nouns ending in '-tion' are virtually 100% feminine! Because 'addition' starts with 'a', 'la' elides to 'l'addition', while 'une' reveals its gender.",
+      "pitfall": "In France, servers rarely drop the check unasked—politely say 'L'addition, s'il vous plaît' when ready.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Bistro · Finishing Lunch",
+          "lines": [
+            {
+              "speaker": "Tom",
+              "fr": "Excusez-moi, l'addition, s'il vous plaît !",
+              "en": "Excuse me, the check, please!"
+            },
+            {
+              "speaker": "Serveuse",
+              "fr": "Tout de suite ! Vous payez par carte ?",
+              "en": "Right away! Are you paying by card?"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Excuse me, the check, please!",
+      "builderTokens": [
+        "Excusez-moi,",
+        "l'addition,",
+        "s'il",
+        "vous",
+        "plaît",
+        "!"
+      ],
+      "builderDistractors": [
+        "la",
+        "le"
+      ],
+      "clozeSentence": "Excusez-moi monsieur, ___, s'il vous plaît.",
+      "clozeAnswer": "l'addition",
+      "clozeAccepted": [
+        "l'addition"
+      ],
+      "clozeHint": "Elided feminine noun ('l' + addition') meaning 'the check/bill'.",
+      "quizPrompt": "Why do we say 'l'addition' instead of 'la addition'?",
+      "quizOptions": [
+        "Singular 'le' and 'la' always contract to 'l'' before a vowel",
+        "Because 'addition' is masculine plural",
+        "Because restaurant nouns drop all articles",
+        "Only 'le' contracts to 'l'', never 'la'"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Both 'le' and 'la' elide to 'l'' before vowels or mute 'h' to prevent a vowel clash.",
+        "All '-tion' nouns in French are feminine singular here.",
+        "French nouns almost always keep an article.",
+        "Both 'le' ('l'ami') and 'la' ('l'amie', 'l'eau', 'l'addition') become 'l''."
+      ],
+      "packId": "u02-a0-gender-cafe"
+    },
+    {
+      "id": "u02-04",
+      "unitId": "u02-a0-gender-cafe",
+      "cefr": "A0",
+      "kind": "noun",
+      "category": "Survival",
+      "french": "l'hôtel · un hôtel",
+      "english": "the hotel · a hotel",
+      "ipa": "/lo.tɛl/",
+      "speechText": "l'hôtel",
+      "gender": "m",
+      "articlePair": "l'hôtel · un hôtel",
+      "pronunciationTip": "'H' is completely silent in French! 'L'hôtel' sounds just like /lo.tɛl/, and 'un hôtel' links as /œ̃.no.tɛl/.",
+      "grammarNote": "Most French words starting with 'h' have a 'mute h' ('h muet'), acting like vowels: elision ('l'hôtel') and liaison ('les‿hôtels' /le.zo.tɛl/).",
+      "pitfall": "Never breathe an English /h/ sound—treat 'hôtel', 'heure', and 'homme' as vowel-initial.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Taxi from the Station",
+          "lines": [
+            {
+              "speaker": "Passager",
+              "fr": "C'est loin de l'hôtel, s'il vous plaît ?",
+              "en": "Is it far from the hotel, please?"
+            },
+            {
+              "speaker": "Chauffeur",
+              "fr": "Non, l'hôtel est à cinq minutes d'ici.",
+              "en": "No, the hotel is five minutes from here."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "The hotel is five minutes from here.",
+      "builderTokens": [
+        "L'hôtel",
+        "est",
+        "à",
+        "cinq",
+        "minutes",
+        "d'ici."
+      ],
+      "builderDistractors": [
+        "Le",
+        "dans"
+      ],
+      "clozeSentence": "Nous cherchons ___ petit hôtel près de la gare.",
+      "clozeAnswer": "un",
+      "clozeAccepted": [
+        "un"
+      ],
+      "clozeHint": "Masculine indefinite article ('a')—'hôtel' is masculine.",
+      "quizPrompt": "How do you say 'the hotel' in French?",
+      "quizOptions": [
+        "l'hôtel",
+        "le hôtel",
+        "la hôtel",
+        "un l'hôtel"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Mute 'h' triggers elision from 'le hôtel' -> 'l'hôtel'.",
+        "Fails to elide 'le' before mute 'h'.",
+        "Wrong gender ('hôtel' is masculine) and missing elision.",
+        "Cannot stack 'un' and 'l'' together."
+      ],
+      "packId": "u02-a0-gender-cafe"
+    },
+    {
+      "id": "u02-05",
+      "unitId": "u02-a0-gender-cafe",
+      "cefr": "A0",
+      "kind": "pattern",
+      "category": "Survival",
+      "french": "Il y a une pharmacie près d'ici ?",
+      "english": "Is there a pharmacy near here?",
+      "ipa": "/il i a yn faʁ.ma.si pʁɛ di.si/",
+      "speechText": "Il y a une pharmacie près d'ici ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "In natural speech 'il y a' glides smoothly together (/i.lja/); 'près' has silent '-s' (/pʁɛ/).",
+      "grammarNote": "'Il y a' (literally 'it there has') means BOTH 'there is' (singular) and 'there are' (plural: 'Il y a deux cafés')—it never changes to plural!",
+      "pitfall": "Never say '*Ils y ont' or '*Il est une...' for 'there is/are'—always 'Il y a'.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Asking a Shopkeeper",
+          "lines": [
+            {
+              "speaker": "Maya",
+              "fr": "Bonjour ! Il y a une pharmacie près d'ici ?",
+              "en": "Hello! Is there a pharmacy near here?"
+            },
+            {
+              "speaker": "Commerçant",
+              "fr": "Oui, il y a une pharmacie juste en face de la banque.",
+              "en": "Yes, there's a pharmacy right across from the bank."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Is there a pharmacy near here?",
+      "builderTokens": [
+        "Il",
+        "y",
+        "a",
+        "une",
+        "pharmacie",
+        "près",
+        "d'ici",
+        "?"
+      ],
+      "builderDistractors": [
+        "est",
+        "sont"
+      ],
+      "clozeSentence": "___ y a beaucoup de monde dans le métro.",
+      "clozeAnswer": "Il",
+      "clozeAccepted": [
+        "Il",
+        "il"
+      ],
+      "clozeHint": "Impersonal pronoun opening 'Il y a' ('there is / there are').",
+      "quizPrompt": "How do you say 'There are two bakeries on my street'?",
+      "quizOptions": [
+        "Il y a deux boulangeries dans ma rue.",
+        "Ils sont deux boulangeries dans ma rue.",
+        "Il y ont deux boulangeries sur ma rue.",
+        "Là sont deux boulangeries dans ma rue."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Il y a' stays invariable for both singular and plural, and French uses 'dans ma rue' ('in my street').",
+        "'Ils sont' means 'they are', not 'there are'.",
+        "'Il y a' never conjugates to plural 'ont'.",
+        "Word-for-word English calque ('*there are')."
+      ],
+      "packId": "u02-a0-gender-cafe"
+    },
+    {
+      "id": "u02-06",
+      "unitId": "u02-a0-gender-cafe",
+      "cefr": "A0",
+      "kind": "pattern",
+      "category": "Survival",
+      "french": "C'est combien, s'il vous plaît ? — C'est quatre euros.",
+      "english": "How much is it, please? — It's four euros.",
+      "ipa": "/sɛ kɔ̃.bjɛ̃ sil vu plɛ sɛ katʁ ø.ʁo/",
+      "speechText": "C'est combien, s'il vous plaît ? — C'est quatre euros.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'C'est' = /sɛ/; 'combien' has two nasals (/kɔ̃.bjɛ̃/); silent '-s' on 'euros'.",
+      "grammarNote": "'C'est' ('it is / that is') is your go-to pointer for prices, objects, and opinions ('C'est bon !', 'C'est cher', 'C'est combien ?').",
+      "pitfall": "Use 'C'est' before a noun with an article ('C'est un bon restaurant'), not '*Il est un bon restaurant'.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Outdoor Market Stall",
+          "lines": [
+            {
+              "speaker": "Acheteur",
+              "fr": "Bonjour ! C'est combien pour les fraises, s'il vous plaît ?",
+              "en": "Hello! How much is it for the strawberries, please?"
+            },
+            {
+              "speaker": "Vendeur",
+              "fr": "C'est quatre euros la barquette.",
+              "en": "It's four euros per punnet."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "How much is it, please?",
+      "builderTokens": [
+        "C'est",
+        "combien,",
+        "s'il",
+        "vous",
+        "plaît",
+        "?"
+      ],
+      "builderDistractors": [
+        "Combien",
+        "est-il"
+      ],
+      "clozeSentence": "Bonjour madame, c'est ___ pour deux croissants ?",
+      "clozeAnswer": "combien",
+      "clozeAccepted": [
+        "combien"
+      ],
+      "clozeHint": "Question word meaning 'how much / how many'.",
+      "quizPrompt": "You want to ask the price of a postcard at a kiosk. Which is most natural?",
+      "quizOptions": [
+        "Bonjour ! C'est combien, s'il vous plaît ?",
+        "Combien d'argent est-il ?",
+        "Quel prix a lui ?",
+        "C'est comment beaucoup ?"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Everyday spoken French for asking any price.",
+        "Unnatural literal translation.",
+        "Broken pronoun syntax.",
+        "Calque of 'how much' ('comment' = how, 'beaucoup' = much)."
+      ],
+      "packId": "u02-a0-gender-cafe"
+    },
+    {
+      "id": "u02-07",
+      "unitId": "u02-a0-gender-cafe",
+      "cefr": "A0",
+      "kind": "noun",
+      "category": "Survival",
+      "french": "les toilettes · des toilettes",
+      "english": "the restroom / bathroom",
+      "ipa": "/le twa.lɛt/",
+      "speechText": "les toilettes",
+      "gender": "pl",
+      "articlePair": "les toilettes · des toilettes",
+      "pronunciationTip": "'Oi' in French always sounds like /wa/ ('twa-let'); final '-es' is silent.",
+      "grammarNote": "To ask for a public restroom in France, ALWAYS use plural 'les toilettes' ('Où sont les toilettes ?')—never 'la salle de bains' (which means a home room with a bathtub).",
+      "pitfall": "Asking for 'la toilette' singular refers to grooming/washing up, not the restroom!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Brasserie",
+          "lines": [
+            {
+              "speaker": "Client",
+              "fr": "Excusez-moi, où sont les toilettes, s'il vous plaît ?",
+              "en": "Excuse me, where is the restroom, please?"
+            },
+            {
+              "speaker": "Serveur",
+              "fr": "Au fond à gauche, au sous-sol.",
+              "en": "At the back on the left, downstairs."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Excuse me, where is the restroom?",
+      "builderTokens": [
+        "Excusez-moi,",
+        "où",
+        "sont",
+        "les",
+        "toilettes",
+        "?"
+      ],
+      "builderDistractors": [
+        "est",
+        "la"
+      ],
+      "clozeSentence": "Pardon, où sont ___ toilettes, s'il vous plaît ?",
+      "clozeAnswer": "les",
+      "clozeAccepted": [
+        "les"
+      ],
+      "clozeHint": "Plural definite article ('the') required for 'toilettes'.",
+      "quizPrompt": "At a Paris café, how do you politely ask where the bathroom is?",
+      "quizOptions": [
+        "Excusez-moi, où sont les toilettes ?",
+        "Excusez-moi, où est la salle de bains ?",
+        "Où est le bain de repos ?",
+        "Où a la toilette ?"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Plural 'les toilettes' + plural verb 'sont' is universal in cafés, stations, and offices.",
+        "'La salle de bains' is a private home bathroom with a shower/tub.",
+        "Literal calque of 'restroom'.",
+        "Singular 'la toilette' and wrong verb 'a'."
+      ],
+      "packId": "u02-a0-gender-cafe"
+    }
+  ]
+}

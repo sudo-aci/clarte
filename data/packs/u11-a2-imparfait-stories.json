@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "pack": {
+    "id": "u11-a2-imparfait-stories",
+    "name": "Unit 11 · Imparfait vs. Passé composé & Health",
+    "description": "Setting scenes, past habits ('used to'), and ongoing states with imparfait vs. single events, plus pharmacy/doctor French.",
+    "category": "Everyday",
+    "cefr": "A2",
+    "version": "1.0.0",
+    "source": "Clarté Curated Curriculum",
+    "unitNumber": 11
+  },
+  "items": [
+    {
+      "id": "u11-01",
+      "unitId": "u11-a2-imparfait-stories",
+      "cefr": "A2",
+      "kind": "verb",
+      "category": "Everyday",
+      "french": "L'imparfait — Quand j'étais petit, j'habitais à la campagne.",
+      "english": "Past habits ('used to') & past states ('was/were')",
+      "ipa": "/kɑ̃ ʒe.tɛ pə.ti ʒa.bi.tɛ a la kɑ̃.paɲ/",
+      "speechText": "Quand j'étais petit, j'habitais à la campagne.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Four endings (-ais, -ais, -ait, -aient) ALL sound 100% identical (/ɛ/)! '-gn-' in 'campagne' = /ɲ/ (like 'canyon').",
+      "grammarNote": "Imparfait is the EASIEST tense in French: take 'nous' present (nous habit-ons -> habit-, nous finiss-ons -> finiss-, nous fais-ons -> fais-) and add -ais, -ais, -ait, -ions, -iez, -aient. ONLY ONE irregular stem in the entire language: 'être' -> 'ét-' ('j'étais, c'était')!",
+      "pitfall": "Using passé composé for childhood states ('*Quand j'ai été petit' -> ALWAYS 'Quand j'étais petit').",
+      "verbMini": {
+        "infinitive": "être (imparfait)",
+        "gloss": "was / were / used to be",
+        "tense": "Imparfait",
+        "forms": {
+          "je": "j'étais",
+          "tu": "tu étais",
+          "il/elle/on / ce": "il était · c'était",
+          "nous": "nous étions",
+          "vous": "vous étiez",
+          "ils/elles": "ils / elles étaient"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Childhood Memories",
+          "lines": [
+            {
+              "speaker": "Claire",
+              "fr": "Tu habitais où quand tu étais petite ?",
+              "en": "Where did you live when you were little?"
+            },
+            {
+              "speaker": "Inès",
+              "fr": "J'habitais en Bretagne, on allait à la plage tous les week-ends.",
+              "en": "I lived in Brittany—we used to go to the beach every weekend."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "When I was a student, I lived in Lille.",
+      "builderTokens": [
+        "Quand",
+        "j'étais",
+        "étudiant,",
+        "j'habitais",
+        "à",
+        "Lille."
+      ],
+      "builderDistractors": [
+        "j'ai été",
+        "habite"
+      ],
+      "clozeSentence": "Avant, nous ___ le train tous les matins. (used to take — prendre, nous form)",
+      "clozeAnswer": "prenions",
+      "clozeAccepted": [
+        "prenions"
+      ],
+      "clozeHint": "'Nous' imparfait of 'prendre' (from stem 'pren-' + '-ions').",
+      "quizPrompt": "How do you say 'It was really good!' when describing a restaurant atmosphere/meal overall?",
+      "quizOptions": [
+        "C'était vraiment super bon !",
+        "Il a été très bien la nourriture !",
+        "Ce était bon !",
+        "C'étais bon !"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'C'était + adjective' is the universal French way to give past impressions/evaluations ('It was great!').",
+        "Awkward calque.",
+        "Fails to elide 'ce + était -> c'était'.",
+        "3rd-person singular 'ce' takes '-ait' ('c'était'), not '-ais'."
+      ],
+      "packId": "u11-a2-imparfait-stories"
+    },
+    {
+      "id": "u11-02",
+      "unitId": "u11-a2-imparfait-stories",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "Il pleuvait quand je suis sorti du bureau.",
+      "english": "Combining Imparfait (scene/ongoing) + Passé composé (event)",
+      "ipa": "/il plø.vɛ kɑ̃ ʒə sɥi sɔʁ.ti dy by.ʁo/",
+      "speechText": "Il pleuvait quand je suis sorti du bureau.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Notice 'pleuvait' (/plø.vɛ/, ongoing background) interrupted by crisp 'je suis sorti' (/sɔʁ.ti/).",
+      "grammarNote": "Think like a movie director: IMPARFAIT paints the background scenery, weather, time, feelings, or ongoing action ('Il faisait nuit, je dormais...'), while PASSÉ COMPOSÉ is the plot event that happened ('...quand le téléphone a sonné')!",
+      "pitfall": "Using two passé composés ('*Il a plu quand je suis sorti' sounds like it started raining at the exact split second you stepped out).",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Getting Caught in the Rain",
+          "lines": [
+            {
+              "speaker": "Paul",
+              "fr": "Tu es tout mouillé ! Qu'est-ce qui s'est passé ?",
+              "en": "You're soaked! What happened?"
+            },
+            {
+              "speaker": "Léo",
+              "fr": "Il pleuvait fort quand je suis sorti du métro, et je n'avais pas de parapluie.",
+              "en": "It was pouring when I came out of the subway, and I didn't have an umbrella."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I was sleeping when you called.",
+      "builderTokens": [
+        "Je",
+        "dormais",
+        "quand",
+        "tu",
+        "as",
+        "appelé."
+      ],
+      "builderDistractors": [
+        "j'ai dormi",
+        "appelais"
+      ],
+      "clozeSentence": "Comme j'___ très faim, j'ai commandé une pizza. (I was hungry — background)",
+      "clozeAnswer": "avais",
+      "clozeAccepted": [
+        "avais"
+      ],
+      "clozeHint": "'Je' imparfait of 'avoir' describing an ongoing past state.",
+      "quizPrompt": "Pick the natural tense pairing for 'We were having dinner when the lights went out':",
+      "quizOptions": [
+        "On dînait quand la lumière s'est éteinte.",
+        "On a dîné quand la lumière s'éteignait.",
+        "On dîne quand la lumière s'est éteinte.",
+        "On était dîner quand la lumière a éteint."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Ongoing action in progress ('on dînait' = imparfait) + sudden event ('s'est éteinte' = passé composé)!",
+        "Reverses the background and sudden interruption.",
+        "Mixes present with past.",
+        "English '*were dining' calque."
+      ],
+      "packId": "u11-a2-imparfait-stories"
+    },
+    {
+      "id": "u11-03",
+      "unitId": "u11-a2-imparfait-stories",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "Avant, je buvais beaucoup de café, mais maintenant je préfère le thé.",
+      "english": "Contrasting past habits ('avant + imparfait') with now",
+      "ipa": "/a.vɑ̃ ʒə by.vɛ bo.ku də ka.fe/",
+      "speechText": "Avant, je ne parlais pas un mot de français, et maintenant je me débrouille !",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Maintenant' in natural speech often tucks the middle '-e-' away: /mɛ̃t.nɑ̃/.",
+      "grammarNote": "French has no separate verb for English 'used to'—the imparfait alone + 'avant / autrefois' carries the full 'used to' meaning ('Avant, je fumais' = I used to smoke)!",
+      "pitfall": "NEVER use 'utiliser' for 'used to' ('utiliser' ONLY means 'to use a tool/software')!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Lifestyle Change",
+          "lines": [
+            {
+              "speaker": "Amélie",
+              "fr": "Tu prends un expresso ?",
+              "en": "Will you have an espresso?"
+            },
+            {
+              "speaker": "David",
+              "fr": "Non merci ! Avant, je buvais quatre cafés par jour, mais j'ai arrêté.",
+              "en": "No thanks! Before, I used to drink four coffees a day, but I quit."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Before, I used to take the car every day.",
+      "builderTokens": [
+        "Avant,",
+        "je",
+        "prenais",
+        "la",
+        "voiture",
+        "tous",
+        "les",
+        "jours."
+      ],
+      "builderDistractors": [
+        "utilisais",
+        "j'ai pris"
+      ],
+      "clozeSentence": "À l'époque, ils ___ dans le même immeuble. (used to live — habiter)",
+      "clozeAnswer": "habitaient",
+      "clozeAccepted": [
+        "habitaient"
+      ],
+      "clozeHint": "'Ils' imparfait of 'habiter' (silent '-ent', pronounced /a.bi.tɛ/).",
+      "quizPrompt": "How do you translate 'I used to play tennis in high school'?",
+      "quizOptions": [
+        "Au lycée, je faisais du tennis.",
+        "Au lycée, j'utilisais jouer le tennis.",
+        "Au lycée, j'ai utilisé faire du tennis.",
+        "Au lycée, j'étais jouer au tennis."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Imparfait 'je faisais' naturally expresses a repeated past habit ('used to play').",
+        "False-friend calque of English 'used to'.",
+        "Same false-friend trap in passé composé.",
+        "Ungrammatical."
+      ],
+      "packId": "u11-a2-imparfait-stories"
+    },
+    {
+      "id": "u11-04",
+      "unitId": "u11-a2-imparfait-stories",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "J'ai mal à la tête · J'ai mal au dos · J'ai de la fièvre",
+      "english": "Pharmacy & doctor survival ('avoir mal à + body part')",
+      "ipa": "/ʒe mal a la tɛt ʒe mal o do ʒe də la fjɛvʁ/",
+      "speechText": "Bonjour, j'ai mal à la gorge et j'ai un peu de fièvre.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Dos' (back) = /do/ (silent -s); 'tête' = /tɛt/ (circumflex ê = open /ɛ/).",
+      "grammarNote": "To express pain, use 'avoir mal à + definite article' (NOT 'my'!): 'J'ai mal au ventre' (masc.), 'à la gorge / tête' (fem.), 'à l'estomac' (vowel), 'aux dents / pieds' (plural). French uses 'le/la/les' with body parts whenever the owner is obvious!",
+      "pitfall": "Saying '*Ma tête fait mal' or '*J'ai mal à ma tête'—always 'J'ai mal à la tête'!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "At the Pharmacy (Croix Verte)",
+          "lines": [
+            {
+              "speaker": "Pharmacien",
+              "fr": "Bonjour monsieur, qu'est-ce qui vous amène ?",
+              "en": "Hello sir, what brings you in?"
+            },
+            {
+              "speaker": "Client",
+              "fr": "Bonjour ! J'ai très mal à la gorge depuis hier, vous avez des pastilles ?",
+              "en": "Hello! I've had a really sore throat since yesterday—do you have lozenges?"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I have a headache and a fever.",
+      "builderTokens": [
+        "J'ai",
+        "mal",
+        "à",
+        "la",
+        "tête",
+        "et",
+        "j'ai",
+        "de",
+        "la",
+        "fièvre."
+      ],
+      "builderDistractors": [
+        "ma",
+        "suis"
+      ],
+      "clozeSentence": "Après trois heures de marche, j'ai mal ___ pieds ! (les pieds = plural)",
+      "clozeAnswer": "aux",
+      "clozeAccepted": [
+        "aux"
+      ],
+      "clozeHint": "Contraction of 'à + les' before plural 'pieds'.",
+      "quizPrompt": "You go to a French pharmacy with a stomachache ('le ventre' = masculine). What do you say?",
+      "quizOptions": [
+        "Bonjour, j'ai mal au ventre.",
+        "Bonjour, j'ai douleur dans mon ventre.",
+        "Bonjour, je suis mal à le ventre.",
+        "Bonjour, j'ai un mal d'estomac à moi."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Avoir mal à + le ventre' -> 'J'ai mal au ventre'—clear, idiomatic, and immediately understood.",
+        "English calque.",
+        "Uses 'être' and uncontracted '*à le'.",
+        "Unnatural phrasing."
+      ],
+      "packId": "u11-a2-imparfait-stories"
+    },
+    {
+      "id": "u11-05",
+      "unitId": "u11-a2-imparfait-stories",
+      "cefr": "A2",
+      "kind": "phrase",
+      "category": "Everyday",
+      "french": "Qu'est-ce qui s'est passé ? — Il y a eu une panne sur la ligne.",
+      "english": "What happened? — There was a breakdown on the line.",
+      "ipa": "/kɛs ki sɛ pa.se i.l‿i a y yn pan syʁ la liɲ/",
+      "speechText": "Qu'est-ce qui s'est passé ? — Il y a eu une panne sur la ligne.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Compare 'Qu'est-ce QUE tu fais ?' (what [object]) vs. 'Qu'est-ce QUI se passe ?' (what [subject] is happening)!",
+      "grammarNote": "Two A2 narrative powerhouses: (1) 'se passer' = to happen ('Qu'est-ce qui s'est passé ?' = What happened?); (2) 'Il y a' in past tenses: 'Il y avait beaucoup de monde' (there were lots of people — state) vs. 'Il y a eu un problème' (there was a problem — event)!",
+      "pitfall": "Saying '*Qu'est-ce que s'est passé'—when 'what' is the SUBJECT of the verb, you MUST use 'Qu'est-ce QUI'!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Metro Delay",
+          "lines": [
+            {
+              "speaker": "Manager",
+              "fr": "Tout va bien ? Qu'est-ce qui s'est passé ?",
+              "en": "Is everything okay? What happened?"
+            },
+            {
+              "speaker": "Sonia",
+              "fr": "Il y a eu une panne de signalisation sur la ligne treize.",
+              "en": "There was a signaling breakdown on line 13."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "What happened yesterday?",
+      "builderTokens": [
+        "Qu'est-ce",
+        "qui",
+        "s'est",
+        "passé",
+        "hier",
+        "?"
+      ],
+      "builderDistractors": [
+        "que",
+        "a"
+      ],
+      "clozeSentence": "Hier soir, il y ___ beaucoup de bruit dans la rue. (there was — ongoing background)",
+      "clozeAnswer": "avait",
+      "clozeAccepted": [
+        "avait"
+      ],
+      "clozeHint": "Imparfait of 'avoir' inside 'il y ___' ('there was/were').",
+      "quizPrompt": "Why do we say 'Qu'est-ce QUI s'est passé ?' instead of 'Qu'est-ce QUE...'?",
+      "quizOptions": [
+        "Because 'what' is the grammatical subject performing 's'est passé'",
+        "Because 'se passer' is feminine",
+        "Only in the past tense",
+        "Because 'qui' always means 'who'"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Subject 'what' = 'Qu'est-ce qui + verb'; Object 'what' = 'Qu'est-ce que + subject + verb'!",
+        "Pronoun choice here depends on grammatical role, not gender.",
+        "Present tense works the same way: 'Qu'est-ce qui se passe ?' ('What's going on?').",
+        "Alone 'Qui ?' means 'Who?', while 'Qu'est-ce qui' means 'What (subject)?'."
+      ],
+      "packId": "u11-a2-imparfait-stories"
+    },
+    {
+      "id": "u11-06",
+      "unitId": "u11-a2-imparfait-stories",
+      "cefr": "A2",
+      "kind": "phrase",
+      "category": "Everyday",
+      "french": "J'étais sur le point de t'appeler ! · Ça s'est très bien passé.",
+      "english": "I was just about to call you! · It went really well.",
+      "ipa": "/ʒe.tɛ syʁ lə pwɛ̃ də ta.pə.le sa sɛ tʁɛ bjɛ̃ pa.se/",
+      "speechText": "J'étais sur le point de t'appeler !",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Point' = nasal /pwɛ̃/ (silent -t).",
+      "grammarNote": "Notice how 'passer' changes meaning: 'passer du temps' (spend time, avoir), 'passer par' (go via, être), and reflexive 'se passer' = 'to go / unfold' ('Comment ça s'est passé ? — Ça s'est super bien passé !' = How did it go? — It went super well!).",
+      "pitfall": "Translating 'The interview went well' with 'aller' ('*L'entretien est bien allé')—in French, events 'se passent bien'!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "After a Job Interview",
+          "lines": [
+            {
+              "speaker": "Ami",
+              "fr": "Alors, ton entretien ce matin, comment ça s'est passé ?",
+              "en": "So, your interview this morning—how did it go?"
+            },
+            {
+              "speaker": "Nina",
+              "fr": "Ça s'est très bien passé, l'équipe était super sympa !",
+              "en": "It went really well—the team was super friendly!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "How did it go? — It went very well!",
+      "builderTokens": [
+        "Ça",
+        "s'est",
+        "très",
+        "bien",
+        "passé",
+        "!"
+      ],
+      "builderDistractors": [
+        "est",
+        "allé"
+      ],
+      "clozeSentence": "Comment ça ___ passé, ton examen ? (went — reflexive past)",
+      "clozeAnswer": "s'est",
+      "clozeAccepted": [
+        "s'est"
+      ],
+      "clozeHint": "Elided 'se + est' in 'ça ___ passé'.",
+      "quizPrompt": "A friend just finished a presentation. How do you ask 'How did it go?'",
+      "quizOptions": [
+        "Alors, comment ça s'est passé ?",
+        "Alors, comment c'est allé ça ?",
+        "Comment a-t-il marché lui ?",
+        "Qu'est-ce que ça passe ?"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Idiomatic, high-frequency A2 question for exams, trips, meetings, and dates.",
+        "English calque of 'how did it go'.",
+        "Unnatural pronoun/verb choice.",
+        "Broken grammar."
+      ],
+      "packId": "u11-a2-imparfait-stories"
+    }
+  ]
+}

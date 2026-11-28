@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 1,
+  "pack": {
+    "id": "u10-a2-passe-etre-pronouns",
+    "name": "Unit 10 · Past Events II (être) & Object Pronouns",
+    "description": "Passé composé with être for movement & reflexive verbs, plus direct/indirect pronouns (le, la, les, lui, leur, y, en).",
+    "category": "Grammar",
+    "cefr": "A2",
+    "version": "1.0.0",
+    "source": "Clarté Curated Curriculum",
+    "unitNumber": 10
+  },
+  "items": [
+    {
+      "id": "u10-01",
+      "unitId": "u10-a2-passe-etre-pronouns",
+      "cefr": "A2",
+      "kind": "verb",
+      "category": "Grammar",
+      "french": "Passé composé + être — Je suis allé(e), elle est partie",
+      "english": "Movement & change-of-state verbs taking helper 'être'",
+      "ipa": "/ʒə sɥi.z‿a.le ɛ.l‿ɛ paʁ.ti/",
+      "speechText": "Samedi matin, je suis allé au marché et elle est arrivée à midi.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Written agreement '-e' or '-s' on 'allée / allés / partie' is SILENT in speech (/a.le/, /paʁ.ti/), EXCEPT consonant-ending participles like 'mort -> morte'!",
+      "grammarNote": "Core movement verbs take 'être' in the past: aller/venir, arriver/partir, entrer/sortir, monter/descendre, rentrer/rester, retourner, tomber, naître/mourir. With 'être', the past participle agrees with the subject (+e fem., +s plural)!",
+      "pitfall": "Saying '*J'ai allé' or '*Elle a parti'—movement pairs ('aller/venir, arriver/partir, rentrer/rester') ALWAYS take 'être'!",
+      "verbMini": {
+        "infinitive": "aller (passé composé)",
+        "gloss": "went / have gone",
+        "tense": "Passé composé (être)",
+        "forms": {
+          "je": "je suis allé(e)",
+          "tu": "tu es allé(e)",
+          "il / elle / on": "il est allé · elle est allée · on est allés",
+          "nous": "nous sommes allé(e)s",
+          "vous": "vous êtes allé(e)(s)",
+          "ils / elles": "ils sont allés · elles sont allées"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Weekend Trip",
+          "lines": [
+            {
+              "speaker": "Marc",
+              "fr": "Vous êtes partis à quelle heure vendredi ?",
+              "en": "What time did you leave on Friday?"
+            },
+            {
+              "speaker": "Julie",
+              "fr": "Je suis partie à dix-sept heures et je suis arrivée à Lyon à dix-neuf heures.",
+              "en": "I left at 5 p.m. and arrived in Lyon at 7 p.m."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "She arrived last night at nine.",
+      "builderTokens": [
+        "Elle",
+        "est",
+        "arrivée",
+        "hier",
+        "soir",
+        "à",
+        "vingt-et-une",
+        "heures."
+      ],
+      "builderDistractors": [
+        "a",
+        "arrivé"
+      ],
+      "clozeSentence": "Hier soir, nous ___ rentrés vers minuit. (came home — nous form)",
+      "clozeAnswer": "sommes",
+      "clozeAccepted": [
+        "sommes"
+      ],
+      "clozeHint": "'Nous' present form of helper 'être' used with 'rentrer'.",
+      "quizPrompt": "Sophie (female) says 'I stayed home yesterday.' Which spelling and helper verb are right?",
+      "quizOptions": [
+        "Je suis restée à la maison hier.",
+        "J'ai resté à la maison hier.",
+        "Je suis resté à la maison hier.",
+        "J'étais rester à la maison hier."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Rester' takes helper 'être', and because Sophie is female, 'resté' adds feminine '-e' ('restée').",
+        "'Rester' never takes 'avoir' (unlike Spanish/English).",
+        "Missing feminine '-e' agreement for Sophie.",
+        "Broken tense mix."
+      ],
+      "packId": "u10-a2-passe-etre-pronouns"
+    },
+    {
+      "id": "u10-02",
+      "unitId": "u10-a2-passe-etre-pronouns",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Grammar",
+      "french": "Reflexives in the Past — Je me suis réveillé(e) à huit heures",
+      "english": "All reflexive verbs use 'être' in the passé composé",
+      "ipa": "/ʒə mə sɥi ʁe.vɛ.je a ɥi.t‿œʁ/",
+      "speechText": "Ce matin, je me suis réveillé tard et je ne me suis pas dépêché.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Réveillé' glides on '-eill-' (/ʁe.vɛ.je/).",
+      "grammarNote": "100% of reflexive verbs use helper 'être' in the past: Subject + me/te/se/nous/vous + être + participle ('On s'est bien amusés !'). In negation, 'ne ... pas' wraps 'pronoun + être': 'Je NE me suis PAS réveillé'!",
+      "pitfall": "Using 'avoir' ('*Je m'ai réveillé') or misplacing 'pas' ('*Je me ne suis réveillé pas').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Oversleeping",
+          "lines": [
+            {
+              "speaker": "Collègue",
+              "fr": "Tout va bien ? Tu as raté le premier train ?",
+              "en": "Everything okay? Did you miss the first train?"
+            },
+            {
+              "speaker": "Léo",
+              "fr": "Oui, mon réveil n'a pas sonné, je me suis réveillé à huit heures !",
+              "en": "Yes, my alarm didn't go off—I woke up at eight!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "We had a great time last night! (s'amuser, using 'on')",
+      "builderTokens": [
+        "On",
+        "s'est",
+        "bien",
+        "amusés",
+        "hier",
+        "soir",
+        "!"
+      ],
+      "builderDistractors": [
+        "s'a",
+        "est"
+      ],
+      "clozeSentence": "À quelle heure est-ce que tu t'___ couché hier ? (tu + être)",
+      "clozeAnswer": "es",
+      "clozeAccepted": [
+        "es"
+      ],
+      "clozeHint": "'Tu' form of 'être' after elided reflexive 't''.",
+      "quizPrompt": "Negate 'Elle s'est levée tôt' ('She didn't get up early'):",
+      "quizOptions": [
+        "Elle ne s'est pas levée tôt.",
+        "Elle s'est ne pas levée tôt.",
+        "Elle n'a pas se levée tôt.",
+        "Elle ne se pas est levée tôt."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Ne' precedes 's'est' and 'pas' follows 'est', right before the participle 'levée'.",
+        "Splits 'est' from 'pas' wrongly.",
+        "Uses 'avoir' instead of 'être'.",
+        "Splits 'se' from 'est'."
+      ],
+      "packId": "u10-a2-passe-etre-pronouns"
+    },
+    {
+      "id": "u10-03",
+      "unitId": "u10-a2-passe-etre-pronouns",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Grammar",
+      "french": "Direct Object Pronouns (le, la, l', les) — Je le prends !",
+      "english": "'It / him / her / them' placed BEFORE the verb",
+      "ipa": "/ʒə lə pʁɑ̃/",
+      "speechText": "Cette veste est super, je la prends !",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Before a vowel ('Je l'aime bien', 'Tu l'as vu ?'), both 'le' and 'la' elide to 'l''!",
+      "grammarNote": "Direct object pronouns ('me, te, le, la, nous, vous, les') go BEFORE the conjugated verb ('Je la connais' = I know her/it; 'Je ne les vois pas' = I don't see them)—or before the infinitive if there's a modal ('Je vais le lire').",
+      "pitfall": "Putting 'le/la/les' after the verb like English ('*Je prends le' -> 'Je le prends'!).",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Bookshop Counter",
+          "lines": [
+            {
+              "speaker": "Vendeur",
+              "fr": "Ce guide de voyage est le dernier exemplaire.",
+              "en": "This travel guide is the last copy."
+            },
+            {
+              "speaker": "Clara",
+              "fr": "Parfait, je le prends ! Et mes lunettes, vous les voyez ?",
+              "en": "Perfect, I'll take it! And my glasses—do you see them?"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "It's a great movie, I recommend it to you! (le = it)",
+      "builderTokens": [
+        "C'est",
+        "un",
+        "super",
+        "film,",
+        "je",
+        "le",
+        "recommande",
+        "!"
+      ],
+      "builderDistractors": [
+        "la",
+        "il"
+      ],
+      "clozeSentence": "Ma valise est lourde, mais je ___ porte sans problème. (it = la valise)",
+      "clozeAnswer": "la",
+      "clozeAccepted": [
+        "la"
+      ],
+      "clozeHint": "Feminine singular direct object pronoun replacing 'ma valise'.",
+      "quizPrompt": "Translate 'I don't know him' ('connaître'):",
+      "quizOptions": [
+        "Je ne le connais pas.",
+        "Je ne connais pas lui.",
+        "Je le ne connais pas.",
+        "Je connais pas il."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Ne' + pronoun + verb block ('le connais') + 'pas'!",
+        "Places stressed pronoun after the verb.",
+        "'Ne' must precede the object pronoun.",
+        "Subject pronoun 'il' used after the verb."
+      ],
+      "packId": "u10-a2-passe-etre-pronouns"
+    },
+    {
+      "id": "u10-04",
+      "unitId": "u10-a2-passe-etre-pronouns",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Grammar",
+      "french": "Indirect Pronouns (lui, leur) — Je lui téléphone ce soir",
+      "english": "'To him / to her' ('lui') and 'to them' ('leur')",
+      "ipa": "/ʒə lɥi te.le.fɔn sə swaʁ/",
+      "speechText": "C'est l'anniversaire de ma mère, je lui téléphone ce soir.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Lui' glides swiftly as /lɥi/ (never two syllables 'loo-ee'); 'leur' (never adds -s as a verb pronoun!) = /lœʁ/.",
+      "grammarNote": "'Lui' means BOTH 'to him' AND 'to her' (gender-neutral!) for verbs taking 'à + person': parler à, téléphoner à, répondre à, demander à, envoyer à, donner à ('Je lui ai envoyé un mail' = I sent him/her an email; 'Je leur réponds' = I reply to them).",
+      "pitfall": "Two huge English traps: (1) Saying '*Je la téléphone' for 'I call her'—in French it's 'téléphoner À quelqu'un', so ALWAYS 'Je LUI téléphone'! (2) Never spell indirect pronoun 'leur' with '-s'!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Checking In with a Client",
+          "lines": [
+            {
+              "speaker": "Manager",
+              "fr": "Tu as répondu à Marie ?",
+              "en": "Did you reply to Marie?"
+            },
+            {
+              "speaker": "Thomas",
+              "fr": "Oui, je lui ai envoyé le devis il y a une heure.",
+              "en": "Yes, I sent her the quote an hour ago."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I sent her a message this morning.",
+      "builderTokens": [
+        "Je",
+        "lui",
+        "ai",
+        "envoyé",
+        "un",
+        "message",
+        "ce",
+        "matin."
+      ],
+      "builderDistractors": [
+        "la",
+        "elle"
+      ],
+      "clozeSentence": "Mes parents habitent loin, je ___ téléphone tous les dimanches. (to them)",
+      "clozeAnswer": "leur",
+      "clozeAccepted": [
+        "leur"
+      ],
+      "clozeHint": "Indirect object pronoun meaning 'to them' (no final -s!).",
+      "quizPrompt": "How do you say 'I spoke to her yesterday' ('parler à quelqu'un')?",
+      "quizOptions": [
+        "Je lui ai parlé hier.",
+        "Je l'ai parlé hier.",
+        "J'ai parlé à la hier.",
+        "Je elle ai parlé hier."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Lui' covers both 'to him' and 'to her' and sits right before helper 'ai'!",
+        "Uses direct object 'l'' instead of indirect 'lui'.",
+        "'La' cannot follow preposition 'à'.",
+        "Subject pronoun 'elle' cannot sit before the verb as an indirect object."
+      ],
+      "packId": "u10-a2-passe-etre-pronouns"
+    },
+    {
+      "id": "u10-05",
+      "unitId": "u10-a2-passe-etre-pronouns",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Grammar",
+      "french": "Pronouns 'y' (there) & 'en' (some / of it) — J'y vais ! J'en prends deux.",
+      "english": "Replacing places ('y') and quantities/de-phrases ('en')",
+      "ipa": "/ʒi vɛ ʒɑ̃ pʁɑ̃ dø/",
+      "speechText": "Tu vas à la boulangerie ? Oui, j'y vais et j'en prends deux !",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'J'y vais' = /ʒi vɛ/, 'On‿y va !' = /ɔ̃.ni.va/ ('Let's go!'), 'Il y en a' = /i.ljɑ̃.na/ ('There is/are some')!",
+      "grammarNote": "'Y' replaces 'à / dans / chez + place' ('Tu vas à Paris ? -> Oui, j'y vais'). 'En' replaces 'du / de la / des + noun' or nouns with numbers/quantities ('Tu veux du café ? -> Oui, j'en veux bien' / 'J'en ai deux' = I have two [of them])!",
+      "pitfall": "In English we say 'I have two!', dropping 'of them'—in French you MUST include 'en': 'J'en ai deux' (NEVER '*J'ai deux' alone)!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Croissant Run",
+          "lines": [
+            {
+              "speaker": "Colocataire",
+              "fr": "Tu vas à la boulangerie ? Il reste des croissants ?",
+              "en": "Are you going to the bakery? Are there any croissants left?"
+            },
+            {
+              "speaker": "Sam",
+              "fr": "Oui, j'y vais maintenant ! Tu en veux combien ? J'en prends quatre ?",
+              "en": "Yes, I'm going there now! How many do you want? Should I get four?"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Do you have sisters? — Yes, I have two! (using 'en')",
+      "builderTokens": [
+        "Oui,",
+        "j'en",
+        "ai",
+        "deux",
+        "!"
+      ],
+      "builderDistractors": [
+        "j'ai",
+        "les"
+      ],
+      "clozeSentence": "Ce musée est génial, j'___ vais au moins deux fois par an. (there)",
+      "clozeAnswer": "y",
+      "clozeAccepted": [
+        "y"
+      ],
+      "clozeHint": "1-letter pronoun meaning 'there' (replaces 'à ce musée').",
+      "quizPrompt": "Someone asks: 'Vous avez des enfants ?' How do you answer 'Yes, I have one'?",
+      "quizOptions": [
+        "Oui, j'en ai un.",
+        "Oui, j'ai un.",
+        "Oui, je l'ai un.",
+        "Oui, j'y ai un."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Whenever a noun is omitted after a number or quantity, French requires 'en' ('j'en ai un').",
+        "Incomplete in French without 'en'!",
+        "Cannot combine 'le' with 'un'.",
+        "'Y' is for places/à-phrases, not quantities."
+      ],
+      "packId": "u10-a2-passe-etre-pronouns"
+    },
+    {
+      "id": "u10-06",
+      "unitId": "u10-a2-passe-etre-pronouns",
+      "cefr": "A2",
+      "kind": "verb",
+      "category": "Grammar",
+      "french": "savoir vs. connaître — Je sais nager · Je connais bien Lyon",
+      "english": "Knowing facts/how-to ('savoir') vs. being familiar with people/places ('connaître')",
+      "ipa": "/sa.vwaʁ kɔ.nɛtʁ ʒə se na.ʒe ʒə kɔ.nɛ bjɛ̃ ljɔ̃/",
+      "speechText": "Je ne sais pas où il habite, mais je connais bien son quartier.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Je sais / tu sais / il sait' = /se/ (closed vowel); 'je connais / il connaît' = /kɔ.nɛ/ (open vowel).",
+      "grammarNote": "CLEAN SPLIT: Use 'savoir' before an INFINITIVE ('Je sais cuisiner'), a question/subordinate clause ('Je ne sais pas où c'est'), or alone ('Je sais !'). Use 'connaître' ONLY before a NOUN—a person, city, restaurant, or song ('Tu connais Julie ?', 'Je connais ce resto')!",
+      "pitfall": "NEVER put an infinitive or 'où/que' clause after 'connaître', and NEVER put a person/city directly after 'savoir'!",
+      "verbMini": {
+        "infinitive": "savoir / connaître",
+        "gloss": "to know (fact/skill vs. person/place)",
+        "tense": "Présent",
+        "forms": {
+          "je": "je sais · je connais",
+          "tu": "tu sais · tu connais",
+          "il/elle/on": "il sait · il connaît",
+          "nous": "nous savons · nous connaissons",
+          "vous": "vous savez · vous connaissez",
+          "ils/elles": "ils savent · ils connaissent"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Looking for a Bistro",
+          "lines": [
+            {
+              "speaker": "Émilie",
+              "fr": "Tu connais un bon resto italien dans le coin ?",
+              "en": "Do you know a good Italian restaurant around here?"
+            },
+            {
+              "speaker": "Antoine",
+              "fr": "Oui, j'en connais un super, mais je ne sais pas s'il est ouvert le lundi.",
+              "en": "Yes, I know a great one, but I don't know if it's open on Mondays."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I don't know if the museum is open.",
+      "builderTokens": [
+        "Je",
+        "ne",
+        "sais",
+        "pas",
+        "si",
+        "le",
+        "musée",
+        "est",
+        "ouvert."
+      ],
+      "builderDistractors": [
+        "connais",
+        "peux"
+      ],
+      "clozeSentence": "Est-ce que vous ___ cette chanson ? (know / are familiar with — vous form)",
+      "clozeAnswer": "connaissez",
+      "clozeAccepted": [
+        "connaissez"
+      ],
+      "clozeHint": "'Vous' form of 'connaître' used before a noun ('cette chanson').",
+      "quizPrompt": "Choose the pair where BOTH 'savoir' and 'connaître' are used accurately:",
+      "quizOptions": [
+        "Je connais Marie, mais je ne sais pas où elle travaille.",
+        "Je sais Marie, mais je ne connais pas où elle travaille.",
+        "Je connais nager et je sais Paris.",
+        "Je sais ce café très bien."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Connaître' + person/noun ('Marie'); 'savoir' + 'où...' clause!",
+        "Swaps the two verbs.",
+        "Skills ('nager') require 'savoir'; cities ('Paris') require 'connaître'.",
+        "Places/nouns ('ce café') require 'connaître'."
+      ],
+      "packId": "u10-a2-passe-etre-pronouns"
+    }
+  ]
+}

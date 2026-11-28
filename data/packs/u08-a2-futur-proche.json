@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "pack": {
+    "id": "u08-a2-futur-proche",
+    "name": "Unit 8 · Near Future & Making Plans",
+    "description": "Futur proche (aller + infinitive), impersonal il faut, proposing plans, accepting, and politely declining.",
+    "category": "Social",
+    "cefr": "A2",
+    "version": "1.0.0",
+    "source": "Clarté Curated Curriculum",
+    "unitNumber": 8
+  },
+  "items": [
+    {
+      "id": "u08-01",
+      "unitId": "u08-a2-futur-proche",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Social",
+      "french": "On va boire un verre après le travail ?",
+      "english": "Shall we grab a drink after work? (futur proche)",
+      "ipa": "/ɔ̃ va bwaʁ œ̃ vɛʁ a.pʁɛ lə tʁa.vaj/",
+      "speechText": "On va boire un verre après le travail ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Boire' = /bwaʁ/, 'verre' = /vɛʁ/ (silent -e); 'après' = /a.pʁɛ/ (silent -s).",
+      "grammarNote": "'Futur proche' = present-tense 'aller' + infinitive ('je vais partir', 'on va dîner'). It is the #1 way French speakers talk about upcoming plans!",
+      "pitfall": "Conjugating BOTH verbs ('*On va boit')—always keep the second verb in the infinitive ('On va boire').",
+      "verbMini": {
+        "infinitive": "partir (futur proche)",
+        "gloss": "to be going to leave",
+        "tense": "Futur proche",
+        "forms": {
+          "je": "je vais partir",
+          "tu": "tu vas partir",
+          "il/elle/on": "il / on va partir",
+          "nous": "nous allons partir",
+          "vous": "vous allez partir",
+          "ils/elles": "ils / elles vont partir"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Leaving the Office",
+          "lines": [
+            {
+              "speaker": "Karim",
+              "fr": "Ça te dit ? On va boire un verre en terrasse après le travail ?",
+              "en": "Feel like it? Shall we grab a drink on a terrace after work?"
+            },
+            {
+              "speaker": "Lucie",
+              "fr": "Avec plaisir ! Je vais finir ce mail et j'arrive.",
+              "en": "With pleasure! I'm going to finish this email and I'll be right there."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I am going to finish this email.",
+      "builderTokens": [
+        "Je",
+        "vais",
+        "finir",
+        "ce",
+        "mail."
+      ],
+      "builderDistractors": [
+        "suis",
+        "finis"
+      ],
+      "clozeSentence": "Ce soir, nous ___ cuisiner ensemble. (are going to — nous form)",
+      "clozeAnswer": "allons",
+      "clozeAccepted": [
+        "allons"
+      ],
+      "clozeHint": "'Nous' present form of 'aller' before infinitive 'cuisiner'.",
+      "quizPrompt": "How do you say 'They are going to move next month'?",
+      "quizOptions": [
+        "Ils vont déménager le mois prochain.",
+        "Ils sont déménager le mois prochain.",
+        "Ils vont déménagent le mois prochain.",
+        "Ils allent déménager le mois prochain."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Ils vont' + infinitive 'déménager' forms the futur proche cleanly.",
+        "English calque '*are going' using 'être'.",
+        "Conjugates the second verb instead of using the infinitive.",
+        "'*Allent' is invalid ('ils vont')."
+      ],
+      "packId": "u08-a2-futur-proche"
+    },
+    {
+      "id": "u08-02",
+      "unitId": "u08-a2-futur-proche",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Social",
+      "french": "Je ne vais pas sortir ce soir, je vais me reposer.",
+      "english": "Negation & reflexives in the futur proche",
+      "ipa": "/ʒə nə vɛ pa sɔʁ.tiʁ sə swaʁ ʒə vɛ mə ʁə.po.ze/",
+      "speechText": "Je ne vais pas sortir ce soir, je vais me reposer.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Notice 'me' stays right in front of 'reposer' ('je vais me reposer').",
+      "grammarNote": "Two word-order rules in 'futur proche': (1) 'ne ... pas' wraps helper 'aller' ('Je ne vais pas sortir'); (2) reflexive/object pronouns sit right before the INFINITIVE ('Je vais ME reposer', 'Je vais LE voir')!",
+      "pitfall": "Putting 'me' before 'vais' ('*Je me vais reposer') or putting 'pas' after the infinitive ('*Je ne vais sortir pas').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Rainy Friday Night",
+          "lines": [
+            {
+              "speaker": "ami",
+              "fr": "Tu sors avec nous ce soir ?",
+              "en": "Are you going out with us tonight?"
+            },
+            {
+              "speaker": "Chloé",
+              "fr": "Non, je ne vais pas sortir ce soir, je vais me reposer tranquille.",
+              "en": "No, I'm not going to go out tonight—I'm going to rest quietly."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I am not going to go out tonight.",
+      "builderTokens": [
+        "Je",
+        "ne",
+        "vais",
+        "pas",
+        "sortir",
+        "ce",
+        "soir."
+      ],
+      "builderDistractors": [
+        "suis",
+        "sors"
+      ],
+      "clozeSentence": "Demain matin, je vais ___ lever tôt. (get up — reflexive pronoun for je)",
+      "clozeAnswer": "me",
+      "clozeAccepted": [
+        "me"
+      ],
+      "clozeHint": "Reflexive pronoun placed right before infinitive 'lever'.",
+      "quizPrompt": "Choose the right word order for 'We are going to meet up at 7' ('se retrouver'):",
+      "quizOptions": [
+        "On va se retrouver à dix-neuf heures.",
+        "On se va retrouver à dix-neuf heures.",
+        "On va retrouver se à dix-neuf heures.",
+        "On va nous retrouver à dix-neuf heures."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Pronoun 'se' attaches directly in front of the infinitive 'retrouver'!",
+        "Spanish/Italian pronoun climbing—invalid in modern French.",
+        "Pronouns precede infinitives in French.",
+        "'On' requires 'se', not 'nous'."
+      ],
+      "packId": "u08-a2-futur-proche"
+    },
+    {
+      "id": "u08-03",
+      "unitId": "u08-a2-futur-proche",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Social",
+      "french": "Il faut réserver à l'avance · Il ne faut pas oublier",
+      "english": "We/you need to book ahead · Must not forget ('il faut')",
+      "ipa": "/il fo ʁe.zɛʁ.ve a la.vɑ̃s/",
+      "speechText": "Il faut réserver une table à l'avance pour samedi.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Faut' sounds like /fo/ ('eau/au' = /o/, silent -t).",
+      "grammarNote": "'Il faut + infinitive' (from 'falloir', conjugated ONLY with impersonal 'il') expresses general necessity ('one/we/you need to'). Watch negation: 'Il ne faut pas...' = 'You MUST NOT...' (not merely 'don't have to')!",
+      "pitfall": "Never say '*Je faux' or '*Tu faut'—'falloir' ONLY exists as impersonal 'Il faut'!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Planning Saturday Dinner",
+          "lines": [
+            {
+              "speaker": "Antoine",
+              "fr": "Ce petit bistrot est super populaire.",
+              "en": "That little bistro is super popular."
+            },
+            {
+              "speaker": "Sarah",
+              "fr": "Alors il faut réserver à l'avance ! Je les appelle tout de suite.",
+              "en": "Then we need to book ahead! I'll call them right now."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "We need to buy tickets in advance.",
+      "builderTokens": [
+        "Il",
+        "faut",
+        "acheter",
+        "des",
+        "billets",
+        "à",
+        "l'avance."
+      ],
+      "builderDistractors": [
+        "On",
+        "faux"
+      ],
+      "clozeSentence": "Pour prendre le TGV, il ___ arriver dix minutes avant le départ.",
+      "clozeAnswer": "faut",
+      "clozeAccepted": [
+        "faut"
+      ],
+      "clozeHint": "Impersonal verb form in 'il ___ + infinitive' ('it is necessary to').",
+      "quizPrompt": "What does 'Il ne faut pas toucher ça' mean?",
+      "quizOptions": [
+        "You must not touch that",
+        "You don't need to touch that if you don't want to",
+        "He doesn't want to touch that",
+        "Nobody touched that"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Il ne faut pas + infinitive' expresses prohibition/strong advice against ('must not / shouldn't')!",
+        "'Don't need to' is 'Ce n'est pas la peine de...' or 'Tu n'es pas obligé(e) de...'.",
+        "'Il' here is impersonal, not 'he'.",
+        "Present tense prohibition, not past."
+      ],
+      "packId": "u08-a2-futur-proche"
+    },
+    {
+      "id": "u08-04",
+      "unitId": "u08-a2-futur-proche",
+      "cefr": "A2",
+      "kind": "phrase",
+      "category": "Social",
+      "french": "Ça te dit d'aller voir une expo dimanche ?",
+      "english": "Do you feel like going to see an exhibition on Sunday?",
+      "ipa": "/sa tə di da.le vwaʁ yn ɛk.spo di.mɑ̃ʃ/",
+      "speechText": "Ça te dit d'aller voir une expo dimanche ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'D'aller' = /da.le/; 'expo' is the everyday spoken clipped form of 'exposition'.",
+      "grammarNote": "'Ça te dit de + infinitive ?' (polite: 'Ça vous dit de...?') is how native speakers invite friends anywhere—literally 'Does that say to you to...?'.",
+      "pitfall": "Using 'le dimanche' = EVERY Sunday (habit), whereas bare 'dimanche' = THIS Sunday!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Texting a Friend",
+          "lines": [
+            {
+              "speaker": "Mila",
+              "fr": "Salut ! Ça te dit d'aller voir une expo dimanche après-midi ?",
+              "en": "Hi! Feel like going to see an exhibition Sunday afternoon?"
+            },
+            {
+              "speaker": "Noé",
+              "fr": "Carrément, super idée ! On se retrouve où ?",
+              "en": "Totally, great idea! Where should we meet?"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Feel like going to the movies tonight? (informal 'tu')",
+      "builderTokens": [
+        "Ça",
+        "te",
+        "dit",
+        "d'aller",
+        "au",
+        "cinéma",
+        "ce",
+        "soir",
+        "?"
+      ],
+      "builderDistractors": [
+        "tu",
+        "aller"
+      ],
+      "clozeSentence": "Ça ___ dit de déjeuner ensemble demain midi ? (polite 'vous')",
+      "clozeAnswer": "vous",
+      "clozeAccepted": [
+        "vous"
+      ],
+      "clozeHint": "Polite pronoun replacing 'te' when inviting a colleague.",
+      "quizPrompt": "Compare 'Je travaille samedi' vs. 'Je travaille le samedi':",
+      "quizOptions": [
+        "'Samedi' = this Saturday; 'le samedi' = on Saturdays (every week)",
+        "'Samedi' = every Saturday; 'le samedi' = this Saturday",
+        "Both mean 'last Saturday'",
+        "Bare 'samedi' is ungrammatical without 'sur'"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Crucial A1/A2 rule: bare day = single upcoming/recent day; 'le + day' = recurring weekly habit! Never put 'sur' before days!",
+        "Opposite of French usage.",
+        "Verb 'travaille' is present/near future.",
+        "French NEVER uses 'sur' ('on') before days of the week!"
+      ],
+      "packId": "u08-a2-futur-proche"
+    },
+    {
+      "id": "u08-05",
+      "unitId": "u08-a2-futur-proche",
+      "cefr": "A2",
+      "kind": "phrase",
+      "category": "Social",
+      "french": "Avec plaisir ! · Désolé, j'ai déjà quelque chose de prévu.",
+      "english": "With pleasure! · Sorry, I already have plans.",
+      "ipa": "/a.vɛk plɛ.ziʁ de.zɔ.le ʒe de.ʒa kɛl.kə ʃoz də pʁe.vy/",
+      "speechText": "Désolé, ce soir j'ai déjà quelque chose de prévu, on remet ça à demain ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Plaisir' = /plɛ.ziʁ/ ('s' between vowels is always voiced /z/!).",
+      "grammarNote": "Notice the 'quelque chose + DE + adjective' rule: after 'quelque chose' (something) or 'rien' (nothing), French inserts 'de' before an adjective ('quelque chose de prévu / d'intéressant', 'rien de grave')!",
+      "pitfall": "Omitting 'de' in '*quelque chose bon' -> always 'quelque chose de bon'!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Rescheduling Politely",
+          "lines": [
+            {
+              "speaker": "Thomas",
+              "fr": "Tu es libre jeudi soir pour dîner ?",
+              "en": "Are you free Thursday night for dinner?"
+            },
+            {
+              "speaker": "Eva",
+              "fr": "Désolée, jeudi j'ai déjà quelque chose de prévu, mais vendredi je suis libre !",
+              "en": "Sorry, Thursday I already have something planned, but Friday I'm free!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Sorry, I already have something planned.",
+      "builderTokens": [
+        "Désolé,",
+        "j'ai",
+        "déjà",
+        "quelque",
+        "chose",
+        "de",
+        "prévu."
+      ],
+      "builderDistractors": [
+        "des",
+        "plans"
+      ],
+      "clozeSentence": "Tu veux boire quelque chose ___ chaud ? (something hot)",
+      "clozeAnswer": "de",
+      "clozeAccepted": [
+        "de"
+      ],
+      "clozeHint": "Preposition required between 'quelque chose' and an adjective.",
+      "quizPrompt": "Someone invites you for dinner, and you want to accept warmly. Which reply is natural?",
+      "quizOptions": [
+        "Avec plaisir ! J'apporte le dessert ?",
+        "De rien ! J'apporte le dessert ?",
+        "Quelque chose bien !",
+        "Pas du tout, j'arrive !"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Avec plaisir !' ('With pleasure / I'd love to!') is warm and natural across both 'tu' and 'vous'.",
+        "'De rien' means 'you're welcome'.",
+        "Missing 'de' and unnatural.",
+        "'Pas du tout' means 'not at all'."
+      ],
+      "packId": "u08-a2-futur-proche"
+    },
+    {
+      "id": "u08-06",
+      "unitId": "u08-a2-futur-proche",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Social",
+      "french": "Je viens d'arriver ! (venir de + infinitive)",
+      "english": "I just arrived! (recent past with 'venir de')",
+      "ipa": "/ʒə vjɛ̃ da.ʁi.ve/",
+      "speechText": "Le train vient de partir il y a deux minutes.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Vient de' flows rapidly as /vjɛ̃d/ before consonants or elides ('vient d'arriver' /vjɛ̃ da.ʁi.ve/).",
+      "grammarNote": "Pair 'futur proche' ('aller + inf' = about to) with 'passé récent': present 'venir de + infinitive' = 'to have JUST done something' ('Je viens de finir' = I just finished)!",
+      "pitfall": "Forgetting 'de / d'' ('Je viens partir' means 'I am coming to leave', whereas 'Je viens DE partir' means 'I just left'!).",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Phone Call Outside the Station",
+          "lines": [
+            {
+              "speaker": "Paul",
+              "fr": "Allô ? Tu es encore dans le train ?",
+              "en": "Hello? Are you still on the train?"
+            },
+            {
+              "speaker": "Clara",
+              "fr": "Non, je viens d'arriver à la gare, je sors tout de suite !",
+              "en": "No, I just arrived at the station—I'm coming right out!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "The train just left.",
+      "builderTokens": [
+        "Le",
+        "train",
+        "vient",
+        "de",
+        "partir."
+      ],
+      "builderDistractors": [
+        "va",
+        "juste"
+      ],
+      "clozeSentence": "Merci, je ___ de prendre un café il y a cinq minutes. (I just had)",
+      "clozeAnswer": "viens",
+      "clozeAccepted": [
+        "viens"
+      ],
+      "clozeHint": "'Je' present form of 'venir' in 'venir de + infinitive'.",
+      "quizPrompt": "How do you say 'She just called me'?",
+      "quizOptions": [
+        "Elle vient de m'appeler.",
+        "Elle juste appelle moi.",
+        "Elle va m'appeler hier.",
+        "Elle vient m'appeler."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Venir de + infinitive' expresses 'just did', with object pronoun 'm'' right before the infinitive.",
+        "Word-for-word English calque ('*just called').",
+        "'Va appeler' is future ('is going to call').",
+        "Without 'de', 'elle vient m'appeler' means 'she is coming over to call me'."
+      ],
+      "packId": "u08-a2-futur-proche"
+    }
+  ]
+}

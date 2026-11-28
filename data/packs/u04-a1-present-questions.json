@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "pack": {
+    "id": "u04-a1-present-questions",
+    "name": "Unit 4 · Everyday -er Verbs & Questions",
+    "description": "Regular -er verbs (parler, habiter, travailler, chercher) and natural ways to ask questions in spoken French.",
+    "category": "Everyday",
+    "cefr": "A1",
+    "version": "1.0.0",
+    "source": "Clarté Curated Curriculum",
+    "unitNumber": 4
+  },
+  "items": [
+    {
+      "id": "u04-01",
+      "unitId": "u04-a1-present-questions",
+      "cefr": "A1",
+      "kind": "verb",
+      "category": "Everyday",
+      "french": "parler — je parle, tu parles, on parle, ils parlent",
+      "english": "to speak / to talk (regular -er verb model)",
+      "ipa": "/paʁ.le ʒə paʁl ty paʁl il paʁl/",
+      "speechText": "Tu parles anglais et un peu français.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Huge shortcut: 'parle', 'parles', and 'parlent' all sound 100% identical (/paʁl/)! Only 'parlons' (/paʁ.lɔ̃/) and 'parlez' (/paʁ.le/) sound different.",
+      "grammarNote": "Regular '-er' verbs follow one pattern: drop '-er' -> -e, -es, -e, -ons, -ez, -ent. Never pronounce '-ent' on 3rd-person plural verbs!",
+      "pitfall": "Pronouncing '-ent' at the end of 'ils parlent' like 'par-lent'—'-ent' on a verb is completely silent!",
+      "verbMini": {
+        "infinitive": "parler",
+        "gloss": "to speak / talk",
+        "tense": "Présent",
+        "forms": {
+          "je": "je parle",
+          "tu": "tu parles",
+          "il/elle/on": "il / on parle",
+          "nous": "nous parlons",
+          "vous": "vous parlez",
+          "ils/elles": "ils / elles parlent"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Coworking Space",
+          "lines": [
+            {
+              "speaker": "Nadia",
+              "fr": "Vous parlez espagnol au bureau ?",
+              "en": "Do you speak Spanish at the office?"
+            },
+            {
+              "speaker": "Paul",
+              "fr": "Mes collègues parlent espagnol, mais moi je parle surtout anglais.",
+              "en": "My colleagues speak Spanish, but I mostly speak English."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "My colleagues speak English at the office.",
+      "builderTokens": [
+        "Mes",
+        "collègues",
+        "parlent",
+        "anglais",
+        "au",
+        "bureau."
+      ],
+      "builderDistractors": [
+        "parle",
+        "parlez"
+      ],
+      "clozeSentence": "Ici, tout le monde ___ français et anglais. (parler)",
+      "clozeAnswer": "parle",
+      "clozeAccepted": [
+        "parle"
+      ],
+      "clozeHint": "'Tout le monde' ('everyone') is grammatically singular (il/elle form)!",
+      "quizPrompt": "Which forms of 'parler' sound completely identical (/paʁl/) when spoken aloud?",
+      "quizOptions": [
+        "parle, parles, parlent",
+        "parle, parlons, parlez",
+        "parler, parlez, parlons",
+        "Only 'je parle' and 'il parle'"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "All four singular + 3rd-plural subjects (je, tu, il/elle/on, ils/elles) share the exact pronunciation /paʁl/.",
+        "'Parlons' (/paʁ.lɔ̃/) and 'parlez' (/paʁ.le/) add audible endings.",
+        "Infinitive 'parler' and 'parlez' sound like /paʁ.le/, while 'parlons' is /paʁ.lɔ̃/.",
+        "'Tu parles' and 'ils parlent' are also silent-ending homophones."
+      ],
+      "packId": "u04-a1-present-questions"
+    },
+    {
+      "id": "u04-02",
+      "unitId": "u04-a1-present-questions",
+      "cefr": "A1",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "Où est-ce que vous habitez ? — J'habite à Lyon.",
+      "english": "Where do you live? — I live in Lyon.",
+      "ipa": "/u ɛs kə vu.z‿a.bi.te ʒa.bit a ljɔ̃/",
+      "speechText": "Où est-ce que vous habitez ? — J'habite à Lyon.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Est-ce que' is pronounced as two quick beats: /ɛs.kə/. Mute 'h' in 'habiter' triggers 'j'habite' (/ʒa.bit/).",
+      "grammarNote": "'Question word + est-ce que + Subject + Verb' is the cleanest, zero-inversion formula in spoken French ('Où est-ce que tu habites ?', 'Quand est-ce qu'on part ?'). Use 'à' for cities ('à Lyon', 'à Paris').",
+      "pitfall": "Never say '*Je habite' (mute 'h' forces 'J'habite') or '*dans Lyon' (cities take 'à').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Train Conversation",
+          "lines": [
+            {
+              "speaker": "Claire",
+              "fr": "Où est-ce que vous habitez ?",
+              "en": "Where do you live?"
+            },
+            {
+              "speaker": "David",
+              "fr": "J'habite à Lyon, près de la gare Part-Dieu.",
+              "en": "I live in Lyon, near Part-Dieu station."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Where do you live? (using polite 'vous' + est-ce que)",
+      "builderTokens": [
+        "Où",
+        "est-ce",
+        "que",
+        "vous",
+        "habitez",
+        "?"
+      ],
+      "builderDistractors": [
+        "dans",
+        "habites"
+      ],
+      "clozeSentence": "___ à Bordeaux depuis un an. (I live)",
+      "clozeAnswer": "J'habite",
+      "clozeAccepted": [
+        "J'habite",
+        "j'habite"
+      ],
+      "clozeHint": "Elided 'je + habite' before mute 'h'.",
+      "quizPrompt": "How do you ask a new acquaintance 'Where do you work?' politely without stiff inversion?",
+      "quizOptions": [
+        "Où est-ce que vous travaillez ?",
+        "Où faites-vous travailler ?",
+        "Où est que vous travaillez ?",
+        "Dans où vous travaille ?"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Question word 'Où' + 'est-ce que' + normal 'vous travaillez' order—clear and natural everywhere.",
+        "Translates English helper 'do' literally with 'faire'!",
+        "Missing 'ce' in fixed chunk 'est-ce que'.",
+        "Broken preposition and verb ending."
+      ],
+      "packId": "u04-a1-present-questions"
+    },
+    {
+      "id": "u04-03",
+      "unitId": "u04-a1-present-questions",
+      "cefr": "A1",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "Qu'est-ce que tu fais ce week-end ?",
+      "english": "What are you doing this weekend?",
+      "ipa": "/kɛs kə ty fɛ sə wi.kɛnd/",
+      "speechText": "Qu'est-ce que tu fais ce week-end ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Treat 'Qu'est-ce que' as a single rhythmic chunk pronounced /kɛs.kə/ ('kes-kuh')!",
+      "grammarNote": "French has ONE present tense for both 'I do' and 'I am doing'! Never translate 'are doing' with 'être' ('*tu es fais'). 'Que + est-ce que' contracts to 'Qu'est-ce que' ('what').",
+      "pitfall": "Never say '*Quoi tu fais ?' at the start of a question or '*Tu es travailler' for 'you are working'.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Friday Afternoon Chat",
+          "lines": [
+            {
+              "speaker": "Léo",
+              "fr": "Qu'est-ce que tu fais ce week-end ?",
+              "en": "What are you doing this weekend?"
+            },
+            {
+              "speaker": "Jade",
+              "fr": "Samedi, je déjeune avec mes parents.",
+              "en": "On Saturday, I'm having lunch with my parents."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "What are you looking for? (informal 'tu')",
+      "builderTokens": [
+        "Qu'est-ce",
+        "que",
+        "tu",
+        "cherches",
+        "?"
+      ],
+      "builderDistractors": [
+        "es",
+        "pour"
+      ],
+      "clozeSentence": "___ que vous cherchez, monsieur ?",
+      "clozeAnswer": "Qu'est-ce",
+      "clozeAccepted": [
+        "Qu'est-ce",
+        "qu'est-ce"
+      ],
+      "clozeHint": "Elided 'Que + est-ce' opening 'What do/are...?' questions.",
+      "quizPrompt": "How do you say 'I am looking for my keys' in French?",
+      "quizOptions": [
+        "Je cherche mes clés.",
+        "Je suis chercher mes clés.",
+        "Je cherche pour mes clés.",
+        "Je suis cherchant mes clés."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Simple present covers 'am looking', and 'chercher' already includes 'for' ('to look for')!",
+        "English progressive calque ('*am look').",
+        "Adding 'pour' after 'chercher' is a classic English mistake—'chercher' = 'to look for'.",
+        "Invalid gerund calque."
+      ],
+      "packId": "u04-a1-present-questions"
+    },
+    {
+      "id": "u04-04",
+      "unitId": "u04-a1-present-questions",
+      "cefr": "A1",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "Est-ce que tu travailles à distance aujourd'hui ?",
+      "english": "Are you working remotely today?",
+      "ipa": "/ɛs kə ty tʁa.vaj a dis.tɑ̃s o.ʒuʁ.dɥi/",
+      "speechText": "Est-ce que tu travailles à distance aujourd'hui ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'-aill-' in 'travailles' is a glide /aj/ ('tra-vahy'), NEVER a hard /l/! 'Aujourd'hui' = /o.ʒuʁ.dɥi/.",
+      "grammarNote": "Drop 'Est-ce que' in front of any statement to turn it into a clean Yes/No question without changing word order!",
+      "pitfall": "Pronouncing 'travail / travailles' with an English 'l' sound—'-ill-' after a vowel glides like English 'y'.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Slack / Morning Call",
+          "lines": [
+            {
+              "speaker": "Romain",
+              "fr": "Est-ce que tu travailles à distance aujourd'hui ?",
+              "en": "Are you working remotely today?"
+            },
+            {
+              "speaker": "Sonia",
+              "fr": "Oui, je reste à la maison ce matin.",
+              "en": "Yes, I'm staying home this morning."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Are you working remotely today?",
+      "builderTokens": [
+        "Est-ce",
+        "que",
+        "tu",
+        "travailles",
+        "à",
+        "distance",
+        "aujourd'hui",
+        "?"
+      ],
+      "builderDistractors": [
+        "Es-tu",
+        "travaille"
+      ],
+      "clozeSentence": "___ que le musée est ouvert le lundi ?",
+      "clozeAnswer": "Est-ce",
+      "clozeAccepted": [
+        "Est-ce",
+        "est-ce"
+      ],
+      "clozeHint": "Hyphenated question starter turning any statement into a Yes/No question.",
+      "quizPrompt": "Turn 'Vous acceptez la carte' ('You accept cards') into a polite Yes/No question:",
+      "quizOptions": [
+        "Est-ce que vous acceptez la carte ?",
+        "Faites-vous accepter la carte ?",
+        "Êtes-vous acceptez la carte ?",
+        "Est que vous acceptez la carte ?"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Clean 'Est-ce que' + statement word order.",
+        "Calque of English 'Do you...'.",
+        "Calque of English 'Are you...'.",
+        "Missing '-ce' in 'Est-ce que'."
+      ],
+      "packId": "u04-a1-present-questions"
+    },
+    {
+      "id": "u04-05",
+      "unitId": "u04-a1-present-questions",
+      "cefr": "A1",
+      "kind": "pattern",
+      "category": "Everyday",
+      "french": "J'aime beaucoup ce quartier, mais je préfère le centre.",
+      "english": "I really like this neighborhood, but I prefer the center.",
+      "ipa": "/ʒɛm bo.ku sə kaʁ.tje mɛ ʒə pʁe.fɛʁ lə sɑ̃tʁ/",
+      "speechText": "J'aime beaucoup ce quartier, mais je préfère le centre.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Notice the accent flip in 'préférer': first é is closed /e/, second è opens to /ɛ/ ('je préfère' /pʁe.fɛʁ/).",
+      "grammarNote": "CRITICAL FALSE FRIEND: 'J'aime Maxime' alone to a person means 'I love Maxime'! To say 'I like', add 'bien' ('J'aime bien ce film') or 'beaucoup' ('J'aime beaucoup...').",
+      "pitfall": "Never say '*J'aime très...'—adverbs 'bien / beaucoup' follow the verb directly ('J'aime beaucoup cuisiner').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Walking Around Nantes",
+          "lines": [
+            {
+              "speaker": "Élise",
+              "fr": "Tu aimes bien vivre ici ?",
+              "en": "Do you like living here?"
+            },
+            {
+              "speaker": "Gabriel",
+              "fr": "Oui, j'aime beaucoup ce quartier, c'est vivant et calme à la fois.",
+              "en": "Yes, I really like this neighborhood—it's lively and quiet at the same time."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I really like this neighborhood.",
+      "builderTokens": [
+        "J'aime",
+        "beaucoup",
+        "ce",
+        "quartier."
+      ],
+      "builderDistractors": [
+        "très",
+        "cette"
+      ],
+      "clozeSentence": "Je ___ le thé vert le matin. (prefer — je form)",
+      "clozeAnswer": "préfère",
+      "clozeAccepted": [
+        "préfère"
+      ],
+      "clozeHint": "'Je' form of 'préférer' (first accent acute é, second accent grave è).",
+      "quizPrompt": "How do you say 'I like Paul (as a friend/colleague)' without saying you're in love with him?",
+      "quizOptions": [
+        "J'aime bien Paul.",
+        "J'aime Paul.",
+        "J'aime très Paul.",
+        "Je suis comme Paul."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Adding 'bien' softens 'aimer' from romantic 'love' to friendly 'like'!",
+        "'J'aime Paul' with a person means 'I love Paul'.",
+        "'Très' modifies adjectives/adverbs, never verbs directly.",
+        "'Comme' means 'like/similar to' ('I am similar to Paul')."
+      ],
+      "packId": "u04-a1-present-questions"
+    },
+    {
+      "id": "u04-06",
+      "unitId": "u04-a1-present-questions",
+      "cefr": "A1",
+      "kind": "phrase",
+      "category": "Everyday",
+      "french": "J'écoute un podcast en français tous les matins.",
+      "english": "I listen to a podcast in French every morning.",
+      "ipa": "/ʒe.kut œ̃ pɔd.kast ɑ̃ fʁɑ̃.sɛ tu le ma.tɛ̃/",
+      "speechText": "J'écoute un podcast en français tous les matins.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Tous' as an adjective before 'les matins' has a SILENT '-s' (/tu le ma.tɛ̃/).",
+      "grammarNote": "'Écouter' already includes 'to' ('écouter la radio', 'écouter quelqu'un')! Use 'en français' after nouns ('un livre en français') and 'tous les + plural' for 'every' ('tous les jours').",
+      "pitfall": "Never put 'à' after 'écouter' ('*J'écoute à la musique' -> 'J'écoute de la musique').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Study Habits",
+          "lines": [
+            {
+              "speaker": "Professeur",
+              "fr": "Vous pratiquez un peu en dehors des cours ?",
+              "en": "Do you practice a bit outside class?"
+            },
+            {
+              "speaker": "Ben",
+              "fr": "Oui, j'écoute un podcast en français tous les matins dans le bus.",
+              "en": "Yes, I listen to a podcast in French every morning on the bus."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I listen to a podcast in French every morning.",
+      "builderTokens": [
+        "J'écoute",
+        "un",
+        "podcast",
+        "en",
+        "français",
+        "tous",
+        "les",
+        "matins."
+      ],
+      "builderDistractors": [
+        "à",
+        "tout"
+      ],
+      "clozeSentence": "___ les jours, je lis dix minutes en français. (Every day)",
+      "clozeAnswer": "Tous",
+      "clozeAccepted": [
+        "Tous",
+        "tous"
+      ],
+      "clozeHint": "Masculine plural form of 'tout' before 'les jours'.",
+      "quizPrompt": "Choose the natural French translation of 'She listens to the radio':",
+      "quizOptions": [
+        "Elle écoute la radio.",
+        "Elle écoute à la radio.",
+        "Elle est écouter la radio.",
+        "Elle entend à la radio."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Écouter' is directly transitive in French—no 'à' needed.",
+        "English calque of 'listen *to*'.",
+        "Invalid 'être + infinitive' calque.",
+        "'Entendre' means 'to hear', not 'to listen to'."
+      ],
+      "packId": "u04-a1-present-questions"
+    }
+  ]
+}

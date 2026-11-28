@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "pack": {
+    "id": "u01-a0-bonjour",
+    "name": "Unit 1 · Sounds, Greetings & Politeness",
+    "description": "Essential French greetings, the Bonjour reflex, tu vs. vous, introductions, and foundational sound rules.",
+    "category": "Survival",
+    "cefr": "A0",
+    "version": "1.0.0",
+    "source": "Clarté Curated Curriculum",
+    "unitNumber": 1
+  },
+  "items": [
+    {
+      "id": "u01-01",
+      "unitId": "u01-a0-bonjour",
+      "cefr": "A0",
+      "kind": "phrase",
+      "category": "Survival",
+      "french": "Bonjour, excusez-moi !",
+      "english": "Hello, excuse me! (polite attention-getter)",
+      "ipa": "/bɔ̃.ʒuʁ ɛk.sky.ze mwa/",
+      "speechText": "Bonjour, excusez-moi !",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Nasal 'on' in 'bonjour' (/bɔ̃/) without a hard 'n'; '-ez' sounds like 'ay' (/e/).",
+      "grammarNote": "Always open with 'Bonjour' (or 'Bonsoir' after ~6 pm) before asking a stranger or staff member anything.",
+      "pitfall": "Starting directly with 'Excusez-moi' without 'Bonjour' sounds abrupt in France.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Street Direction · Daytime",
+          "lines": [
+            {
+              "speaker": "Liam",
+              "fr": "Bonjour, excusez-moi ! La station de métro est loin ?",
+              "en": "Hello, excuse me! Is the subway station far?"
+            },
+            {
+              "speaker": "Passante",
+              "fr": "Bonjour ! Non, c'est juste au bout de la rue.",
+              "en": "Hello! No, it's right at the end of the street."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Hello, excuse me!",
+      "builderTokens": [
+        "Bonjour,",
+        "excusez-moi",
+        "!"
+      ],
+      "builderDistractors": [
+        "Salut",
+        "pardon"
+      ],
+      "clozeSentence": "___, excusez-moi, vous avez l'heure ?",
+      "clozeAnswer": "Bonjour",
+      "clozeAccepted": [
+        "Bonjour"
+      ],
+      "clozeHint": "Mandatory daytime greeting before speaking to someone.",
+      "quizPrompt": "You enter a bakery at 10 a.m. to ask a quick question. How should you start?",
+      "quizOptions": [
+        "Bonjour, excusez-moi !",
+        "Excuse-moi, hé !",
+        "Bonne nuit, pardon !",
+        "Au revoir, s'il vous plaît !"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Polite daytime 'Bonjour' + 'vous' form 'excusez-moi'.",
+        "Drops 'Bonjour' and uses informal 'tu' with staff.",
+        "'Bonne nuit' is only said before going to sleep.",
+        "'Au revoir' means 'goodbye'."
+      ],
+      "packId": "u01-a0-bonjour"
+    },
+    {
+      "id": "u01-02",
+      "unitId": "u01-a0-bonjour",
+      "cefr": "A0",
+      "kind": "phrase",
+      "category": "Survival",
+      "french": "Bonsoir, comment allez-vous ?",
+      "english": "Good evening, how are you? (formal / polite)",
+      "ipa": "/bɔ̃.swaʁ kɔ.mɑ̃.t‿a.le vu/",
+      "speechText": "Bonsoir, comment allez-vous ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Liaison links the '-t' of 'comment' to 'allez': /kɔ.mɑ̃.ta.le.vu/; final '-s' of 'vous' is silent.",
+      "grammarNote": "Switch to 'Bonsoir' around 6 p.m. 'Comment allez-vous ?' uses polite 'vous' (literally 'how go you?').",
+      "pitfall": "Avoid literal '*Comment êtes-vous ?'—French uses the verb 'aller' (to go) for health/well-being.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Hotel Front Desk · Evening",
+          "lines": [
+            {
+              "speaker": "Réceptionniste",
+              "fr": "Bonsoir madame, comment allez-vous ?",
+              "en": "Good evening ma'am, how are you?"
+            },
+            {
+              "speaker": "Claire",
+              "fr": "Bonsoir ! Très bien, merci, et vous ?",
+              "en": "Good evening! Very well, thank you, and you?"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Good evening, how are you? (polite)",
+      "builderTokens": [
+        "Bonsoir,",
+        "comment",
+        "allez-vous",
+        "?"
+      ],
+      "builderDistractors": [
+        "êtes-vous",
+        "vas-tu"
+      ],
+      "clozeSentence": "Bonsoir monsieur, comment ___-vous ?",
+      "clozeAnswer": "allez",
+      "clozeAccepted": [
+        "allez"
+      ],
+      "clozeHint": "Polite 'vous' form of 'aller' used to ask how someone is doing.",
+      "quizPrompt": "Which phrase politely asks an older neighbor 'How are you?' in the evening?",
+      "quizOptions": [
+        "Bonsoir, comment allez-vous ?",
+        "Bonsoir, comment êtes-vous ?",
+        "Bonjour, quoi de neuf mec ?",
+        "Bonne soirée, où allez-vous ?"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Natural evening greeting + polite 'vous' health inquiry.",
+        "English calque '*how are you' using 'être'—sounds like 'what are you like?'.",
+        "Very casual slang ('what's up man') and daytime 'Bonjour'.",
+        "'Bonne soirée' is for saying goodbye ('have a nice evening')."
+      ],
+      "packId": "u01-a0-bonjour"
+    },
+    {
+      "id": "u01-03",
+      "unitId": "u01-a0-bonjour",
+      "cefr": "A0",
+      "kind": "phrase",
+      "category": "Survival",
+      "french": "Salut ! Ça va ? — Oui, ça va bien, merci.",
+      "english": "Hi! How's it going? — Yes, doing well, thanks.",
+      "ipa": "/sa.ly sa va wi sa va bjɛ̃ mɛʁ.si/",
+      "speechText": "Salut ! Ça va ? — Oui, ça va bien, merci.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Silent '-t' in 'salut' (/sa.ly/); 'ç' with cedilla always sounds like soft 's' (/s/).",
+      "grammarNote": "'Ça va ?' works as both the question ('How's it going?') and the answer ('Ça va' = 'It's going fine') with friends and coworkers.",
+      "pitfall": "Writing 'ca va' without the cedilla ('ç') would be pronounced '/ka va/' because 'c' before 'a' is hard.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Coworkers · Coffee Machine",
+          "lines": [
+            {
+              "speaker": "Nina",
+              "fr": "Salut Théo ! Ça va ce matin ?",
+              "en": "Hi Théo! How's it going this morning?"
+            },
+            {
+              "speaker": "Théo",
+              "fr": "Oui, ça va bien, merci ! Et toi ?",
+              "en": "Yes, doing well, thanks! And you?"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Yes, doing well, thank you!",
+      "builderTokens": [
+        "Oui,",
+        "ça",
+        "va",
+        "bien,",
+        "merci",
+        "!"
+      ],
+      "builderDistractors": [
+        "suis",
+        "vous"
+      ],
+      "clozeSentence": "Salut ! ___ va aujourd'hui ?",
+      "clozeAnswer": "Ça",
+      "clozeAccepted": [
+        "Ça",
+        "ça"
+      ],
+      "clozeHint": "2-letter pronoun 'it/that' spelled with a cedilla (ç).",
+      "quizPrompt": "A friend texts 'Salut ! Ça va ?' What is the most natural reply?",
+      "quizOptions": [
+        "Oui, ça va super, merci ! Et toi ?",
+        "Oui, c'est va bien, merci !",
+        "Bonjour monsieur, veuillez agréer.",
+        "Oui, je suis bien, merci."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Warm, idiomatic 'tu'-register reply.",
+        "Mixes up 'c'est' and 'ça va'.",
+        "Stiff formal letter phrasing.",
+        "'Je suis bien' means 'I am comfortable', not 'I am doing well'."
+      ],
+      "packId": "u01-a0-bonjour"
+    },
+    {
+      "id": "u01-04",
+      "unitId": "u01-a0-bonjour",
+      "cefr": "A0",
+      "kind": "pattern",
+      "category": "Survival",
+      "french": "Enchanté, je m'appelle Lucas. Et vous ?",
+      "english": "Nice to meet you, my name is Lucas. And you?",
+      "ipa": "/ɑ̃.ʃɑ̃.te ʒə ma.pɛl ly.ka e vu/",
+      "speechText": "Enchanté, je m'appelle Lucas. Et vous ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Two nasal /ɑ̃/ vowels in 'enchanté'; 'et' is always /e/—never pronounce the '-t'!",
+      "grammarNote": "French introduces names with reflexive 's'appeler' ('je m'appelle' = 'I call myself'). In speech, 'enchanté' and 'enchantée' sound identical (/ɑ̃.ʃɑ̃.te/).",
+      "pitfall": "Avoid '*Mon nom est...' in casual introductions—'Je m'appelle...' is far more natural.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Language Exchange · First Meeting",
+          "lines": [
+            {
+              "speaker": "Lucas",
+              "fr": "Bonjour ! Enchanté, je m'appelle Lucas. Et vous ?",
+              "en": "Hello! Nice to meet you, my name is Lucas. And you?"
+            },
+            {
+              "speaker": "Sarah",
+              "fr": "Enchantée ! Moi, c'est Sarah.",
+              "en": "Nice to meet you! I'm Sarah."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Nice to meet you, my name is Lucas.",
+      "builderTokens": [
+        "Enchanté,",
+        "je",
+        "m'appelle",
+        "Lucas."
+      ],
+      "builderDistractors": [
+        "mon",
+        "appelle"
+      ],
+      "clozeSentence": "Bonjour ! Je ___ Clara, enchantée.",
+      "clozeAnswer": "m'appelle",
+      "clozeAccepted": [
+        "m'appelle"
+      ],
+      "clozeHint": "Reflexive form meaning 'call myself' (elided 'me + appelle').",
+      "quizPrompt": "How do you introduce yourself naturally at a French meetup?",
+      "quizOptions": [
+        "Bonjour ! Je m'appelle Alex, enchanté.",
+        "Bonjour ! Je suis appelé Alex.",
+        "Salut ! Mon appeler est Alex.",
+        "Bonjour ! J'appelle Alex."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Standard, natural French self-introduction.",
+        "Passive English calque.",
+        "Grammatically broken mix of possessive + infinitive.",
+        "Without 'm'', 'J'appelle Alex' means 'I am phoning/calling Alex'!"
+      ],
+      "packId": "u01-a0-bonjour"
+    },
+    {
+      "id": "u01-05",
+      "unitId": "u01-a0-bonjour",
+      "cefr": "A0",
+      "kind": "phrase",
+      "category": "Survival",
+      "french": "S'il vous plaît · S'il te plaît",
+      "english": "Please (formal/plural · informal)",
+      "ipa": "/sil vu plɛ/",
+      "speechText": "S'il vous plaît",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Spoken smoothly as three crisp syllables: /sil vu plɛ/ (final '-t' silent).",
+      "grammarNote": "Literally 'if it pleases you'. Match 's'il vous plaît' with anyone you call 'vous', and 's'il te plaît' with friends/family ('tu').",
+      "pitfall": "Don't mix 'tu' and 'vous' in the same sentence (e.g., '*Excusez-moi, s'il te plaît').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Boulangerie Counter",
+          "lines": [
+            {
+              "speaker": "Client",
+              "fr": "Une baguette tradition, s'il vous plaît.",
+              "en": "One traditional baguette, please."
+            },
+            {
+              "speaker": "Boulangère",
+              "fr": "Voilà monsieur, un euro trente, s'il vous plaît.",
+              "en": "Here you go sir, €1.30, please."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "A coffee, please. (speaking to café staff)",
+      "builderTokens": [
+        "Un",
+        "café,",
+        "s'il",
+        "vous",
+        "plaît."
+      ],
+      "builderDistractors": [
+        "te",
+        "merci"
+      ],
+      "clozeSentence": "L'addition, s'il ___ plaît !",
+      "clozeAnswer": "vous",
+      "clozeAccepted": [
+        "vous"
+      ],
+      "clozeHint": "Polite object pronoun matching restaurant staff.",
+      "quizPrompt": "You ask a close friend to pass the water. Which 'please' matches 'tu'?",
+      "quizOptions": [
+        "Tu me passes l'eau, s'il te plaît ?",
+        "Tu me passes l'eau, s'il vous plaît ?",
+        "Tu me passes l'eau, je vous en prie ?",
+        "Tu me passes l'eau, de rien ?"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'S'il te plaît' aligns with 'tu'.",
+        "Mismatches informal 'tu' with formal 'vous'.",
+        "'Je vous en prie' means 'you're welcome / go ahead'.",
+        "'De rien' means 'you're welcome (no problem)'."
+      ],
+      "packId": "u01-a0-bonjour"
+    },
+    {
+      "id": "u01-06",
+      "unitId": "u01-a0-bonjour",
+      "cefr": "A0",
+      "kind": "phrase",
+      "category": "Survival",
+      "french": "Merci beaucoup ! — De rien / Je vous en prie.",
+      "english": "Thank you very much! — You're welcome (casual / polite).",
+      "ipa": "/mɛʁ.si bo.ku də ʁjɛ̃/",
+      "speechText": "Merci beaucoup ! Je vous en prie.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "'Beaucoup' is /bo.ku/ ('eau' = /o/, 'ou' = /u/, final '-p' silent).",
+      "grammarNote": "'Beaucoup' modifies the verb/thanks directly ('Merci beaucoup'). Reply 'De rien' casually or 'Je vous en prie' in polite/service settings.",
+      "pitfall": "Never say '*Merci très'—use 'Merci beaucoup' or 'Merci bien'.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Bookshop Checkout",
+          "lines": [
+            {
+              "speaker": "Emma",
+              "fr": "Merci beaucoup, bonne journée !",
+              "en": "Thank you very much, have a great day!"
+            },
+            {
+              "speaker": "Libraire",
+              "fr": "Je vous en prie ! Bonne journée à vous aussi.",
+              "en": "You're very welcome! Have a nice day too."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Thank you very much, have a nice day!",
+      "builderTokens": [
+        "Merci",
+        "beaucoup,",
+        "bonne",
+        "journée",
+        "!"
+      ],
+      "builderDistractors": [
+        "très",
+        "bonjour"
+      ],
+      "clozeSentence": "Merci ___ pour votre aide !",
+      "clozeAnswer": "beaucoup",
+      "clozeAccepted": [
+        "beaucoup"
+      ],
+      "clozeHint": "French adverb for 'very much / a lot' (silent final -p).",
+      "quizPrompt": "A hotel receptionist hands you a city map and you say 'Merci beaucoup !' What will they likely reply?",
+      "quizOptions": [
+        "Je vous en prie !",
+        "S'il vous plaît !",
+        "Enchanté !",
+        "Excusez-moi !"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Polite French 'You're welcome' (unlike German 'Bitte', French separates 'please' and 'you're welcome').",
+        "Means 'please' when making a request.",
+        "Means 'nice to meet you'.",
+        "Means 'excuse me'."
+      ],
+      "packId": "u01-a0-bonjour"
+    },
+    {
+      "id": "u01-07",
+      "unitId": "u01-a0-bonjour",
+      "cefr": "A0",
+      "kind": "phrase",
+      "category": "Survival",
+      "french": "Pardon, pouvez-vous répéter plus lentement ?",
+      "english": "Sorry, can you repeat more slowly?",
+      "ipa": "/paʁ.dɔ̃ pu.ve vu ʁe.pe.te ply lɑ̃t.mɑ̃/",
+      "speechText": "Pardon, pouvez-vous répéter plus lentement ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Silent '-s' in 'plus' here (/ply/); two nasal /ɑ̃/ vowels in 'lentement' (/lɑ̃t.mɑ̃/).",
+      "grammarNote": "Your #1 A0 lifeline: 'pouvez-vous' ('can you') + infinitive 'répéter' + 'plus lentement' ('more slowly').",
+      "pitfall": "'Lentement' means slowly (adverb in -ment); 'lent' is the adjective ('slow').",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Train Platform Announcement",
+          "lines": [
+            {
+              "speaker": "Agent",
+              "fr": "Le train partira voie quatorze dans dix minutes.",
+              "en": "The train will depart from track 14 in ten minutes."
+            },
+            {
+              "speaker": "Noah",
+              "fr": "Pardon, pouvez-vous répéter plus lentement, s'il vous plaît ?",
+              "en": "Sorry, can you repeat more slowly, please?"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Sorry, can you repeat more slowly?",
+      "builderTokens": [
+        "Pardon,",
+        "pouvez-vous",
+        "répéter",
+        "plus",
+        "lentement",
+        "?"
+      ],
+      "builderDistractors": [
+        "parlez",
+        "vite"
+      ],
+      "clozeSentence": "Excusez-moi, pouvez-vous ___ plus lentement ?",
+      "clozeAnswer": "répéter",
+      "clozeAccepted": [
+        "répéter"
+      ],
+      "clozeHint": "Infinitive meaning 'to repeat' (two acute accents: é…é).",
+      "quizPrompt": "Someone speaks fast at a ticket window and you missed a word. What should you say?",
+      "quizOptions": [
+        "Pardon, pouvez-vous répéter plus lentement ?",
+        "Pardon, vous répétez plus vite ?",
+        "Désolé, je ne français pas.",
+        "Excusez-moi, parlez silence."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Clear, polite survival request every French speaker appreciates.",
+        "'Plus vite' means 'faster'!",
+        "Missing a verb ('je ne parle pas français').",
+        "Ungrammatical combination."
+      ],
+      "packId": "u01-a0-bonjour"
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-28T08:27:24Z",
+  "totalItems": 75,
+  "units": [
+    {
+      "id": "u01-a0-bonjour",
+      "unitNumber": 1,
+      "cefr": "A0",
+      "category": "Survival",
+      "name": "Unit 1 · Sounds, Greetings & Politeness",
+      "description": "Essential French greetings, the Bonjour reflex, tu vs. vous, introductions, and foundational sound rules.",
+      "grammarBrief": "Every interaction in France starts with 'Bonjour' (daytime) or 'Bonsoir' (evening) before asking a question. Use 'vous' with strangers, staff, and groups; use 'tu' with friends, peers, and children.",
+      "soundFocus": "Silent final consonants (-s, -t, -x, -d) and nasal vowels ('bon' /bɔ̃/, 'un' /œ̃/, 'enchanté' /ɑ̃/).",
+      "examples": [
+        {
+          "fr": "Bonjour, excusez-moi !",
+          "en": "Hello, excuse me!"
+        },
+        {
+          "fr": "Enchanté, je m'appelle Lucas.",
+          "en": "Nice to meet you, my name is Lucas."
+        }
+      ]
+    },
+    {
+      "id": "u02-a0-gender-cafe",
+      "unitNumber": 2,
+      "cefr": "A0",
+      "category": "Survival",
+      "name": "Unit 2 · Gender, Articles & Café Survival",
+      "description": "Masculine and feminine nouns, definite (le/la/l'/les) vs. indefinite (un/une/des) articles, c'est, and il y a.",
+      "grammarBrief": "Every French noun is masculine ('le / un') or feminine ('la / une'). Before a vowel or silent 'h', 'le' and 'la' contract to 'l'' ('l'eau', 'l'hôtel'). Use 'il y a' for both 'there is' and 'there are'.",
+      "soundFocus": "Elision ('l'addition') and mandatory liaison between plural articles and vowel-initial nouns ('les‿amis' /le.za.mi/).",
+      "examples": [
+        {
+          "fr": "la boulangerie · une boulangerie",
+          "en": "the bakery · a bakery"
+        },
+        {
+          "fr": "Il y a une pharmacie près d'ici ?",
+          "en": "Is there a pharmacy near here?"
+        }
+      ]
+    },
+    {
+      "id": "u03-a0-etre-avoir",
+      "unitNumber": 3,
+      "cefr": "A0",
+      "category": "Grammar",
+      "name": "Unit 3 · Être, Avoir & Negation",
+      "description": "Core verbs être (to be) and avoir (to have), casual 'on' for 'we', feelings with avoir, and ne…pas negation.",
+      "grammarBrief": "'Être' and 'avoir' power half of beginner French—and become your past-tense helpers at A2. In everyday speech, 'on' replaces 'nous' for 'we' ('on est prêts'). Wrap the conjugated verb with 'ne ... pas' ('n' ... pas' before vowels) to negate.",
+      "soundFocus": "Contrast 'ils sont' (/il sɔ̃/, they are) with liaison 'ils‿ont' (/il.zɔ̃/, they have).",
+      "examples": [
+        {
+          "fr": "J'ai faim, on est en avance.",
+          "en": "I'm hungry, we're early."
+        },
+        {
+          "fr": "Je n'ai pas le temps aujourd'hui.",
+          "en": "I don't have time today."
+        }
+      ]
+    },
+    {
+      "id": "u04-a1-present-questions",
+      "unitNumber": 4,
+      "cefr": "A1",
+      "category": "Everyday",
+      "name": "Unit 4 · Everyday -er Verbs & Questions",
+      "description": "Regular -er verbs (parler, habiter, travailler, chercher) and natural ways to ask questions in spoken French.",
+      "grammarBrief": "Over 80% of French verbs end in '-er'. Drop '-er' and add -e, -es, -e, -ons, -ez, -ent. Ask clean A1 questions with rising intonation ('Tu habites ici ?') or 'Est-ce que' ('Où est-ce que vous travaillez ?').",
+      "soundFocus": "Four written endings (-e, -es, -e, -ent) are completely silent—'je parle, tu parles, il parle, ils parlent' sound 100% identical (/paʁl/)!",
+      "examples": [
+        {
+          "fr": "Où est-ce que tu habites ?",
+          "en": "Where do you live?"
+        },
+        {
+          "fr": "Je travaille à distance le vendredi.",
+          "en": "I work remotely on Fridays."
+        }
+      ]
+    },
+    {
+      "id": "u05-a1-city-movement",
+      "unitNumber": 5,
+      "cefr": "A1",
+      "category": "Everyday",
+      "name": "Unit 5 · Moving Around, Time & Places",
+      "description": "Irregular verbs aller, venir, and prendre, mandatory contractions (au, aux, du, des, chez), clock time, and transit.",
+      "grammarBrief": "'À + le' always contracts to 'au' ('au bureau'), 'à + les' to 'aux', 'de + le' to 'du' ('près du métro'), and 'de + les' to 'des'. Use 'chez' + person/profession for someone's home or office ('chez moi', 'chez le médecin').",
+      "soundFocus": "Oral vs. nasal vowels in transit words ('le train' /tʁɛ̃/, 'la gare' /ɡaʁ/, 'à droite' /dʁwat/).",
+      "examples": [
+        {
+          "fr": "Je vais au marché à neuf heures.",
+          "en": "I'm going to the market at nine o'clock."
+        },
+        {
+          "fr": "Vous prenez la ligne quatre jusqu'à Châtelet.",
+          "en": "Take line 4 to Châtelet."
+        }
+      ]
+    },
+    {
+      "id": "u06-a1-modals-food",
+      "unitNumber": 6,
+      "cefr": "A1",
+      "category": "Social",
+      "name": "Unit 6 · Wants, Modals & Ordering Food",
+      "description": "Modal verbs vouloir, pouvoir, devoir, and faire, polite requests, and partitive articles (du, de la, pas de).",
+      "grammarBrief": "Follow 'vouloir', 'pouvoir', and 'devoir' directly with an infinitive ('Je peux payer par carte ?'). For unspecified food quantities ('some'), French requires 'du / de la / de l' / des'—which all collapse to 'de / d'' after negation ('pas de sucre').",
+      "soundFocus": "Vowel shift inside modal stems: 'je veux / ils veulent' (/ø/ vs /œ/) vs. 'nous voulons' (/u/).",
+      "examples": [
+        {
+          "fr": "Je voudrais un café allongé, s'il vous plaît.",
+          "en": "I'd like an americano, please."
+        },
+        {
+          "fr": "Je ne prends pas de sucre.",
+          "en": "I don't take any sugar."
+        }
+      ]
+    },
+    {
+      "id": "u07-a1-daily-reflexives",
+      "unitNumber": 7,
+      "cefr": "A1",
+      "category": "Everyday",
+      "name": "Unit 7 · Routines, Family & Possessives",
+      "description": "Possessive adjectives (mon/ma/mes), reflexive daily-routine verbs (se lever, se coucher), and weather expressions.",
+      "grammarBrief": "Possessives ('mon / ma / mes') agree with the thing owned, NOT the owner ('son frère' = his OR her brother)! Before a feminine noun starting with a vowel, 'ma/ta/sa' switch to 'mon/ton/son' for smooth pronunciation ('mon amie').",
+      "soundFocus": "Fluid resyllabification (enchaînement) in reflexives: 'je me lève' (/ʒəm.lɛv/) and 'mon‿amie' (/mɔ̃.na.mi/).",
+      "examples": [
+        {
+          "fr": "Je me lève tôt la semaine.",
+          "en": "I get up early on weekdays."
+        },
+        {
+          "fr": "C'est mon amie d'enfance.",
+          "en": "She's my childhood friend."
+        }
+      ]
+    },
+    {
+      "id": "u08-a2-futur-proche",
+      "unitNumber": 8,
+      "cefr": "A2",
+      "category": "Social",
+      "name": "Unit 8 · Near Future & Making Plans",
+      "description": "Futur proche (aller + infinitive), impersonal il faut, proposing plans, accepting, and politely declining.",
+      "grammarBrief": "Talk about upcoming plans immediately with present-tense 'aller' + infinitive ('On va dîner ensemble ce soir'). Negate the helper verb 'aller': 'Je ne vais pas sortir ce soir.' Use 'Il faut + infinitive' for general necessity ('We/you need to...').",
+      "soundFocus": "Natural linking in 'on va aller' and conversational contractions when proposing plans.",
+      "examples": [
+        {
+          "fr": "On va boire un verre après le travail ?",
+          "en": "Shall we grab a drink after work?"
+        },
+        {
+          "fr": "Il faut réserver une table pour samedi.",
+          "en": "We need to book a table for Saturday."
+        }
+      ]
+    },
+    {
+      "id": "u09-a2-passe-avoir",
+      "unitNumber": 9,
+      "cefr": "A2",
+      "category": "Grammar",
+      "name": "Unit 9 · Past Events I (Passé composé + avoir)",
+      "description": "Narrating completed past actions with avoir + regular (-é, -i, -u) and high-frequency irregular past participles.",
+      "grammarBrief": "French uses the two-word 'passé composé' for both 'I ate' and 'I have eaten': present 'avoir' + past participle (-er -> -é, -ir -> -i, -re -> -u; irregulars: fait, pris, eu, été, vu, mis, dit). Negation wraps 'avoir': 'Je n'ai pas compris.'",
+      "soundFocus": "Hearing the tense difference between 'j'achète' (/ʒa.ʃɛt/, present) and 'j'ai acheté' (/ʒe aʃ.te/, past).",
+      "examples": [
+        {
+          "fr": "J'ai pris le métro ce matin.",
+          "en": "I took the subway this morning."
+        },
+        {
+          "fr": "Désolé, je n'ai pas vu ton message.",
+          "en": "Sorry, I didn't see your message."
+        }
+      ]
+    },
+    {
+      "id": "u10-a2-passe-etre-pronouns",
+      "unitNumber": 10,
+      "cefr": "A2",
+      "category": "Grammar",
+      "name": "Unit 10 · Past Events II (être) & Object Pronouns",
+      "description": "Passé composé with être for movement & reflexive verbs, plus direct/indirect pronouns (le, la, les, lui, leur, y, en).",
+      "grammarBrief": "Core movement/change-of-state verbs (aller, venir, arriver, partir, rentrer, rester, tomber, naître) and ALL reflexive verbs use 'être' in the past ('elle est partie'). Object pronouns sit BEFORE the verb ('Je le vois', 'J'y vais', 'Je lui ai parlé').",
+      "soundFocus": "Elision and liaison in pre-verbal pronoun clusters: 'j'y vais' (/ʒi vɛ/), 'il m'en parle' (/il mɑ̃ paʁl/).",
+      "examples": [
+        {
+          "fr": "Elle est arrivée hier soir.",
+          "en": "She arrived last night."
+        },
+        {
+          "fr": "Tu connais ce café ? Oui, j'y vais souvent.",
+          "en": "Do you know that café? Yes, I go there often."
+        }
+      ]
+    },
+    {
+      "id": "u11-a2-imparfait-stories",
+      "unitNumber": 11,
+      "cefr": "A2",
+      "category": "Everyday",
+      "name": "Unit 11 · Imparfait vs. Passé composé & Health",
+      "description": "Setting scenes, past habits ('used to'), and ongoing states with imparfait vs. single events, plus pharmacy/doctor French.",
+      "grammarBrief": "Take the 'nous' present stem (nous parl-ons -> parl-) and add -ais, -ais, -ait, -ions, -iez, -aient (only 'être' has an irregular stem: ét-). Use 'imparfait' for background/weather/habits ('il pleuvait') and 'passé composé' for the event that happened ('quand je suis sorti').",
+      "soundFocus": "Contrast close-mid /e/ in 'j'ai mangé' (one event) with open-mid /ɛ/ in 'je mangeais' (habit/ongoing); -ais/-ait/-aient sound identical!",
+      "examples": [
+        {
+          "fr": "Quand j'étais petit, j'habitais à Lyon.",
+          "en": "When I was little, I lived in Lyon."
+        },
+        {
+          "fr": "J'ai mal à la gorge depuis hier.",
+          "en": "I've had a sore throat since yesterday."
+        }
+      ]
+    },
+    {
+      "id": "u12-a2-connectors-nuance",
+      "unitNumber": 12,
+      "cefr": "A2",
+      "category": "Social",
+      "name": "Unit 12 · Connectors, Comparisons & Polite Conditional",
+      "description": "Linking ideas smoothly (parce que, donc, pourtant, pendant que), comparisons, 'depuis' + present, and polite conditional.",
+      "grammarBrief": "Connect clauses like an A2 speaker with 'parce que' (because), 'donc' (so), 'pourtant' (yet/however), and 'pendant que' (while). Watch the #1 English trap: ongoing states with 'depuis' use PRESENT tense in French ('J'apprends le français depuis six mois' = I have been learning...).",
+      "soundFocus": "Smooth multi-clause phrasing and pitch continuation across discourse connectors.",
+      "examples": [
+        {
+          "fr": "J'apprends le français depuis trois mois.",
+          "en": "I've been learning French for three months."
+        },
+        {
+          "fr": "Tu pourrais m'envoyer l'adresse, s'il te plaît ?",
+          "en": "Could you send me the address, please?"
+        }
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "id": "u01-a0-bonjour",
+      "name": "Unit 1 · Sounds, Greetings & Politeness",
+      "description": "Essential French greetings, the Bonjour reflex, tu vs. vous, introductions, and foundational sound rules.",
+      "category": "Survival",
+      "cefr": "A0",
+      "version": "1.0.0",
+      "source": "Clarté Curated Curriculum",
+      "file": "data/packs/u01-a0-bonjour.json",
+      "itemCount": 7,
+      "sizeBytes": 17430,
+      "sha256": "6baf89f6d3a0a818",
+      "default": true,
+      "unitNumber": 1
+    },
+    {
+      "id": "u02-a0-gender-cafe",
+      "name": "Unit 2 · Gender, Articles & Café Survival",
+      "description": "Masculine and feminine nouns, definite (le/la/l'/les) vs. indefinite (un/une/des) articles, c'est, and il y a.",
+      "category": "Survival",
+      "cefr": "A0",
+      "version": "1.0.0",
+      "source": "Clarté Curated Curriculum",
+      "file": "data/packs/u02-a0-gender-cafe.json",
+      "itemCount": 7,
+      "sizeBytes": 17744,
+      "sha256": "15bca54bf6057be1",
+      "default": true,
+      "unitNumber": 2
+    },
+    {
+      "id": "u03-a0-etre-avoir",
+      "name": "Unit 3 · Être, Avoir & Negation",
+      "description": "Core verbs être (to be) and avoir (to have), casual 'on' for 'we', feelings with avoir, and ne…pas negation.",
+      "category": "Grammar",
+      "cefr": "A0",
+      "version": "1.0.0",
+      "source": "Clarté Curated Curriculum",
+      "file": "data/packs/u03-a0-etre-avoir.json",
+      "itemCount": 7,
+      "sizeBytes": 18582,
+      "sha256": "df8c453ffa6036a2",
+      "default": true,
+      "unitNumber": 3
+    },
+    {
+      "id": "u04-a1-present-questions",
+      "name": "Unit 4 · Everyday -er Verbs & Questions",
+      "description": "Regular -er verbs (parler, habiter, travailler, chercher) and natural ways to ask questions in spoken French.",
+      "category": "Everyday",
+      "cefr": "A1",
+      "version": "1.0.0",
+      "source": "Clarté Curated Curriculum",
+      "file": "data/packs/u04-a1-present-questions.json",
+      "itemCount": 6,
+      "sizeBytes": 16653,
+      "sha256": "3c1b88ed803d41f4",
+      "default": true,
+      "unitNumber": 4
+    },
+    {
+      "id": "u05-a1-city-movement",
+      "name": "Unit 5 · Moving Around, Time & Places",
+      "description": "Irregular verbs aller, venir, and prendre, mandatory contractions (au, aux, du, des, chez), clock time, and transit.",
+      "category": "Everyday",
+      "cefr": "A1",
+      "version": "1.0.0",
+      "source": "Clarté Curated Curriculum",
+      "file": "data/packs/u05-a1-city-movement.json",
+      "itemCount": 6,
+      "sizeBytes": 17648,
+      "sha256": "47154cc4e1ed799e",
+      "default": true,
+      "unitNumber": 5
+    },
+    {
+      "id": "u06-a1-modals-food",
+      "name": "Unit 6 · Wants, Modals & Ordering Food",
+      "description": "Modal verbs vouloir, pouvoir, devoir, and faire, polite requests, and partitive articles (du, de la, pas de).",
+      "category": "Social",
+      "cefr": "A1",
+      "version": "1.0.0",
+      "source": "Clarté Curated Curriculum",
+      "file": "data/packs/u06-a1-modals-food.json",
+      "itemCount": 6,
+      "sizeBytes": 17665,
+      "sha256": "ea723716a0dfe3d6",
+      "default": true,
+      "unitNumber": 6
+    },
+    {
+      "id": "u07-a1-daily-reflexives",
+      "name": "Unit 7 · Routines, Family & Possessives",
+      "description": "Possessive adjectives (mon/ma/mes), reflexive daily-routine verbs (se lever, se coucher), and weather expressions.",
+      "category": "Everyday",
+      "cefr": "A1",
+      "version": "1.0.0",
+      "source": "Clarté Curated Curriculum",
+      "file": "data/packs/u07-a1-daily-reflexives.json",
+      "itemCount": 6,
+      "sizeBytes": 17990,
+      "sha256": "783f90f205f0b4d6",
+      "default": true,
+      "unitNumber": 7
+    },
+    {
+      "id": "u08-a2-futur-proche",
+      "name": "Unit 8 · Near Future & Making Plans",
+      "description": "Futur proche (aller + infinitive), impersonal il faut, proposing plans, accepting, and politely declining.",
+      "category": "Social",
+      "cefr": "A2",
+      "version": "1.0.0",
+      "source": "Clarté Curated Curriculum",
+      "file": "data/packs/u08-a2-futur-proche.json",
+      "itemCount": 6,
+      "sizeBytes": 16917,
+      "sha256": "a4858e9ebf29a015",
+      "default": true,
+      "unitNumber": 8
+    },
+    {
+      "id": "u09-a2-passe-avoir",
+      "name": "Unit 9 · Past Events I (Passé composé + avoir)",
+      "description": "Narrating completed past actions with avoir + regular (-é, -i, -u) and high-frequency irregular past participles.",
+      "category": "Grammar",
+      "cefr": "A2",
+      "version": "1.0.0",
+      "source": "Clarté Curated Curriculum",
+      "file": "data/packs/u09-a2-passe-avoir.json",
+      "itemCount": 6,
+      "sizeBytes": 16819,
+      "sha256": "28616a8bc6982930",
+      "default": true,
+      "unitNumber": 9
+    },
+    {
+      "id": "u10-a2-passe-etre-pronouns",
+      "name": "Unit 10 · Past Events II (être) & Object Pronouns",
+      "description": "Passé composé with être for movement & reflexive verbs, plus direct/indirect pronouns (le, la, les, lui, leur, y, en).",
+      "category": "Grammar",
+      "cefr": "A2",
+      "version": "1.0.0",
+      "source": "Clarté Curated Curriculum",
+      "file": "data/packs/u10-a2-passe-etre-pronouns.json",
+      "itemCount": 6,
+      "sizeBytes": 18231,
+      "sha256": "73789394ef19ea02",
+      "default": true,
+      "unitNumber": 10
+    },
+    {
+      "id": "u11-a2-imparfait-stories",
+      "name": "Unit 11 · Imparfait vs. Passé composé & Health",
+      "description": "Setting scenes, past habits ('used to'), and ongoing states with imparfait vs. single events, plus pharmacy/doctor French.",
+      "category": "Everyday",
+      "cefr": "A2",
+      "version": "1.0.0",
+      "source": "Clarté Curated Curriculum",
+      "file": "data/packs/u11-a2-imparfait-stories.json",
+      "itemCount": 6,
+      "sizeBytes": 17772,
+      "sha256": "e20e606e48fcc31c",
+      "default": true,
+      "unitNumber": 11
+    },
+    {
+      "id": "u12-a2-connectors-nuance",
+      "name": "Unit 12 · Connectors, Comparisons & Polite Conditional",
+      "description": "Linking ideas smoothly (parce que, donc, pourtant, pendant que), comparisons, 'depuis' + present, and polite conditional.",
+      "category": "Social",
+      "cefr": "A2",
+      "version": "1.0.0",
+      "source": "Clarté Curated Curriculum",
+      "file": "data/packs/u12-a2-connectors-nuance.json",
+      "itemCount": 6,
+      "sizeBytes": 19125,
+      "sha256": "a618e1009553cf5c",
+      "default": true,
+      "unitNumber": 12
+    }
+  ]
+}

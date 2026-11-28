@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "pack": {
+    "id": "u12-a2-connectors-nuance",
+    "name": "Unit 12 · Connectors, Comparisons & Polite Conditional",
+    "description": "Linking ideas smoothly (parce que, donc, pourtant, pendant que), comparisons, 'depuis' + present, and polite conditional.",
+    "category": "Social",
+    "cefr": "A2",
+    "version": "1.0.0",
+    "source": "Clarté Curated Curriculum",
+    "unitNumber": 12
+  },
+  "items": [
+    {
+      "id": "u12-01",
+      "unitId": "u12-a2-connectors-nuance",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Social",
+      "french": "J'apprends le français depuis six mois.",
+      "english": "I have been learning French for six months ('depuis' + PRESENT!)",
+      "ipa": "/ʒa.pʁɑ̃ lə fʁɑ̃.sɛ də.pɥi si mwa/",
+      "speechText": "J'apprends le français depuis six mois.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Before a consonant ('six mois'), the '-x' of 'six' is SILENT (/si mwa/)! Alone 'six' = /sis/, before vowel 'six‿ans' = /si.zɑ̃/!",
+      "grammarNote": "THE #1 A2 TENSE RULE FOR ENGLISH SPEAKERS: If an action started in the past and is STILL TRUE NOW ('I have been living / learning / waiting for...'), French uses PRESENT TENSE + 'depuis' ('J'habite ici depuis 2024', 'J'attends depuis vingt minutes')!",
+      "pitfall": "Saying '*J'ai appris le français pour six mois'—if you're still learning now, use PRESENT + 'depuis' (never 'pour'!).",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Conversation at a Café",
+          "lines": [
+            {
+              "speaker": "Serveuse",
+              "fr": "Vous avez un très bon accent ! Vous apprenez le français depuis longtemps ?",
+              "en": "You have a great accent! Have you been learning French for long?"
+            },
+            {
+              "speaker": "Alex",
+              "fr": "Merci ! J'apprends le français depuis six mois environ.",
+              "en": "Thanks! I've been learning French for about six months."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I have been living here for two years. (and still live here!)",
+      "builderTokens": [
+        "J'habite",
+        "ici",
+        "depuis",
+        "deux",
+        "ans."
+      ],
+      "builderDistractors": [
+        "j'ai habité",
+        "pour"
+      ],
+      "clozeSentence": "On s'attend devant le cinéma : j'attends ___ dix minutes. (for/since — still waiting)",
+      "clozeAnswer": "depuis",
+      "clozeAccepted": [
+        "depuis"
+      ],
+      "clozeHint": "Preposition paired with present tense for actions still ongoing now.",
+      "quizPrompt": "You moved to Toulouse 3 years ago and STILL live there today. Which sentence is right?",
+      "quizOptions": [
+        "J'habite à Toulouse depuis trois ans.",
+        "J'ai habité à Toulouse pour trois ans.",
+        "Je suis habité à Toulouse depuis trois ans.",
+        "J'habitais à Toulouse depuis aujourd'hui."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Present tense + 'depuis' shows the action started 3 years ago and continues right now!",
+        "'J'ai habité pendant trois ans' means you no longer live there (and 'pour' is invalid here).",
+        "'Habiter' never takes 'être'.",
+        "Contradictory tense and time marker."
+      ],
+      "packId": "u12-a2-connectors-nuance"
+    },
+    {
+      "id": "u12-02",
+      "unitId": "u12-a2-connectors-nuance",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Social",
+      "french": "parce que, donc, pourtant, pendant que",
+      "english": "Core A2 connectors (because, so/therefore, yet/however, while)",
+      "ipa": "/paʁs kə dɔ̃k puʁ.tɑ̃ pɑ̃.dɑ̃ kə/",
+      "speechText": "Il faisait froid, donc j'ai pris un manteau, pourtant il y avait du soleil.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "EXCEPTION: Final '-c' in 'donc' IS pronounced (/dɔ̃k/)! 'Parce que' sounds like two syllables: /paʁs.kə/.",
+      "grammarNote": "Link short A1 sentences into fluid A2 thoughts: 'parce que' / 'comme' (at sentence start: 'Comme il pleuvait...'), 'donc / du coup' (so, casual spoken favorite!), 'pourtant' (yet/even though), and 'pendant que' (while + clause).",
+      "pitfall": "Using 'pendant' alone before a verb ('pendant le film' = during the noun, 'pendant QUE je cuisinais' = while + subject + verb!).",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Explaining a Change of Plans",
+          "lines": [
+            {
+              "speaker": "Hugo",
+              "fr": "Pourquoi tu n'as pas pris ton vélo ?",
+              "en": "Why didn't you take your bike?"
+            },
+            {
+              "speaker": "Léa",
+              "fr": "Parce qu'il annonçait de l'orage, du coup j'ai pris le tram.",
+              "en": "Because the forecast called for storms, so I took the tram."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I stayed home because I was tired.",
+      "builderTokens": [
+        "Je",
+        "suis",
+        "resté",
+        "chez",
+        "moi",
+        "parce",
+        "que",
+        "j'étais",
+        "fatigué."
+      ],
+      "builderDistractors": [
+        "pendant",
+        "à cause"
+      ],
+      "clozeSentence": "Je préparais le café ___ qu'elle lisait le journal. (while)",
+      "clozeAnswer": "pendant",
+      "clozeAccepted": [
+        "pendant"
+      ],
+      "clozeHint": "Connector before 'que' meaning 'while' ('___ que').",
+      "quizPrompt": "Before a vowel ('il', 'elle', 'on'), how is 'parce que' written?",
+      "quizOptions": [
+        "parce qu'il / parce qu'on",
+        "parce que il / parce que on",
+        "parc'qu'il",
+        "par ce qu'il"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Que' always elides to 'qu'' before vowels ('parce qu'il pleut', 'pendant qu'elle dort')!",
+        "Fails to elide 'que -> qu''.",
+        "Informal phonetic spelling only.",
+        "'Parce que' is written as two words ('parce' + 'que'), not three."
+      ],
+      "packId": "u12-a2-connectors-nuance"
+    },
+    {
+      "id": "u12-03",
+      "unitId": "u12-a2-connectors-nuance",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Social",
+      "french": "plus rapide que · moins cher que · meilleur que !",
+      "english": "Comparisons ('more / less / as ... as' + irregular 'meilleur')",
+      "ipa": "/ply ʁa.pid kə mwɛ̃ ʃɛʁ kə mɛ.jœʁ kə/",
+      "speechText": "Le train est plus rapide et moins stressant que la voiture.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Before an adjective starting with a consonant, 'plus' = /ply/ (silent -s); in 'plus‿utile' = /ply.zy.til/; with verbs/nouns 'travailler plus' = /plys/!",
+      "grammarNote": "Adjective comparisons: 'plus + adj + que' (more...than), 'moins + adj + que' (less...than), 'aussi + adj + que' (as...as). IRREGULAR STAR: never say '*plus bon'—'better' (adjective) is ALWAYS 'meilleur(e)' ('Ce pain est meilleur que l'autre')!",
+      "pitfall": "Saying '*plus bon' instead of 'meilleur', or using 'comme' instead of 'que' ('aussi grand QUE moi', NOT '*aussi grand comme moi')!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Comparing Travel Options",
+          "lines": [
+            {
+              "speaker": "Claire",
+              "fr": "On prend l'avion ou le TGV pour aller à Marseille ?",
+              "en": "Should we take a plane or the TGV high-speed train to Marseille?"
+            },
+            {
+              "speaker": "Marc",
+              "fr": "De centre à centre, le TGV est aussi rapide que l'avion, et bien meilleur pour l'environnement !",
+              "en": "City-center to city-center, the TGV is as fast as flying, and way better for the environment!"
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "The train is faster and cheaper than the car.",
+      "builderTokens": [
+        "Le",
+        "train",
+        "est",
+        "plus",
+        "rapide",
+        "et",
+        "moins",
+        "cher",
+        "que",
+        "la",
+        "voiture."
+      ],
+      "builderDistractors": [
+        "de",
+        "comme"
+      ],
+      "clozeSentence": "Les croissants de cette boulangerie sont ___ que ceux du supermarché ! (better — plural masc.)",
+      "clozeAnswer": "meilleurs",
+      "clozeAccepted": [
+        "meilleurs"
+      ],
+      "clozeHint": "Irregular comparative of 'bons' ('better', plural masculine with -s).",
+      "quizPrompt": "Which sentence accurately says 'This coffee is better than yesterday's'?",
+      "quizOptions": [
+        "Ce café est meilleur que celui d'hier.",
+        "Ce café est plus bon que hier.",
+        "Ce café est mieux bon de hier.",
+        "Ce café est meilleur de celui d'hier."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Meilleur' replaces '*plus bon' for nouns/adjectives, followed by 'que' ('than').",
+        "'*Plus bon' is ungrammatical in French!",
+        "'Mieux' is the adverb ('better' modifying verbs: 'chanter mieux'), never '*mieux bon'.",
+        "French comparisons use 'que' for 'than', not 'de' (Italian trap)."
+      ],
+      "packId": "u12-a2-connectors-nuance"
+    },
+    {
+      "id": "u12-04",
+      "unitId": "u12-a2-connectors-nuance",
+      "cefr": "A2",
+      "kind": "verb",
+      "category": "Social",
+      "french": "Polite Conditional — Tu pourrais m'aider ? · On devrait réserver.",
+      "english": "Softening requests & giving advice (pourrais, voudrais, devrais)",
+      "ipa": "/ty pu.ʁɛ me.de ɔ̃ də.vʁɛ ʁe.zɛʁ.ve/",
+      "speechText": "Excusez-moi, pourriez-vous m'indiquer la sortie, s'il vous plaît ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Conditional = future 'r' stem + imparfait endings (-ais, -ais, -ait, -ions, -iez, -aient): 'pourr-ais' (/pu.ʁɛ/), 'devr-ait' (/də.vʁɛ/).",
+      "grammarNote": "Three high-leverage A2 conditionals unlock diplomatic French immediately: 'pouvoir -> je pourrais / tu pourrais / vous pourriez' (could), 'devoir -> tu devrais / on devrait' (should!), and 'vouloir -> je voudrais' (would like).",
+      "pitfall": "Translating 'You should taste this' with present 'tu dois' (sounds like an order: 'you must!') instead of warm 'Tu devrais goûter ça !'.",
+      "verbMini": {
+        "infinitive": "pouvoir & devoir (conditionnel)",
+        "gloss": "could / should",
+        "tense": "Conditionnel présent",
+        "forms": {
+          "je": "je pourrais · je devrais",
+          "tu": "tu pourrais · tu devrais",
+          "il/elle/on": "on pourrait · on devrait",
+          "nous": "nous pourrions · nous devrions",
+          "vous": "vous pourriez · vous devriez",
+          "ils/elles": "ils pourraient · ils devraient"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Asking a Favor at Work",
+          "lines": [
+            {
+              "speaker": "Nadia",
+              "fr": "Salut Karim, tu pourrais m'envoyer le lien de la réunion, s'il te plaît ?",
+              "en": "Hi Karim, could you send me the meeting link, please?"
+            },
+            {
+              "speaker": "Karim",
+              "fr": "Bien sûr ! Et on devrait peut-être inviter Claire aussi.",
+              "en": "Of course! And maybe we should invite Claire too."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "You should try this restaurant, it's delicious! (informal 'tu')",
+      "builderTokens": [
+        "Tu",
+        "devrais",
+        "essayer",
+        "ce",
+        "restaurant,",
+        "c'est",
+        "délicieux",
+        "!"
+      ],
+      "builderDistractors": [
+        "dois",
+        "devrait"
+      ],
+      "clozeSentence": "Excusez-moi madame, vous ___ prendre une photo de nous ? (could — polite 'vous')",
+      "clozeAnswer": "pourriez",
+      "clozeAccepted": [
+        "pourriez"
+      ],
+      "clozeHint": "'Vous' conditional form of 'pouvoir' ('could you', double 'rr' + '-iez').",
+      "quizPrompt": "How do you gently suggest to a friend 'We should leave soon'?",
+      "quizOptions": [
+        "On devrait bientôt partir.",
+        "On devait partir demain.",
+        "Nous sommes devoir partir.",
+        "On devrait de partir bientôt."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'On devrait' ('we should') + infinitive offers friendly, low-pressure advice.",
+        "'On devait' is imparfait ('we were supposed to / had to').",
+        "Ungrammatical.",
+        "No 'de' after 'devoir / devrait'."
+      ],
+      "packId": "u12-a2-connectors-nuance"
+    },
+    {
+      "id": "u12-05",
+      "unitId": "u12-a2-connectors-nuance",
+      "cefr": "A2",
+      "kind": "verb",
+      "category": "Social",
+      "french": "Futur simple — Quand j'aurai le temps, je visiterai la Corse.",
+      "english": "Simple future (-ai, -as, -a, -ons, -ez, -ont) & 'quand + future' rule",
+      "ipa": "/kɑ̃ ʒo.ʁe lə tɑ̃ ʒə vi.zi.tə.ʁe la kɔʁs/",
+      "speechText": "Quand j'aurai le temps, je visiterai la Corse.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Notice the endings of futur simple are literally the present tense of 'avoir' (-ai, -as, -a, -ons, -ez, -ont) glued onto the 'r' stem!",
+      "grammarNote": "Add -ai, -as, -a, -ons, -ez, -ont directly to the infinitive ('visiter-ai', 'finir-as', 'prendr-ons') or key irregular stems: être -> ser- ('ce sera super'), avoir -> aur- ('j'aurai'), aller -> ir- ('j'irai'), faire -> fer- ('il fera beau'), voir -> verr- ('on verra' = we'll see!). RULE: After 'quand' referring to the future, French uses FUTURE tense in BOTH clauses ('Appelle-moi quand tu arriveras')!",
+      "pitfall": "Using present tense after 'quand' for future events like English ('When you arrive' -> French MUST say 'Quand tu arriveras'!).",
+      "verbMini": {
+        "infinitive": "être & avoir (futur simple)",
+        "gloss": "will be / will have",
+        "tense": "Futur simple",
+        "forms": {
+          "je": "je serai · j'aurai",
+          "tu": "tu seras · tu auras",
+          "il/elle/on": "ce sera · on aura",
+          "nous": "nous serons · nous aurons",
+          "vous": "vous serez · vous aurez",
+          "ils/elles": "ils seront · ils auront"
+        }
+      },
+      "dialogues": [
+        {
+          "context": "Planning Summer Vacation",
+          "lines": [
+            {
+              "speaker": "Émilie",
+              "fr": "Vous savez déjà où vous irez cet été ?",
+              "en": "Do you already know where you'll go this summer?"
+            },
+            {
+              "speaker": "Julien",
+              "fr": "On verra ! Mais envoie-moi un message quand tu seras à Nice.",
+              "en": "We'll see! But text me when you're in Nice."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Send me a message when you arrive! (informal 'tu' + future after 'quand')",
+      "builderTokens": [
+        "Envoie-moi",
+        "un",
+        "message",
+        "quand",
+        "tu",
+        "arriveras",
+        "!"
+      ],
+      "builderDistractors": [
+        "arrives",
+        "arriver"
+      ],
+      "clozeSentence": "Ne t'inquiète pas, tout ___ bien ! (will be — être, 3rd singular)",
+      "clozeAnswer": "sera",
+      "clozeAccepted": [
+        "sera"
+      ],
+      "clozeHint": "3rd-person singular futur simple of 'être' ('ser-' + '-a').",
+      "quizPrompt": "Translate 'We'll see tomorrow!' using the idiomatic futur simple of 'voir':",
+      "quizOptions": [
+        "On verra demain !",
+        "On voira demain !",
+        "On voit hier !",
+        "Nous verrons hier !"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Voir' has irregular double-r stem 'verr-' -> 'On verra !' ('We'll see!'), one of the most common phrases in spoken French.",
+        "Regularized '*voira' does not exist.",
+        "Contradicts 'hier' (yesterday).",
+        "Contradicts 'hier'."
+      ],
+      "packId": "u12-a2-connectors-nuance"
+    },
+    {
+      "id": "u12-06",
+      "unitId": "u12-a2-connectors-nuance",
+      "cefr": "A2",
+      "kind": "pattern",
+      "category": "Social",
+      "french": "avant de partir · sans hésiter · pour mieux comprendre",
+      "english": "Preposition + INFINITIVE (never '-ant' after avant de / sans / pour!)",
+      "ipa": "/a.vɑ̃ də paʁ.tiʁ sɑ̃.z‿e.zi.te puʁ mjø kɔ̃.pʁɑ̃dʁ/",
+      "speechText": "Avant de partir, vérifie que tu as ton passeport.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Liaison links 'sans' to mute-h 'hésiter': /sɑ̃.ze.zi.te/!",
+      "grammarNote": "English uses '-ing' after prepositions ('before leaving', 'without hesitating', 'in order to understand'), whereas French ALWAYS uses the INFINITIVE after 'avant de', 'sans', 'pour', and 'au lieu de' (instead of)!",
+      "pitfall": "Saying '*avant partant' or '*sans disant au revoir'—in French, EVERY preposition (except 'en') takes the INFINITIVE ('avant de partir', 'sans dire au revoir')!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Heading to the Airport",
+          "lines": [
+            {
+              "speaker": "Sarah",
+              "fr": "Avant de partir, tu as bien fermé les fenêtres ?",
+              "en": "Before leaving, did you make sure to close the windows?"
+            },
+            {
+              "speaker": "Tom",
+              "fr": "Oui, tout est prêt ! Et je pratique tous les jours pour progresser en français.",
+              "en": "Yes, everything's set! And I practice every day in order to improve in French."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Before leaving, I drink a coffee.",
+      "builderTokens": [
+        "Avant",
+        "de",
+        "partir,",
+        "je",
+        "bois",
+        "un",
+        "café."
+      ],
+      "builderDistractors": [
+        "partant"
+      ],
+      "clozeSentence": "Il est parti ___ dire au revoir. (without saying goodbye)",
+      "clozeAnswer": "sans",
+      "clozeAccepted": [
+        "sans"
+      ],
+      "clozeHint": "Preposition meaning 'without', followed directly by infinitive 'dire'.",
+      "quizPrompt": "How do you say 'Thank you for helping me' / 'instead of taking a taxi'?",
+      "quizOptions": [
+        "au lieu de prendre un taxi",
+        "au lieu de prenant un taxi",
+        "avant partant en taxi",
+        "pour aidant moi"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Prepositional phrase 'au lieu de' ('instead of') takes the bare infinitive 'prendre'!",
+        "English '-ing' calque ('*prenant').",
+        "Missing 'de' and wrong '-ant' form ('avant de partir').",
+        "'Pour' requires infinitive ('pour m'aider')."
+      ],
+      "packId": "u12-a2-connectors-nuance"
+    }
+  ]
+}
