@@ -156,7 +156,12 @@
       font-size: 15px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    html.theme-switching *,
+    html.theme-switching *::before,
+    html.theme-switching *::after {
+      transition: none !important;
     }
 
     body.overlay-open { overflow: hidden; }
@@ -241,6 +246,7 @@
       font-weight: 600;
       line-height: 1;
       letter-spacing: -0.02em;
+      color: var(--ink);
     }
 
     .brand-tag {
@@ -349,31 +355,33 @@
 
     .mobile-header-inner {
       height: var(--mobile-header-h);
-      padding: 0 1rem;
+      padding: 0 0.8rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.35rem;
     }
 
     .mobile-stats-bar {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.35rem;
+      flex-shrink: 0;
     }
 
     .stat-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.32rem;
-      padding: 0.34rem 0.65rem;
+      gap: 0.28rem;
+      padding: 0.32rem 0.56rem;
       border-radius: var(--r-full);
       border: 1px solid var(--border);
       background: var(--card);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--ink);
       min-height: 34px;
+      white-space: nowrap;
     }
 
     .stat-pill-streak { color: var(--accent); border-color: var(--accent-border); background: var(--accent-soft); }
@@ -1196,7 +1204,26 @@
     }
 
     .text-input:focus { border-color: var(--primary); outline: none; }
-    .search-input { padding-left: 2.65rem; }
+    .search-input { padding-left: 2.65rem; padding-right: 2.5rem; }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 0.55rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: var(--r-full);
+      background: var(--subtle);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .search-clear-btn:hover { background: var(--subtle-hover); color: var(--ink); }
 
     /* ==================== FULL-SCREEN IMMERSIVE LESSON RUNNER ==================== */
     .lesson-overlay {
@@ -1209,39 +1236,153 @@
       padding-top: env(safe-area-inset-top);
     }
 
-    .lesson-topbar {
+    .lesson-header {
       flex-shrink: 0;
       width: 100%;
-      max-width: 720px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .lesson-topbar {
+      width: 100%;
+      max-width: 740px;
       margin: 0 auto;
-      padding: 0.85rem 1rem 0.65rem;
+      padding: 0.65rem 1rem 0.5rem;
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      justify-content: space-between;
+      gap: 0.55rem;
     }
 
-    .lesson-progress-track {
-      flex: 1;
-      height: 12px;
+    .lesson-exit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.72rem;
+      border-radius: var(--r-full);
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-height: 38px;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lesson-exit-btn:hover {
+      background: var(--subtle-hover);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .lesson-exit-btn svg { width: 16px; height: 16px; }
+
+    .lesson-switcher-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      min-width: 0;
+      flex: 0 1 auto;
+      padding: 0.2rem;
       border-radius: var(--r-full);
       background: var(--subtle);
-      overflow: hidden;
+      border: 1px solid var(--border);
+      max-width: 100%;
     }
 
-    .lesson-progress-fill {
-      height: 100%;
+    .lesson-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.18rem;
+      padding: 0.28rem 0.5rem;
       border-radius: var(--r-full);
-      background: linear-gradient(90deg, var(--primary) 0%, #3E7CC0 100%);
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--card);
+      border: 1px solid var(--border);
+      min-height: 30px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
     }
+
+    .switch-suffix,
+    .ctx-long {
+      display: none;
+    }
+
+    .ctx-compact {
+      display: inline;
+    }
+
+    .lesson-switch-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .lesson-switch-btn:disabled {
+      opacity: 0.36;
+      color: var(--faint);
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .lesson-context-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 0 0.35rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 145px;
+    }
+
+    .lesson-progress-row {
+      width: 100%;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 0 1rem 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .lesson-step-rail {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 14px;
+    }
+
+    .step-seg {
+      flex: 1;
+      height: 8px;
+      border-radius: var(--r-full);
+      background: var(--subtle-hover);
+      transition: background-color 0.2s ease, height 0.15s ease;
+      min-width: 6px;
+    }
+
+    button.step-seg:not(:disabled):hover {
+      height: 11px;
+      background: var(--primary-hover);
+    }
+
+    .step-seg.is-done { background: var(--primary); opacity: 0.68; }
+    .step-seg.is-current { background: var(--primary); height: 10px; box-shadow: 0 0 0 2px var(--primary-soft); }
+    .step-seg:disabled { opacity: 1; cursor: default; }
 
     .unit-nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.9rem;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
     }
 
     .unit-nav-bar .back-link { margin-bottom: 0; }
@@ -1249,7 +1390,21 @@
     .unit-step-nav {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 0.4rem;
+    }
+
+    .unit-jump-select {
+      padding: 0.4rem 0.65rem;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-height: 36px;
+      max-width: 210px;
+      cursor: pointer;
     }
 
     .context-back-bar {
@@ -1258,7 +1413,7 @@
 
     .context-back-bar .back-link {
       margin-bottom: 0;
-      padding: 0.25rem 0.65rem 0.25rem 0.45rem;
+      padding: 0.28rem 0.72rem 0.28rem 0.5rem;
       border-radius: var(--r-full);
       background: var(--subtle);
       border: 1px solid var(--border);
@@ -1874,11 +2029,31 @@
       border-radius: var(--r-lg);
       border: 1px solid var(--border);
       background: var(--card);
+      text-align: left;
+      width: 100%;
+      transition: border-color 0.15s ease, transform 0.14s ease, box-shadow 0.15s ease;
+    }
+
+    button.quest-row:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-xs);
     }
 
     .quest-row.done {
       border-color: var(--success-border);
       background: var(--success-bg);
+    }
+
+    .pager-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
     }
 
     /* Duolingo Matching Pairs Step */
@@ -2049,7 +2224,10 @@
       .lesson-parts-grid { grid-template-columns: repeat(2, 1fr); }
       .modal-backdrop { align-items: center; padding: 1.25rem; }
       .modal-sheet { border-radius: var(--r-xl); padding: 1.5rem; }
-      .dock-actions { justify-content: flex-end; }
+      .lesson-context-title { max-width: 340px; font-size: 0.78rem; padding: 0 0.48rem; }
+      .lesson-switch-btn { padding: 0.28rem 0.6rem; font-size: 0.74rem; }
+      .switch-suffix, .ctx-long { display: inline; }
+      .ctx-compact { display: none; }
       .dock-actions .btn-primary,
       .dock-actions .btn-success,
       .dock-actions .btn-danger { min-width: 170px; }
@@ -2080,7 +2258,7 @@
       </button>
 
       <nav class="rail-nav">
-        <button type="button" id="rail-nav-learn" data-action="nav" data-view="learn" class="rail-btn active">
+        <button type="button" id="rail-nav-learn" data-action="nav" data-view="learn" aria-current="page" class="rail-btn active">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
           <span>Learn</span>
         </button>
@@ -2095,7 +2273,7 @@
         </button>
         <button type="button" id="rail-nav-reference" data-action="nav" data-view="reference" class="rail-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span>Reference</span>
+          <span>Phrasebook</span>
         </button>
       </nav>
 
@@ -2130,7 +2308,7 @@
     <header class="mobile-header">
       <div class="mobile-header-inner">
         <div style="display:flex;align-items:center;gap:0.45rem;min-width:0;">
-          <button type="button" id="btn-mobile-back" data-action="go-back" class="icon-btn hidden" style="width:36px;height:36px;" aria-label="Return to previous">
+          <button type="button" id="btn-mobile-back" data-action="go-back" class="icon-btn hidden" aria-label="Return to previous">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           </button>
           <button type="button" data-action="nav" data-view="learn" class="brand-lockup" style="padding:0;" aria-label="Clarté Home">
@@ -2142,10 +2320,10 @@
         <div class="mobile-stats-bar">
           <span id="mobile-streak-pill" class="stat-pill stat-pill-streak" title="Daily streak">0d</span>
           <span id="mobile-xp-pill" class="stat-pill stat-pill-xp" title="Today's XP goal">0/50 XP</span>
-          <button type="button" id="btn-mobile-theme" data-action="toggle-theme" class="icon-btn" style="width:36px;height:36px;" aria-label="Toggle theme">
+          <button type="button" id="btn-mobile-theme" data-action="toggle-theme" class="icon-btn" aria-label="Toggle theme">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           </button>
-          <button type="button" id="btn-mobile-settings" data-action="open-settings" class="icon-btn" style="width:36px;height:36px;" aria-label="Settings">
+          <button type="button" id="btn-mobile-settings" data-action="open-settings" class="icon-btn" aria-label="Settings">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
@@ -2171,7 +2349,7 @@
         <div class="unit-nav-bar">
           <button type="button" id="btn-unit-back" data-action="go-back" class="back-link">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-            <span id="unit-back-label">Back to Path</span>
+            <span id="unit-back-label">All Units</span>
           </button>
           <div id="unit-switcher-slot" class="unit-step-nav"></div>
         </div>
@@ -2192,7 +2370,7 @@
           <h2 style="font-size:1.05rem;font-weight:700;">Skill Drills</h2>
         </div>
         <div class="chip-scroll" id="review-scope-chips" style="margin-bottom:0.9rem;" aria-label="Practice scope">
-          <button type="button" data-action="set-review-scope" data-scope="unit" class="chip active">Active Unit</button>
+          <button type="button" id="chip-scope-unit" data-action="set-review-scope" data-scope="unit" class="chip active">Active Unit</button>
           <button type="button" data-action="set-review-scope" data-scope="due" class="chip">Due &amp; Practicing</button>
           <button type="button" data-action="set-review-scope" data-scope="A0" class="chip">Stage A0</button>
           <button type="button" data-action="set-review-scope" data-scope="A1" class="chip">Stage A1</button>
@@ -2263,24 +2441,35 @@
         </div>
       </section>
 
-      <!-- VIEW 3: REFERENCE (PHRASEBOOK, VERBS & GRAMMAR GUIDE) -->
+      <!-- VIEW 3: DEDICATED GRAMMAR GUIDE -->
+      <section id="view-grammar" class="container-wide hidden">
+        <div id="grammar-back-slot" class="context-back-bar hidden"></div>
+        <div class="page-head">
+          <h1 class="page-h1">Grammar Guide</h1>
+          <p class="page-sub">Clear English explanations, sound rules, and spoken French examples you can apply right away.</p>
+        </div>
+        <div id="grammar-topic-strip" class="chip-scroll" style="margin-bottom:1rem;" role="tablist" aria-label="Grammar topics"></div>
+        <div id="grammar-sheet-slot"></div>
+      </section>
+
+      <!-- VIEW 4: PHRASEBOOK & CORE VERBS REFERENCE -->
       <section id="view-reference" class="container-wide hidden">
         <div id="reference-back-slot" class="context-back-bar hidden"></div>
         <div class="page-head">
-          <h1 class="page-h1">Reference</h1>
-          <p class="page-sub">Search phrases, drill the 12 core verbs, or review French grammar &amp; sound rules.</p>
+          <h1 class="page-h1">Phrasebook &amp; Verbs</h1>
+          <p class="page-sub">Search all 105 French phrases with audio or drill the 12 core verb conjugations.</p>
         </div>
 
-        <div class="seg-tabs seg-tabs-3" style="margin-bottom:1.1rem;" role="tablist">
+        <div class="seg-tabs" style="margin-bottom:1.1rem;" role="tablist">
           <button type="button" role="tab" aria-selected="true" id="tab-ref-cards" data-action="set-ref-tab" data-tab="cards" class="seg-tab active">Vocabulary</button>
-          <button type="button" role="tab" aria-selected="false" id="tab-ref-verbs" data-action="set-ref-tab" data-tab="verbs" class="seg-tab">Verbs (12)</button>
-          <button type="button" role="tab" aria-selected="false" id="tab-ref-grammar" data-action="set-ref-tab" data-tab="grammar" class="seg-tab">Grammar Guide</button>
+          <button type="button" role="tab" aria-selected="false" id="tab-ref-verbs" data-action="set-ref-tab" data-tab="verbs" class="seg-tab">Core Verbs (12)</button>
         </div>
 
         <div id="ref-cards-panel">
           <div class="search-wrap">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input id="ref-search-input" type="search" class="text-input search-input" placeholder="Search French, English, or grammar notes…">
+            <button type="button" id="btn-clear-search" data-action="clear-ref-search" class="search-clear-btn hidden" aria-label="Clear search">✕</button>
           </div>
 
           <div class="chip-scroll" id="ref-filter-chips" style="margin-bottom:1rem;">
@@ -2306,17 +2495,12 @@
           <div id="verb-selector-strip" class="chip-scroll" style="margin-bottom:1rem;"></div>
           <div id="verb-table-card" class="card"></div>
         </div>
-
-        <div id="ref-grammar-panel" class="hidden">
-          <div id="grammar-topic-strip" class="chip-scroll" style="margin-bottom:1rem;"></div>
-          <div id="grammar-sheet-slot"></div>
-        </div>
       </section>
     </main>
 
     <!-- ==================== MOBILE BOTTOM TAB BAR (4 CLEAN TABS) ==================== -->
     <nav class="mobile-nav" aria-label="Mobile Navigation">
-      <button type="button" id="mnav-learn" data-action="nav" data-view="learn" class="mnav-btn active">
+      <button type="button" id="mnav-learn" data-action="nav" data-view="learn" aria-current="page" class="mnav-btn active">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
         <span>Learn</span>
       </button>
@@ -2331,26 +2515,35 @@
       </button>
       <button type="button" id="mnav-reference" data-action="nav" data-view="reference" class="mnav-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <span>Reference</span>
+        <span>Phrasebook</span>
       </button>
     </nav>
   </div>
 
   <!-- ==================== FULL-SCREEN LESSON RUNNER OVERLAY ==================== -->
   <div id="lesson-overlay" class="lesson-overlay hidden" role="dialog" aria-modal="true" aria-label="Interactive French Lesson">
-    <div class="lesson-topbar">
-      <button type="button" id="btn-lesson-close" data-action="close-lesson" class="icon-btn" aria-label="Exit lesson">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
-      <button type="button" id="btn-lesson-prev" data-action="lesson-prev" class="icon-btn" aria-label="Previous step" title="Previous step (←)" disabled>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-      </button>
-      <div class="lesson-progress-track" aria-label="Lesson progress">
-        <div id="lesson-progress-fill" class="lesson-progress-fill" style="width:0%;"></div>
+    <div class="lesson-header">
+      <div class="lesson-topbar">
+        <button type="button" id="btn-lesson-close" data-action="close-lesson" class="lesson-exit-btn" aria-label="Exit lesson">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <span>Exit</span>
+        </button>
+
+        <div id="lesson-switcher-slot" class="lesson-switcher-bar"></div>
+
+        <div style="display:flex;align-items:center;gap:0.45rem;flex-shrink:0;">
+          <span id="lesson-combo-pill" class="combo-pill hidden"></span>
+          <button type="button" id="btn-lesson-tip" data-action="open-lesson-tip" class="btn btn-sm hidden">Guide</button>
+        </div>
       </div>
-      <span id="lesson-combo-pill" class="combo-pill hidden"></span>
-      <button type="button" id="btn-lesson-tip" data-action="open-lesson-tip" class="btn btn-sm hidden">Tip</button>
-      <span id="lesson-step-counter" style="font-size:0.78rem;font-weight:700;color:var(--muted);min-width:34px;text-align:right;">1/8</span>
+
+      <div class="lesson-progress-row">
+        <button type="button" id="btn-lesson-prev" data-action="lesson-prev" class="icon-btn" style="width:32px;height:32px;" aria-label="Previous step" title="Previous step (←)" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div id="lesson-step-rail" class="lesson-step-rail" aria-label="Lesson steps"></div>
+        <span id="lesson-step-counter" style="font-size:0.76rem;font-weight:700;color:var(--muted);min-width:44px;text-align:right;">1/8</span>
+      </div>
     </div>
 
     <div class="lesson-body" id="lesson-body-scroll">
@@ -3467,6 +3660,41 @@
       ];
     }
 
+    function getOrderedCourseLessons() {
+      const lessons = [];
+      getAllUnitEntries().forEach(u => {
+        const chunks = getUnitLessonChunks(u.id);
+        chunks.forEach(ch => {
+          lessons.push({
+            unitId: u.id,
+            unitNumber: u.unitNumber || 1,
+            unitTitle: cleanUnitTitle(u.name),
+            chunkIdx: ch.index,
+            totalChunks: chunks.length,
+            shortLabel: chunks.length > 1
+              ? `U${u.unitNumber || 1} · Lesson ${ch.index + 1}/${chunks.length}`
+              : `Unit ${u.unitNumber || 1}`,
+            fullLabel: chunks.length > 1
+              ? `Unit ${u.unitNumber || 1} · Lesson ${ch.index + 1}`
+              : `Unit ${u.unitNumber || 1}: ${cleanUnitTitle(u.name)}`
+          });
+        });
+      });
+      return lessons;
+    }
+
+    function getAdjacentLessons(unitId, chunkIdx = 0) {
+      if (!unitId) return { current: null, prev: null, next: null };
+      const all = getOrderedCourseLessons();
+      const idx = all.findIndex(l => l.unitId === unitId && l.chunkIdx === (chunkIdx ?? 0));
+      if (idx < 0) return { current: null, prev: null, next: null };
+      return {
+        current: all[idx],
+        prev: idx > 0 ? all[idx - 1] : null,
+        next: idx < all.length - 1 ? all[idx + 1] : null
+      };
+    }
+
     function getDueItems() {
       const now = Date.now();
       return appState.items.filter(i =>
@@ -3647,11 +3875,15 @@
       const recPct = recCards.length ? Math.round((recMastered / recCards.length) * 100) : 0;
       const chunks = rec ? getUnitLessonChunks(rec.id) : [];
       const nextChunk = chunks.find(ch => ch.cards.some(c => c.status !== 'mastered')) || chunks[0];
+      const adjHero = rec && nextChunk ? getAdjacentLessons(rec.id, nextChunk.index) : { prev: null };
       const ctaLabel = chunks.length > 1 && nextChunk
         ? (recMastered === recCards.length && recCards.length ? 'Review Unit' : `Start Lesson ${nextChunk.index + 1} of ${chunks.length}`)
         : (recMastered > 0 && recMastered < recCards.length ? 'Continue Lesson' : (recMastered === recCards.length && recCards.length ? 'Review Unit' : 'Start Lesson'));
 
       if (rec) {
+        const prevHeroBtn = adjHero.prev
+          ? `<button type="button" data-action="start-unit-chunk" data-unit="${escapeAttr(adjHero.prev.unitId)}" data-chunk="${adjHero.prev.chunkIdx}" class="btn btn-hero-sub" title="${escapeAttr('Return to ' + adjHero.prev.fullLabel)}">← ${escapeHtml(adjHero.prev.shortLabel)}</button>`
+          : '';
         heroSlot.innerHTML = `
           <div class="hero-continue">
             <div>
@@ -3665,7 +3897,8 @@
             </div>
             <div class="hero-actions">
               <button type="button" id="btn-hero-start-lesson" data-action="start-unit-lesson" data-unit="${escapeAttr(rec.id)}" class="btn btn-hero-main">${escapeHtml(ctaLabel)}</button>
-              <button type="button" data-action="open-unit" data-unit="${escapeAttr(rec.id)}" class="btn btn-hero-sub">Unit Guide</button>
+              ${prevHeroBtn}
+              <button type="button" data-action="open-unit" data-unit="${escapeAttr(rec.id)}" class="btn btn-hero-sub">Unit Overview</button>
             </div>
           </div>
         `;
@@ -3697,6 +3930,7 @@
           const offset = circ * (1 - ratio);
           const isComplete = uc.length > 0 && mastered === uc.length;
           const isActive = rec && u.id === rec.id;
+          const rowBtnLbl = isComplete ? 'Review' : (mastered > 0 ? 'Continue' : 'Start');
 
           return `
             <div class="unit-row ${isActive ? 'is-active' : ''} ${isComplete ? 'is-complete' : ''}">
@@ -3718,10 +3952,7 @@
                 </div>
               </button>
               <div class="unit-row-cta">
-                ${isActive
-                  ? `<button type="button" data-action="start-unit-lesson" data-unit="${escapeAttr(u.id)}" class="btn btn-sm btn-primary">Start</button>`
-                  : `<button type="button" data-action="open-unit" data-unit="${escapeAttr(u.id)}" class="icon-btn" style="border:none;background:transparent;" aria-label="Open unit">${SVG.chevronRight}</button>`
-                }
+                <button type="button" data-action="start-unit-lesson" data-unit="${escapeAttr(u.id)}" class="btn btn-sm ${isActive ? 'btn-primary' : ''}">${rowBtnLbl}</button>
               </div>
             </div>
           `;
@@ -3757,9 +3988,13 @@
         const curIdx = allUnits.findIndex(u => u.id === unit.id);
         const prevUnit = curIdx > 0 ? allUnits[curIdx - 1] : null;
         const nextUnit = curIdx >= 0 && curIdx < allUnits.length - 1 ? allUnits[curIdx + 1] : null;
+        const optionsHtml = allUnits.map(u =>
+          `<option value="${escapeAttr(u.id)}" ${u.id === unit.id ? 'selected' : ''}>U${escapeHtml(String(u.unitNumber || 1))} · ${escapeHtml(cleanUnitTitle(u.name))}</option>`
+        ).join('');
         switcherSlot.innerHTML = `
-          <button type="button" data-action="open-unit" data-unit="${prevUnit ? escapeAttr(prevUnit.id) : ''}" ${prevUnit ? '' : 'disabled'} class="btn btn-sm" title="${prevUnit ? escapeAttr('Unit ' + (prevUnit.unitNumber || curIdx) + ': ' + cleanUnitTitle(prevUnit.name)) : 'First unit'}">← Prev Unit</button>
-          <button type="button" data-action="open-unit" data-unit="${nextUnit ? escapeAttr(nextUnit.id) : ''}" ${nextUnit ? '' : 'disabled'} class="btn btn-sm" title="${nextUnit ? escapeAttr('Unit ' + (nextUnit.unitNumber || curIdx + 2) + ': ' + cleanUnitTitle(nextUnit.name)) : 'Last unit'}">Next Unit →</button>
+          <button type="button" data-action="open-unit" data-unit="${prevUnit ? escapeAttr(prevUnit.id) : ''}" ${prevUnit ? '' : 'disabled'} class="btn btn-sm" title="${prevUnit ? escapeAttr('Unit ' + (prevUnit.unitNumber || curIdx) + ': ' + cleanUnitTitle(prevUnit.name)) : 'First unit'}">← Prev</button>
+          <select id="select-unit-jump" class="unit-jump-select" aria-label="Jump to unit">${optionsHtml}</select>
+          <button type="button" data-action="open-unit" data-unit="${nextUnit ? escapeAttr(nextUnit.id) : ''}" ${nextUnit ? '' : 'disabled'} class="btn btn-sm" title="${nextUnit ? escapeAttr('Unit ' + (nextUnit.unitNumber || curIdx + 2) + ': ' + cleanUnitTitle(nextUnit.name)) : 'Last unit'}">Next →</button>
         `;
       }
 
@@ -3885,24 +4120,38 @@
       if (questsSlot) {
         const { todayXp, dailyGoal, todayLessons } = appState.stats;
         const quests = [
-          { title: 'Daily XP Goal', sub: `${Math.min(todayXp, dailyGoal)} / ${dailyGoal} XP`, done: todayXp >= dailyGoal },
-          { title: 'Finish 1 Lesson', sub: `${Math.min(todayLessons || 0, 1)} / 1 today`, done: (todayLessons || 0) >= 1 },
-          { title: 'Clear Due Queue', sub: due.length > 0 ? `${due.length} due` : (masteredCount > 0 ? 'All clear' : 'Complete a lesson first'), done: due.length === 0 && masteredCount > 0 }
+          { title: 'Daily XP Goal', sub: `${Math.min(todayXp, dailyGoal)} / ${dailyGoal} XP`, done: todayXp >= dailyGoal, action: 'start-unit-lesson' },
+          { title: 'Finish 1 Lesson', sub: `${Math.min(todayLessons || 0, 1)} / 1 today`, done: (todayLessons || 0) >= 1, action: 'start-unit-lesson' },
+          { title: 'Clear Due Queue', sub: due.length > 0 ? `${due.length} due` : (masteredCount > 0 ? 'All clear' : 'Complete a lesson first'), done: due.length === 0 && masteredCount > 0, action: due.length > 0 ? 'start-daily-review' : 'start-unit-lesson' }
         ];
         questsSlot.innerHTML = `
           <div style="margin-bottom:0.55rem;"><h2 style="font-size:1.05rem;font-weight:700;">Today's Habits</h2></div>
           <div class="quest-list">
-            ${quests.map(q => `
-              <div class="quest-row ${q.done ? 'done' : ''}">
+            ${quests.map(q => q.done ? `
+              <div class="quest-row done">
                 <div>
                   <div style="font-size:0.86rem;font-weight:700;">${escapeHtml(q.title)}</div>
                   <div style="font-size:0.75rem;color:var(--muted);">${escapeHtml(q.sub)}</div>
                 </div>
-                <span class="pill ${q.done ? 'pill-mastered' : ''}">${q.done ? 'Done' : 'Open'}</span>
+                <span class="pill pill-mastered">Done</span>
               </div>
+            ` : `
+              <button type="button" data-action="${q.action}" class="quest-row">
+                <div>
+                  <div style="font-size:0.86rem;font-weight:700;">${escapeHtml(q.title)}</div>
+                  <div style="font-size:0.75rem;color:var(--muted);">${escapeHtml(q.sub)}</div>
+                </div>
+                <span class="pill pill-cefr">Start →</span>
+              </button>
             `).join('')}
           </div>
         `;
+      }
+
+      const activeUnit = getUnitById(appState.activeUnitId);
+      const scopeUnitBtn = document.getElementById('chip-scope-unit');
+      if (scopeUnitBtn && activeUnit) {
+        scopeUnitBtn.textContent = `Active Unit (U${activeUnit.unitNumber || 1})`;
       }
 
       document.querySelectorAll('[data-action="set-review-scope"]').forEach(btn => {
@@ -3910,28 +4159,85 @@
       });
     }
 
-    // ==================== VIEW 3: REFERENCE RENDERER ====================
+    // ==================== VIEW 3: DEDICATED GRAMMAR GUIDE RENDERER ====================
+    function renderGrammarView() {
+      const strip = document.getElementById('grammar-topic-strip');
+      const slot = document.getElementById('grammar-sheet-slot');
+      if (!strip || !slot) return;
+
+      const idx = Math.min(GRAMMAR_CHEATSHEETS.length - 1, Math.max(0, appState.ref.grammarIdx || 0));
+      strip.innerHTML = GRAMMAR_CHEATSHEETS.map((s, i) => `
+        <button type="button" role="tab" aria-selected="${i === idx ? 'true' : 'false'}" data-action="set-grammar-topic" data-idx="${i}" class="chip ${i === idx ? 'active' : ''}">
+          ${escapeHtml(s.label)}
+        </button>
+      `).join('');
+
+      const relatedUnits = {
+        sounds: 'u01-a0-bonjour',
+        gender: 'u02-a0-gender-cafe',
+        numbers: 'u05-a1-city-movement',
+        questions: 'u04-a1-present-questions',
+        contractions: 'u05-a1-city-movement',
+        methods: appState.activeUnitId
+      };
+      const sheet = GRAMMAR_CHEATSHEETS[idx];
+      const relUnit = getUnitById(relatedUnits[sheet.id] || appState.activeUnitId);
+      const prevIdx = idx > 0 ? idx - 1 : null;
+      const nextIdx = idx < GRAMMAR_CHEATSHEETS.length - 1 ? idx + 1 : null;
+
+      slot.innerHTML = `
+        <div class="grammar-sheet-card">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
+            <div>
+              <span class="pill pill-cefr" style="margin-bottom:0.4rem;">${escapeHtml(sheet.badge)} · Topic ${idx + 1} of ${GRAMMAR_CHEATSHEETS.length}</span>
+              <h2 class="serif" style="font-size:1.55rem;font-weight:500;">${escapeHtml(sheet.title)}</h2>
+              <p style="font-size:0.88rem;color:var(--muted);margin-top:0.25rem;">${escapeHtml(sheet.summary)}</p>
+            </div>
+            ${relUnit ? `<button type="button" data-action="start-unit-lesson" data-unit="${escapeAttr(relUnit.id)}" class="btn btn-sm btn-primary">Practice Unit ${escapeHtml(String(relUnit.unitNumber || 1))} →</button>` : ''}
+          </div>
+          <div class="rule-grid">
+            ${sheet.rules.map(r => `
+              <div class="rule-item">
+                <div>
+                  <strong style="font-size:0.9rem;color:var(--ink);">${escapeHtml(r.title)}</strong>
+                  <p style="font-size:0.83rem;color:var(--ink-soft);margin-top:0.25rem;line-height:1.48;">${escapeHtml(r.body)}</p>
+                  <div style="font-size:0.8rem;font-weight:600;color:var(--primary);margin-top:0.4rem;">${escapeHtml(r.example)}</div>
+                </div>
+                <button type="button" data-action="speak" data-speak="${escapeAttr(r.speak)}" data-rate="0.92" class="audio-btn" style="width:36px;height:36px;" aria-label="Listen to ${escapeAttr(r.title)}">${SVG.speaker}</button>
+              </div>
+            `).join('')}
+          </div>
+          <div class="pager-bar">
+            <button type="button" data-action="set-grammar-topic" data-idx="${prevIdx ?? 0}" ${prevIdx === null ? 'disabled' : ''} class="btn btn-sm">← Previous Topic</button>
+            <span style="font-size:0.8rem;font-weight:600;color:var(--muted);">${idx + 1} / ${GRAMMAR_CHEATSHEETS.length}</span>
+            <button type="button" data-action="set-grammar-topic" data-idx="${nextIdx ?? idx}" ${nextIdx === null ? 'disabled' : ''} class="btn btn-sm">Next Topic →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== VIEW 4: PHRASEBOOK & VERBS RENDERER ====================
     function renderReferenceView() {
-      const tab = appState.ref.tab;
+      const tab = appState.ref.tab === 'verbs' ? 'verbs' : 'cards';
       const tabCards = document.getElementById('tab-ref-cards');
       const tabVerbs = document.getElementById('tab-ref-verbs');
-      const tabGrammar = document.getElementById('tab-ref-grammar');
       if (tabCards) { tabCards.classList.toggle('active', tab === 'cards'); tabCards.setAttribute('aria-selected', tab === 'cards' ? 'true' : 'false'); }
       if (tabVerbs) { tabVerbs.classList.toggle('active', tab === 'verbs'); tabVerbs.setAttribute('aria-selected', tab === 'verbs' ? 'true' : 'false'); }
-      if (tabGrammar) { tabGrammar.classList.toggle('active', tab === 'grammar'); tabGrammar.setAttribute('aria-selected', tab === 'grammar' ? 'true' : 'false'); }
 
       document.getElementById('ref-cards-panel')?.classList.toggle('hidden', tab !== 'cards');
       document.getElementById('ref-verbs-panel')?.classList.toggle('hidden', tab !== 'verbs');
-      document.getElementById('ref-grammar-panel')?.classList.toggle('hidden', tab !== 'grammar');
 
       if (tab === 'verbs') { renderVerbTables(); return; }
-      if (tab === 'grammar') { renderGrammarReference(); return; }
 
       document.querySelectorAll('[data-action="set-ref-filter"]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.filter === appState.ref.filter);
       });
 
-      const q = (appState.ref.query || '').trim().toLowerCase();
+      const rawQuery = appState.ref.query || '';
+      const clearBtn = document.getElementById('btn-clear-search');
+      if (clearBtn) clearBtn.classList.toggle('hidden', rawQuery.length === 0);
+
+      const q = rawQuery.trim().toLowerCase();
       const qBare = stripAccentsJs(q);
       const f = appState.ref.filter;
 
@@ -3956,7 +4262,10 @@
       if (listEl) {
         listEl.innerHTML = slice.length
           ? slice.map(renderAccordionItemHtml).join('')
-          : `<div class="card" style="text-align:center;color:var(--muted);">No matching phrases found. Try clearing your search or filter.</div>`;
+          : `<div class="card" style="text-align:center;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:0.65rem;">
+               <span>No matching phrases found.</span>
+               <button type="button" data-action="reset-ref-filters" class="btn btn-sm">Reset search &amp; filters</button>
+             </div>`;
       }
 
       const pagEl = document.getElementById('ref-pagination');
@@ -3971,57 +4280,24 @@
       }
     }
 
-    function renderGrammarReference() {
-      const strip = document.getElementById('grammar-topic-strip');
-      const slot = document.getElementById('grammar-sheet-slot');
-      if (!strip || !slot) return;
-
-      const idx = Math.min(GRAMMAR_CHEATSHEETS.length - 1, Math.max(0, appState.ref.grammarIdx || 0));
-      strip.innerHTML = GRAMMAR_CHEATSHEETS.map((s, i) => `
-        <button type="button" data-action="set-grammar-topic" data-idx="${i}" class="chip ${i === idx ? 'active' : ''}">
-          ${escapeHtml(s.label)}
-        </button>
-      `).join('');
-
-      const sheet = GRAMMAR_CHEATSHEETS[idx];
-      slot.innerHTML = `
-        <div class="grammar-sheet-card">
-          <div>
-            <span class="pill pill-cefr" style="margin-bottom:0.4rem;">${escapeHtml(sheet.badge)}</span>
-            <h2 class="serif" style="font-size:1.55rem;font-weight:500;">${escapeHtml(sheet.title)}</h2>
-            <p style="font-size:0.88rem;color:var(--muted);margin-top:0.25rem;">${escapeHtml(sheet.summary)}</p>
-          </div>
-          <div class="rule-grid">
-            ${sheet.rules.map(r => `
-              <div class="rule-item">
-                <div>
-                  <strong style="font-size:0.9rem;color:var(--ink);">${escapeHtml(r.title)}</strong>
-                  <p style="font-size:0.83rem;color:var(--ink-soft);margin-top:0.25rem;line-height:1.48;">${escapeHtml(r.body)}</p>
-                  <div style="font-size:0.8rem;font-weight:600;color:var(--primary);margin-top:0.4rem;">${escapeHtml(r.example)}</div>
-                </div>
-                <button type="button" data-action="speak" data-speak="${escapeAttr(r.speak)}" data-rate="0.92" class="audio-btn" style="width:36px;height:36px;" aria-label="Listen to ${escapeAttr(r.title)}">${SVG.speaker}</button>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-
     function renderVerbTables() {
       const strip = document.getElementById('verb-selector-strip');
       const card = document.getElementById('verb-table-card');
       if (!strip || !card) return;
 
+      const curVerbIdx = Math.min(CORE_VERBS.length - 1, Math.max(0, appState.ref.verbIdx || 0));
       strip.innerHTML = CORE_VERBS.map((v, idx) => `
-        <button type="button" data-action="select-verb" data-idx="${idx}" class="chip ${idx === appState.ref.verbIdx ? 'active' : ''}">
+        <button type="button" data-action="select-verb" data-idx="${idx}" class="chip ${idx === curVerbIdx ? 'active' : ''}">
           ${escapeHtml(v.infinitive)}
         </button>
       `).join('');
 
-      const verb = CORE_VERBS[appState.ref.verbIdx] || CORE_VERBS[0];
+      const verb = CORE_VERBS[curVerbIdx] || CORE_VERBS[0];
       const tenseNames = Object.keys(verb.tenses);
       const activeTense = tenseNames.includes(appState.ref.verbTense) ? appState.ref.verbTense : tenseNames[0];
       const forms = verb.tenses[activeTense] || [];
+      const prevV = curVerbIdx > 0 ? curVerbIdx - 1 : null;
+      const nextV = curVerbIdx < CORE_VERBS.length - 1 ? curVerbIdx + 1 : null;
 
       card.innerHTML = `
         <div style="display:flex;flex-direction:column;gap:0.85rem;">
@@ -4052,6 +4328,12 @@
           <div class="guide-box">
             <span class="label-caps">Spoken French &amp; Homophone Tip</span>
             <p>${escapeHtml(verb.homophoneTip)}</p>
+          </div>
+
+          <div class="pager-bar">
+            <button type="button" data-action="select-verb" data-idx="${prevV ?? 0}" ${prevV === null ? 'disabled' : ''} class="btn btn-sm">← Prev Verb</button>
+            <span style="font-size:0.8rem;font-weight:600;color:var(--muted);">${curVerbIdx + 1} / ${CORE_VERBS.length}</span>
+            <button type="button" data-action="select-verb" data-idx="${nextV ?? curVerbIdx}" ${nextV === null ? 'disabled' : ''} class="btn btn-sm">Next Verb →</button>
           </div>
         </div>
       `;
@@ -4232,6 +4514,7 @@
         kind: 'unit',
         title: `${cleanUnitTitle(unit?.name || 'French Lesson')}${titleSuffix}`,
         unitId,
+        chunkIdx: resolvedIdx,
         steps,
         replayFn: () => startUnitLesson(unitId, resolvedIdx)
       });
@@ -4348,12 +4631,14 @@
       appState.lesson = {
         ...cfg,
         index: 0,
+        maxIndex: 0,
         completedCount: 0,
         initialTotal: cfg.steps.length,
         gradedAttempts: 0,
         gradedCorrect: 0,
         combo: 0,
         xpEarned: 0,
+        xpAwarded: false,
         finished: false
       };
       document.body.classList.add('overlay-open');
@@ -4722,14 +5007,39 @@
 
     function previousLessonStep() {
       const L = appState.lesson;
-      if (!L || L.finished || L.index <= 0) return;
+      if (!L) return;
       const cur = currentLessonStep();
       if (cur) cur.isListening = false;
       clearTimeout(autoAudioTimer);
       clearTimeout(matchFlashTimer);
       stopActiveRecognition();
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      L.index--;
+      if (L.finished) {
+        if (!L.steps.length) return;
+        L.finished = false;
+        L.index = Math.max(0, L.steps.length - 1);
+      } else if (L.index > 0) {
+        L.index--;
+      } else {
+        return;
+      }
+      renderLesson();
+      document.getElementById('lesson-body-scroll')?.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToLessonStep(targetIdx) {
+      const L = appState.lesson;
+      if (!L) return;
+      const idx = Math.floor(Number(targetIdx));
+      if (!Number.isFinite(idx) || idx < 0 || idx > L.maxIndex || idx >= L.steps.length) return;
+      const cur = currentLessonStep();
+      if (cur) cur.isListening = false;
+      clearTimeout(autoAudioTimer);
+      clearTimeout(matchFlashTimer);
+      stopActiveRecognition();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      L.finished = false;
+      L.index = idx;
       renderLesson();
       document.getElementById('lesson-body-scroll')?.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -4746,22 +5056,25 @@
       L.completedCount++;
       if (L.index + 1 >= L.steps.length) {
         L.finished = true;
-        const hadEngagement = L.xpEarned > 0 || L.gradedAttempts > 0;
-        if (hadEngagement) {
-          const bonus = L.xpEarned > 0 ? 15 : 5;
-          L.xpEarned += bonus;
-          awardXp(L.xpEarned, true);
-        }
+        if (!L.xpAwarded) {
+          L.xpAwarded = true;
+          const hadEngagement = L.xpEarned > 0 || L.gradedAttempts > 0;
+          if (hadEngagement) {
+            const bonus = L.xpEarned > 0 ? 15 : 5;
+            L.xpEarned += bonus;
+            awardXp(L.xpEarned, true);
+          }
 
-        // Auto-advance active unit if current unit is now 100% mastered
-        if (L.unitId) {
-          const cards = getUnitCards(L.unitId);
-          if (cards.length && cards.every(c => c.status === 'mastered')) {
-            const all = getAllUnitEntries();
-            const idx = all.findIndex(u => u.id === L.unitId);
-            if (idx >= 0 && all[idx + 1]) {
-              appState.activeUnitId = all[idx + 1].id;
-              localStorage.setItem(STORAGE_KEYS.ACTIVE_UNIT, appState.activeUnitId);
+          // Auto-advance active unit if current unit is now 100% mastered
+          if (L.unitId) {
+            const cards = getUnitCards(L.unitId);
+            if (cards.length && cards.every(c => c.status === 'mastered')) {
+              const all = getAllUnitEntries();
+              const idx = all.findIndex(u => u.id === L.unitId);
+              if (idx >= 0 && all[idx + 1]) {
+                appState.activeUnitId = all[idx + 1].id;
+                localStorage.setItem(STORAGE_KEYS.ACTIVE_UNIT, appState.activeUnitId);
+              }
             }
           }
         }
@@ -4770,6 +5083,7 @@
       }
 
       L.index++;
+      L.maxIndex = Math.max(L.maxIndex || 0, L.index);
       renderLesson();
       document.getElementById('lesson-body-scroll')?.scrollTo({ top: 0, behavior: 'smooth' });
       triggerAutoAudioForCurrentStep();
@@ -4782,7 +5096,8 @@
       const stageEl = document.getElementById('lesson-stage-slot');
       const dockEl = document.getElementById('lesson-dock');
       const dockSlot = document.getElementById('lesson-dock-slot');
-      const fillEl = document.getElementById('lesson-progress-fill');
+      const railEl = document.getElementById('lesson-step-rail');
+      const switcherEl = document.getElementById('lesson-switcher-slot');
       const counterEl = document.getElementById('lesson-step-counter');
       const tipBtn = document.getElementById('btn-lesson-tip');
       const prevBtn = document.getElementById('btn-lesson-prev');
@@ -4790,8 +5105,36 @@
 
       if (!stageEl || !dockEl || !dockSlot) return;
 
+      const adj = L.kind === 'unit' && L.unitId
+        ? getAdjacentLessons(L.unitId, L.chunkIdx ?? 0)
+        : { current: null, prev: null, next: null };
+
+      if (switcherEl) {
+        if (L.kind === 'unit' && adj.current) {
+          const compactCtx = `U${adj.current.unitNumber} · ${adj.current.totalChunks > 1 ? `L${adj.current.chunkIdx + 1}/${adj.current.totalChunks}` : 'Lesson'}`;
+          switcherEl.innerHTML = `
+            <button type="button" id="btn-prev-lesson" data-action="start-unit-chunk" data-unit="${adj.prev ? escapeAttr(adj.prev.unitId) : ''}" data-chunk="${adj.prev ? adj.prev.chunkIdx : 0}" ${adj.prev ? '' : 'disabled'} class="lesson-switch-btn" title="${adj.prev ? escapeAttr('Return to ' + adj.prev.fullLabel) : 'First lesson'}">‹ Prev<span class="switch-suffix"> Lesson</span></button>
+            <span class="lesson-context-title" title="${escapeAttr(L.title)}"><span class="ctx-long">${escapeHtml(adj.current.shortLabel)}</span><span class="ctx-compact">${escapeHtml(compactCtx)}</span></span>
+            <button type="button" id="btn-next-lesson" data-action="start-unit-chunk" data-unit="${adj.next ? escapeAttr(adj.next.unitId) : ''}" data-chunk="${adj.next ? adj.next.chunkIdx : 0}" ${adj.next ? '' : 'disabled'} class="lesson-switch-btn" title="${adj.next ? escapeAttr('Go to ' + adj.next.fullLabel) : 'Last lesson'}">Next<span class="switch-suffix"> Lesson</span> ›</button>
+          `;
+        } else if (L.kind === 'flashcards' && L.unitId) {
+          const allU = getAllUnitEntries();
+          const uIdx = allU.findIndex(u => u.id === L.unitId);
+          const pU = uIdx > 0 ? allU[uIdx - 1] : null;
+          const nU = uIdx >= 0 && uIdx < allU.length - 1 ? allU[uIdx + 1] : null;
+          const uNum = escapeHtml(String(allU[uIdx]?.unitNumber || 1));
+          switcherEl.innerHTML = `
+            <button type="button" data-action="start-flashcards" data-unit="${pU ? escapeAttr(pU.id) : ''}" ${pU ? '' : 'disabled'} class="lesson-switch-btn">‹ Prev<span class="switch-suffix"> Unit</span></button>
+            <span class="lesson-context-title"><span class="ctx-long">U${uNum} Flashcards</span><span class="ctx-compact">U${uNum} Cards</span></span>
+            <button type="button" data-action="start-flashcards" data-unit="${nU ? escapeAttr(nU.id) : ''}" ${nU ? '' : 'disabled'} class="lesson-switch-btn">Next<span class="switch-suffix"> Unit</span> ›</button>
+          `;
+        } else {
+          switcherEl.innerHTML = `<span class="lesson-context-title" style="padding:0.2rem 0.65rem;">${escapeHtml(L.title || 'Practice Session')}</span>`;
+        }
+      }
+
       if (prevBtn) {
-        prevBtn.disabled = L.finished || L.index <= 0;
+        prevBtn.disabled = L.finished ? L.steps.length === 0 : L.index <= 0;
       }
 
       if (tipBtn) {
@@ -4804,8 +5147,17 @@
         comboEl.classList.toggle('hidden', !showCombo);
       }
 
-      const pct = L.finished ? 100 : Math.round((L.index / Math.max(1, L.steps.length)) * 100);
-      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (railEl) {
+        const maxIdx = Math.max(L.maxIndex || 0, L.index);
+        railEl.innerHTML = L.steps.map((_, sIdx) => {
+          const isCurrent = !L.finished && sIdx === L.index;
+          const isDone = L.finished || sIdx < L.index || (sIdx <= maxIdx && L.steps[sIdx]?.answered);
+          const canJump = sIdx <= maxIdx;
+          const cls = isCurrent ? 'is-current' : (isDone ? 'is-done' : '');
+          return `<button type="button" data-action="lesson-jump-step" data-step="${sIdx}" ${canJump ? '' : 'disabled'} class="step-seg ${cls}" title="Step ${sIdx + 1} of ${L.steps.length}" aria-label="Go to step ${sIdx + 1}"></button>`;
+        }).join('');
+      }
+
       if (counterEl) counterEl.textContent = L.finished ? 'Done' : `${L.index + 1}/${L.steps.length}`;
 
       // Celebration Screen
@@ -4817,6 +5169,13 @@
         const xpEarned = Math.max(0, Math.floor(Number(L.xpEarned) || 0));
         const goalPct = Math.min(100, Math.round((todayXp / dailyGoal) * 100));
         const headingText = xpEarned > 0 ? 'Bravo ! Lesson Complete' : 'Session Finished';
+
+        const prevLessonBtn = adj.prev
+          ? `<button type="button" data-action="start-unit-chunk" data-unit="${escapeAttr(adj.prev.unitId)}" data-chunk="${adj.prev.chunkIdx}" class="btn btn-sm">← ${escapeHtml(adj.prev.shortLabel)}</button>`
+          : '';
+        const reviewLastBtn = L.steps.length
+          ? `<button type="button" data-action="lesson-prev" class="btn btn-sm">← Review Steps</button>`
+          : '';
 
         stageEl.innerHTML = `
           <div class="celebrate-wrap">
@@ -4852,11 +5211,22 @@
                 <div class="progress-fill ${goalPct >= 100 ? 'progress-fill-success' : ''}" style="width:${goalPct}%;"></div>
               </div>
             </div>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem;">
+              ${prevLessonBtn}
+              ${reviewLastBtn}
+              <button type="button" data-action="replay-lesson" class="btn btn-sm">Practice Again</button>
+            </div>
           </div>
         `;
 
         dockEl.className = 'lesson-dock';
-        dockSlot.innerHTML = `
+        dockSlot.innerHTML = adj.next ? `
+          <div class="dock-actions" style="width:100%;">
+            <button type="button" data-action="close-lesson" class="btn">Back to Path</button>
+            <button type="button" data-action="start-unit-chunk" data-unit="${escapeAttr(adj.next.unitId)}" data-chunk="${adj.next.chunkIdx}" class="btn btn-primary" style="flex:1;max-width:280px;margin-left:auto;">Next: ${escapeHtml(adj.next.shortLabel)} →</button>
+          </div>
+        ` : `
           <div class="dock-actions" style="width:100%;">
             <button type="button" data-action="replay-lesson" class="btn" style="flex:1;">Practice Again</button>
             <button type="button" data-action="close-lesson" class="btn btn-primary" style="flex:1;">Continue</button>
@@ -5172,8 +5542,11 @@
       const fb = step.feedback;
       const canPrev = L.index > 0;
       const prevDockBtn = canPrev
-        ? `<button type="button" data-action="lesson-prev" class="btn btn-ghost" aria-label="Previous step">← Prev</button>`
-        : '';
+        ? `<button type="button" data-action="lesson-prev" class="btn btn-ghost" aria-label="Previous step">← Previous</button>`
+        : (adj.prev
+          ? `<button type="button" data-action="start-unit-chunk" data-unit="${escapeAttr(adj.prev.unitId)}" data-chunk="${adj.prev.chunkIdx}" class="btn btn-ghost" title="${escapeAttr('Return to ' + adj.prev.fullLabel)}">← Prev Lesson</button>`
+          : '');
+      const fwdStyle = prevDockBtn ? 'flex:1;max-width:280px;margin-left:auto;' : 'flex:1;';
       dockEl.className = 'lesson-dock' + (fb ? ` state-${fb.state}` : '');
 
       if (step.type === 'flashcard') {
@@ -5181,7 +5554,7 @@
           dockSlot.innerHTML = `
             <div class="dock-actions" style="width:100%;">
               ${prevDockBtn}
-              <button type="button" id="btn-lesson-primary" data-action="lesson-continue" class="btn btn-primary" style="flex:1;">Continue</button>
+              <button type="button" id="btn-lesson-primary" data-action="lesson-continue" class="btn btn-primary" style="${fwdStyle}">Continue</button>
             </div>
           `;
         } else {
@@ -5194,7 +5567,7 @@
           ` : `
             <div class="dock-actions" style="width:100%;">
               ${prevDockBtn}
-              <button type="button" data-action="flip-flashcard" class="btn btn-primary" style="flex:1;">Show Meaning</button>
+              <button type="button" data-action="flip-flashcard" class="btn btn-primary" style="${fwdStyle}">Show Meaning</button>
             </div>
           `;
         }
@@ -5202,14 +5575,14 @@
         dockSlot.innerHTML = `
           <div class="dock-actions" style="width:100%;">
             ${prevDockBtn}
-            <button type="button" id="btn-lesson-primary" data-action="lesson-check" class="btn btn-primary" style="flex:1;">Got the Rule — Start Practice</button>
+            <button type="button" id="btn-lesson-primary" data-action="lesson-check" class="btn btn-primary" style="${fwdStyle}">Got the Rule — Start Practice</button>
           </div>
         `;
       } else if (step.type === 'teach') {
         dockSlot.innerHTML = `
           <div class="dock-actions" style="width:100%;">
             ${prevDockBtn}
-            <button type="button" id="btn-lesson-primary" data-action="lesson-check" class="btn btn-primary" style="flex:1;">Got it, Continue</button>
+            <button type="button" id="btn-lesson-primary" data-action="lesson-check" class="btn btn-primary" style="${fwdStyle}">Got it, Continue</button>
           </div>
         `;
       } else if (step.answered && fb) {
@@ -5228,7 +5601,7 @@
           </div>
           <div class="dock-actions">
             ${prevDockBtn}
-            <button type="button" id="btn-lesson-primary" data-action="lesson-continue" class="btn ${btnCls}" style="flex:1;">${btnLbl}</button>
+            <button type="button" id="btn-lesson-primary" data-action="lesson-continue" class="btn ${btnCls}" style="${fwdStyle}">${btnLbl}</button>
           </div>
         `;
       } else if (step.type === 'match') {
@@ -5416,11 +5789,15 @@
     }
 
     function applyTheme(dark) {
-      document.documentElement.classList.toggle('dark', dark);
+      const root = document.documentElement;
+      root.classList.add('theme-switching');
+      root.classList.toggle('dark', dark);
       const meta = document.getElementById('meta-theme-color');
       if (meta) meta.setAttribute('content', dark ? '#0E141D' : '#F5F8FC');
       const btn = document.getElementById('btn-settings-theme');
       if (btn) btn.textContent = dark ? 'Switch to Light' : 'Switch to Dark';
+      void root.offsetHeight;
+      requestAnimationFrame(() => root.classList.remove('theme-switching'));
     }
 
     function initTheme() {
@@ -5436,40 +5813,56 @@
     }
 
     // ==================== ROUTER, HISTORY & RENDER ORCHESTRATOR ====================
+    const ROOT_VIEWS = new Set(['learn', 'review', 'grammar', 'reference']);
+
     function describeNavEntry(entry) {
-      if (!entry) return 'Path';
-      if (entry.view === 'learn') return 'Learn Path';
+      if (!entry) return 'All Units';
+      if (entry.view === 'learn') return 'All Units';
       if (entry.view === 'review') return 'Review';
+      if (entry.view === 'grammar') return 'Grammar Guide';
       if (entry.view === 'unit') {
         const u = getUnitById(entry.unitId);
         return u ? `Unit ${u.unitNumber || 1}` : 'Unit';
       }
       if (entry.view === 'reference') {
-        if (entry.refTab === 'grammar') return 'Grammar Guide';
-        if (entry.refTab === 'verbs') return 'Verb Tables';
-        return 'Reference';
+        return entry.refTab === 'verbs' ? 'Core Verbs' : 'Phrasebook';
       }
       return 'Previous';
     }
 
+    function buildRouteHash(view, unitId) {
+      if (view === 'unit' && unitId) return `#unit/${encodeURIComponent(unitId)}`;
+      if (view === 'learn') return '#learn';
+      return `#${view}`;
+    }
+
     function syncNavTabs() {
-      const activeTab = appState.view === 'unit'
-        ? 'learn'
-        : (appState.view === 'reference' && appState.ref.tab === 'grammar' ? 'grammar' : appState.view);
+      const activeTab = appState.view === 'unit' ? 'learn' : appState.view;
       ['learn', 'review', 'grammar', 'reference'].forEach(t => {
-        document.getElementById(`rail-nav-${t}`)?.classList.toggle('active', t === activeTab);
-        document.getElementById(`mnav-${t}`)?.classList.toggle('active', t === activeTab);
+        const isCurrent = t === activeTab;
+        const railBtn = document.getElementById(`rail-nav-${t}`);
+        const mobBtn = document.getElementById(`mnav-${t}`);
+        if (railBtn) {
+          railBtn.classList.toggle('active', isCurrent);
+          if (isCurrent) railBtn.setAttribute('aria-current', 'page');
+          else railBtn.removeAttribute('aria-current');
+        }
+        if (mobBtn) {
+          mobBtn.classList.toggle('active', isCurrent);
+          if (isCurrent) mobBtn.setAttribute('aria-current', 'page');
+          else mobBtn.removeAttribute('aria-current');
+        }
       });
     }
 
     function renderBackButtons() {
       const prev = appState.navHistory.length ? appState.navHistory[appState.navHistory.length - 1] : null;
-      const backLabel = prev ? `Back to ${describeNavEntry(prev)}` : 'Back to Path';
+      const isDrillDown = appState.view === 'unit' || Boolean(prev);
+      const backLabel = prev ? `Back to ${describeNavEntry(prev)}` : 'All Units';
 
       const mobBack = document.getElementById('btn-mobile-back');
       if (mobBack) {
-        const showMobBack = appState.view === 'unit' || appState.navHistory.length > 0;
-        mobBack.classList.toggle('hidden', !showMobBack);
+        mobBack.classList.toggle('hidden', !isDrillDown);
         mobBack.setAttribute('aria-label', backLabel);
         mobBack.title = backLabel;
       }
@@ -5484,7 +5877,7 @@
         </button>
       ` : '';
 
-      ['review-back-slot', 'reference-back-slot'].forEach(slotId => {
+      ['review-back-slot', 'grammar-back-slot', 'reference-back-slot'].forEach(slotId => {
         const el = document.getElementById(slotId);
         if (!el) return;
         el.innerHTML = backPillHtml;
@@ -5493,39 +5886,40 @@
     }
 
     function navigate(view, opts = {}) {
-      let targetView = view;
-      let targetRefTab = opts.refTab || null;
-
-      if (view === 'grammar') {
-        targetView = 'reference';
-        targetRefTab = 'grammar';
-      } else if (view === 'reference' && !targetRefTab && appState.ref.tab === 'grammar') {
-        targetRefTab = 'cards';
-      }
-
+      const validViews = ['learn', 'unit', 'review', 'grammar', 'reference'];
+      const targetView = validViews.includes(view) ? view : 'learn';
+      const targetRefTab = opts.refTab || null;
       const targetUnitId = opts.unitId || appState.selectedUnitId;
-      const nextRefTab = targetRefTab || appState.ref.tab;
+      const nextRefTab = targetRefTab || (appState.ref.tab === 'verbs' ? 'verbs' : 'cards');
+
       const isSame = appState.view === targetView
         && (targetView !== 'unit' || appState.selectedUnitId === targetUnitId)
         && (targetView !== 'reference' || appState.ref.tab === nextRefTab);
 
-      if (!opts.fromBack && !isSame) {
-        appState.navHistory.push({
-          view: appState.view,
-          unitId: appState.selectedUnitId,
-          refTab: appState.ref.tab
-        });
-        if (appState.navHistory.length > 30) appState.navHistory.shift();
+      if (!opts.fromBack && !opts.fromHash && !isSame) {
+        if (ROOT_VIEWS.has(targetView) && !opts.keepContext) {
+          // Switching between peer top-level tabs resets drill-down stack cleanly (UX standard)
+          appState.navHistory = [];
+        } else {
+          appState.navHistory.push({
+            view: appState.view,
+            unitId: appState.selectedUnitId,
+            refTab: appState.ref.tab
+          });
+          if (appState.navHistory.length > 30) appState.navHistory.shift();
+        }
         try {
-          window.history.pushState({ clarte: true, view: targetView, unitId: targetUnitId, refTab: nextRefTab }, '');
+          const hash = buildRouteHash(targetView, targetUnitId);
+          window.history.pushState({ clarte: true, view: targetView, unitId: targetUnitId, refTab: nextRefTab }, '', hash);
         } catch (_) {}
       }
 
       appState.view = targetView;
       if (opts.unitId) appState.selectedUnitId = opts.unitId;
       if (targetRefTab) appState.ref.tab = targetRefTab;
+      else if (appState.ref.tab !== 'verbs') appState.ref.tab = 'cards';
 
-      ['learn', 'unit', 'review', 'reference'].forEach(v => {
+      validViews.forEach(v => {
         document.getElementById(`view-${v}`)?.classList.toggle('hidden', v !== targetView);
       });
 
@@ -5538,19 +5932,48 @@
     function goBack() {
       const prev = appState.navHistory.pop();
       if (prev) {
+        try {
+          window.history.replaceState({ clarte: true, view: prev.view, unitId: prev.unitId }, '', buildRouteHash(prev.view, prev.unitId));
+        } catch (_) {}
         navigate(prev.view, { unitId: prev.unitId, refTab: prev.refTab, fromBack: true });
       } else {
+        try {
+          window.history.replaceState({ clarte: true, view: 'learn' }, '', '#learn');
+        } catch (_) {}
         navigate('learn', { fromBack: true });
       }
     }
 
-    window.addEventListener('popstate', () => {
+    function applyRouteFromHash() {
+      const raw = (window.location.hash || '').replace(/^#/, '').trim();
+      if (!raw) return false;
+      if (raw.startsWith('unit/')) {
+        const uId = decodeURIComponent(raw.slice(5));
+        if (uId && getAllUnitEntries().some(u => u.id === uId)) {
+          navigate('unit', { unitId: uId, fromHash: true });
+          return true;
+        }
+      }
+      if (['learn', 'review', 'grammar', 'reference'].includes(raw)) {
+        navigate(raw, { fromHash: true });
+        return true;
+      }
+      return false;
+    }
+
+    window.addEventListener('popstate', (e) => {
       const guidebookOpen = !document.getElementById('guidebook-modal')?.classList.contains('hidden');
       const settingsOpen = !document.getElementById('settings-modal')?.classList.contains('hidden');
       if (guidebookOpen) { closeModal('guidebook-modal'); return; }
       if (settingsOpen) { closeModal('settings-modal'); return; }
       if (appState.lesson) { closeLesson(); return; }
-      if (appState.navHistory.length > 0 || appState.view !== 'learn') {
+      if (e.state && e.state.clarte && e.state.view) {
+        if (ROOT_VIEWS.has(e.state.view)) appState.navHistory = [];
+        else if (appState.navHistory.length) appState.navHistory.pop();
+        navigate(e.state.view, { unitId: e.state.unitId, refTab: e.state.refTab, fromHash: true });
+        return;
+      }
+      if (!applyRouteFromHash() && (appState.navHistory.length > 0 || appState.view !== 'learn')) {
         goBack();
       }
     });
@@ -5563,6 +5986,7 @@
       if (appState.view === 'learn') renderLearnView();
       else if (appState.view === 'unit') renderUnitDetailView();
       else if (appState.view === 'review') renderReviewView();
+      else if (appState.view === 'grammar') renderGrammarView();
       else if (appState.view === 'reference') renderReferenceView();
     }
 
@@ -5602,9 +6026,26 @@
         return;
       }
 
-      // Reference actions
-      if (action === 'set-ref-tab') { appState.ref.tab = el.dataset.tab || 'cards'; syncNavTabs(); renderReferenceView(); return; }
+      // Reference & Grammar actions
+      if (action === 'set-ref-tab') { appState.ref.tab = el.dataset.tab || 'cards'; renderReferenceView(); return; }
       if (action === 'set-ref-filter') { appState.ref.filter = el.dataset.filter || 'all'; appState.ref.page = 1; renderReferenceView(); return; }
+      if (action === 'clear-ref-search') {
+        appState.ref.query = '';
+        appState.ref.page = 1;
+        const sInp = document.getElementById('ref-search-input');
+        if (sInp) { sInp.value = ''; sInp.focus(); }
+        renderReferenceView();
+        return;
+      }
+      if (action === 'reset-ref-filters') {
+        appState.ref.query = '';
+        appState.ref.filter = 'all';
+        appState.ref.page = 1;
+        const sInp = document.getElementById('ref-search-input');
+        if (sInp) sInp.value = '';
+        renderReferenceView();
+        return;
+      }
       if (action === 'ref-page') {
         const delta = Number(el.dataset.delta || 0);
         appState.ref.page = Math.min(appState.ref.totalPages, Math.max(1, appState.ref.page + delta));
@@ -5614,7 +6055,12 @@
       }
       if (action === 'select-verb') { appState.ref.verbIdx = Number(el.dataset.idx || 0); renderVerbTables(); return; }
       if (action === 'select-tense') { appState.ref.verbTense = el.dataset.tense || 'Présent'; renderVerbTables(); return; }
-      if (action === 'set-grammar-topic') { appState.ref.grammarIdx = Number(el.dataset.idx || 0); renderGrammarReference(); return; }
+      if (action === 'set-grammar-topic') {
+        appState.ref.grammarIdx = Number(el.dataset.idx || 0);
+        renderGrammarView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
 
       // Settings & Backup actions
       if (action === 'export-progress') { exportProgressBackup(); return; }
@@ -5626,6 +6072,7 @@
       // Lesson Runner actions
       if (action === 'close-lesson') { closeLesson(); return; }
       if (action === 'lesson-prev') { previousLessonStep(); return; }
+      if (action === 'lesson-jump-step') { jumpToLessonStep(el.dataset.step); return; }
       if (action === 'open-lesson-tip') { if (appState.lesson?.unitId) openGuidebookModal(appState.lesson.unitId); return; }
       if (action === 'replay-lesson') { if (appState.lesson?.replayFn) appState.lesson.replayFn(); return; }
       if (action === 'lesson-check') { checkCurrentStep(); return; }
@@ -5784,7 +6231,9 @@
       const id = e.target?.id;
       if (id === 'input-import-progress') importProgressBackup(e);
       else if (id === 'input-load-pack') loadLocalPackFiles(e);
-      else if (id === 'select-daily-goal') {
+      else if (id === 'select-unit-jump') {
+        if (e.target.value) navigate('unit', { unitId: e.target.value });
+      } else if (id === 'select-daily-goal') {
         appState.stats.dailyGoal = Number(e.target.value) || 50;
         saveLearnerStats();
         renderGlobalStats();
@@ -5830,11 +6279,18 @@
       }
 
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      if (!step) return;
 
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
         previousLessonStep();
+        return;
+      }
+
+      if (!step) return;
+
+      if (e.key === 'ArrowRight' && (step.answered || appState.lesson.index < (appState.lesson.maxIndex || 0))) {
+        e.preventDefault();
+        advanceLessonStep();
         return;
       }
 
@@ -5870,7 +6326,9 @@
       }
 
       await initStorageAndPacks();
-      renderAll();
+      if (!applyRouteFromHash()) {
+        renderAll();
+      }
     });
   </script>
 </body>
