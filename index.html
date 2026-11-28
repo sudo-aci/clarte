@@ -12,9 +12,8 @@
   <meta name="apple-mobile-web-app-title" content="Clarté">
   <meta name="theme-color" content="#FAF8F5" id="meta-theme-color">
 
-  <!-- Dynamic Favicon & Apple Touch Icon -->
+  <!-- Dynamic Favicon -->
   <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23235784'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23FAF8F5' text-anchor='middle'%3E%C3%89%3C/text%3E%3C/svg%3E">
-  <link id="apple-touch-icon" rel="apple-touch-icon" href="">
 
   <!-- Typography: Inter + Newsreader + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1830,10 +1829,10 @@
       <section id="view-learn" class="container">
         <div id="learn-hero-slot"></div>
         <div class="chip-scroll" id="learn-stage-chips" role="tablist" aria-label="Filter by CEFR stage">
-          <button type="button" data-action="set-stage-filter" data-stage="All" class="chip active">All Stages</button>
-          <button type="button" data-action="set-stage-filter" data-stage="A0" class="chip">A0 Foundations</button>
-          <button type="button" data-action="set-stage-filter" data-stage="A1" class="chip">A1 Everyday</button>
-          <button type="button" data-action="set-stage-filter" data-stage="A2" class="chip">A2 Fluency</button>
+          <button type="button" role="tab" aria-selected="true" data-action="set-stage-filter" data-stage="All" class="chip active">All Stages</button>
+          <button type="button" role="tab" aria-selected="false" data-action="set-stage-filter" data-stage="A0" class="chip">A0 Foundations</button>
+          <button type="button" role="tab" aria-selected="false" data-action="set-stage-filter" data-stage="A1" class="chip">A1 Everyday</button>
+          <button type="button" role="tab" aria-selected="false" data-action="set-stage-filter" data-stage="A2" class="chip">A2 Fluency</button>
         </div>
         <div id="learn-path-slot"></div>
       </section>
@@ -1918,8 +1917,8 @@
         </div>
 
         <div class="seg-tabs" style="margin-bottom:1.1rem;" role="tablist">
-          <button type="button" id="tab-ref-cards" data-action="set-ref-tab" data-tab="cards" class="seg-tab active">Vocabulary &amp; Phrases</button>
-          <button type="button" id="tab-ref-verbs" data-action="set-ref-tab" data-tab="verbs" class="seg-tab">Core Verbs (12)</button>
+          <button type="button" role="tab" aria-selected="true" id="tab-ref-cards" data-action="set-ref-tab" data-tab="cards" class="seg-tab active">Vocabulary &amp; Phrases</button>
+          <button type="button" role="tab" aria-selected="false" id="tab-ref-verbs" data-action="set-ref-tab" data-tab="verbs" class="seg-tab">Core Verbs (12)</button>
         </div>
 
         <div id="ref-cards-panel">
@@ -2435,7 +2434,7 @@
 
     function speakFrench(text, rate = 1.0, silentFail = false) {
       const cleaned = toSpeakableFrench(text);
-      if (!cleaned || !('speechSynthesis' in window)) {
+      if (!cleaned || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
         if (!silentFail) showToast('Audio playback is unavailable in this browser.');
         return;
       }
@@ -2491,6 +2490,12 @@
       const m = String(d.getMonth() + 1).padStart(2, '0');
       const day = String(d.getDate()).padStart(2, '0');
       return `${y}-${m}-${day}`;
+    }
+
+    function yesterdayDateKey() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return localDateKey(d);
     }
 
     function normalizeCardItem(entry, fallbackPackId, idx) {
@@ -2554,26 +2559,44 @@
     }
 
     // ==================== LEARNER STATS (STREAK & DAILY XP) ====================
-    function loadLearnerStats() {
+    function sanitizeStats(raw, fallbackGoal = 50) {
       const today = localDateKey();
-      const defaults = { streakDays: 0, lastActiveDate: null, todayDate: today, todayXp: 0, totalXp: 0, dailyGoal: 50, lessonsCompleted: 0 };
+      const yesterday = yesterdayDateKey();
+      const dateRe = /^\d{4}-\d{2}-\d{2}$/;
+      const toNonNegInt = (val) => {
+        const n = Number(val);
+        return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+      };
+      const goalVal = Number(raw?.dailyGoal);
+      const dailyGoal = [30, 50, 100].includes(goalVal) ? goalVal : ([30, 50, 100].includes(fallbackGoal) ? fallbackGoal : 50);
+
+      const rawTodayDate = typeof raw?.todayDate === 'string' && dateRe.test(raw.todayDate) ? raw.todayDate : today;
+      const rawLastActive = typeof raw?.lastActiveDate === 'string' && dateRe.test(raw.lastActiveDate) ? raw.lastActiveDate : null;
+
+      let todayXp = rawTodayDate === today ? toNonNegInt(raw?.todayXp) : 0;
+      let streakDays = toNonNegInt(raw?.streakDays);
+      if (!rawLastActive || (rawLastActive !== today && rawLastActive !== yesterday)) {
+        streakDays = 0;
+      }
+
+      return {
+        streakDays,
+        lastActiveDate: rawLastActive,
+        todayDate: today,
+        todayXp,
+        totalXp: toNonNegInt(raw?.totalXp),
+        dailyGoal,
+        lessonsCompleted: toNonNegInt(raw?.lessonsCompleted)
+      };
+    }
+
+    function loadLearnerStats() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.STATS);
-        if (!raw) return defaults;
-        const parsed = { ...defaults, ...JSON.parse(raw) };
-        if (parsed.todayDate !== today) {
-          parsed.todayDate = today;
-          parsed.todayXp = 0;
-        }
-        if (parsed.lastActiveDate) {
-          const yesterday = localDateKey(new Date(Date.now() - 86400000));
-          if (parsed.lastActiveDate !== today && parsed.lastActiveDate !== yesterday) {
-            parsed.streakDays = 0;
-          }
-        }
-        return parsed;
+        if (!raw) return sanitizeStats(null);
+        return sanitizeStats(JSON.parse(raw));
       } catch (_) {
-        return defaults;
+        return sanitizeStats(null);
       }
     }
 
@@ -2584,16 +2607,18 @@
     }
 
     function awardXp(amount) {
+      const gain = Math.max(0, Math.floor(Number(amount) || 0));
+      if (gain <= 0) return;
       const today = localDateKey();
       const st = appState.stats;
       if (st.todayDate !== today) {
         st.todayDate = today;
         st.todayXp = 0;
       }
-      st.todayXp += amount;
-      st.totalXp += amount;
+      st.todayXp += gain;
+      st.totalXp += gain;
       if (st.lastActiveDate !== today) {
-        const yesterday = localDateKey(new Date(Date.now() - 86400000));
+        const yesterday = yesterdayDateKey();
         st.streakDays = st.lastActiveDate === yesterday ? (st.streakDays + 1) : 1;
         st.lastActiveDate = today;
       }
@@ -2813,13 +2838,23 @@
       const streak = Math.max(0, (prev.streak || 0) + streakDelta);
       const now = Date.now();
       const hours = newStatus === 'mastered' ? 168 : (newStatus === 'practicing' ? 24 : 0);
-      await ClarteDB.putOne('progress', {
+      const record = {
         id: itemId,
         status: newStatus,
         streak,
         updatedAt: new Date(now).toISOString(),
         nextDueAt: hours ? now + hours * 3600 * 1000 : 0
-      });
+      };
+      // Apply synchronously in memory so end-of-lesson unit mastery checks never race with IndexedDB
+      appState.progressMap.set(itemId, record);
+      const liveItem = appState.itemsById.get(itemId);
+      if (liveItem) {
+        liveItem.status = record.status;
+        liveItem.streak = record.streak;
+        liveItem.nextDueAt = record.nextDueAt;
+      }
+      renderGlobalStats();
+      await ClarteDB.putOne('progress', record);
       await hydrateStateFromDB();
     }
 
@@ -3026,7 +3061,7 @@
         heroSlot.innerHTML = `
           <div class="hero-continue">
             <div>
-              <div class="hero-eyebrow">Stage ${escapeHtml(rec.cefr)} · Unit ${rec.unitNumber || 1}</div>
+              <div class="hero-eyebrow">Stage ${escapeHtml(rec.cefr)} · Unit ${escapeHtml(String(rec.unitNumber || 1))}</div>
               <h1 class="hero-title">${escapeHtml(cleanUnitTitle(rec.name))}</h1>
               <p class="hero-desc">${escapeHtml(rec.description)}</p>
             </div>
@@ -3043,7 +3078,9 @@
       }
 
       document.querySelectorAll('[data-action="set-stage-filter"]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.stage === appState.stageFilter);
+        const isActive = btn.dataset.stage === appState.stageFilter;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
 
       const entries = getAllUnitEntries();
@@ -3217,8 +3254,10 @@
     // ==================== VIEW 3: REFERENCE RENDERER ====================
     function renderReferenceView() {
       const isVerbs = appState.ref.tab === 'verbs';
-      document.getElementById('tab-ref-cards')?.classList.toggle('active', !isVerbs);
-      document.getElementById('tab-ref-verbs')?.classList.toggle('active', isVerbs);
+      const tabCards = document.getElementById('tab-ref-cards');
+      const tabVerbs = document.getElementById('tab-ref-verbs');
+      if (tabCards) { tabCards.classList.toggle('active', !isVerbs); tabCards.setAttribute('aria-selected', !isVerbs ? 'true' : 'false'); }
+      if (tabVerbs) { tabVerbs.classList.toggle('active', isVerbs); tabVerbs.setAttribute('aria-selected', isVerbs ? 'true' : 'false'); }
       document.getElementById('ref-cards-panel')?.classList.toggle('hidden', isVerbs);
       document.getElementById('ref-verbs-panel')?.classList.toggle('hidden', !isVerbs);
 
@@ -3432,11 +3471,19 @@
       });
     }
 
+    let autoAudioTimer = null;
+
     function startFocusedDrill(mode) {
       const scope = appState.reviewScope;
       let pool = [];
       if (scope === 'unit') pool = getUnitCards(appState.activeUnitId);
-      else if (scope === 'due') pool = appState.items.filter(i => i.status !== 'mastered');
+      else if (scope === 'due') {
+        pool = getDueItems();
+        if (!pool.length) {
+          showToast('No due cards right now — practicing your active unit.');
+          pool = getUnitCards(appState.activeUnitId);
+        }
+      }
       else if (['A0', 'A1', 'A2'].includes(scope)) pool = appState.items.filter(i => i.cefr === scope);
       else pool = appState.items.slice();
 
@@ -3458,6 +3505,7 @@
     }
 
     function openLessonSession(cfg) {
+      clearTimeout(autoAudioTimer);
       appState.lesson = {
         ...cfg,
         index: 0,
@@ -3475,6 +3523,7 @@
     }
 
     function closeLesson() {
+      clearTimeout(autoAudioTimer);
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       appState.lesson = null;
       document.body.classList.remove('overlay-open');
@@ -3489,10 +3538,16 @@
     }
 
     function triggerAutoAudioForCurrentStep() {
+      clearTimeout(autoAudioTimer);
       const step = currentLessonStep();
       if (!step) return;
       if (step.type === 'ear' || step.type === 'teach') {
-        setTimeout(() => speakFrench(step.item.speechText, 1.0, true), 180);
+        const expectedStep = step;
+        autoAudioTimer = setTimeout(() => {
+          if (currentLessonStep() === expectedStep) {
+            speakFrench(expectedStep.item.speechText, 1.0, true);
+          }
+        }, 180);
       }
     }
 
@@ -3624,30 +3679,35 @@
     async function handleFlashcardGrade(known) {
       const L = appState.lesson;
       const step = currentLessonStep();
-      if (!L || !step) return;
+      if (!L || !step || step.answered) return;
+      step.answered = true;
       L.gradedAttempts++;
       if (known) {
         L.gradedCorrect++;
         L.xpEarned += 5;
-        await recordExerciseOutcome(step.item.id, true);
-      } else {
-        await recordExerciseOutcome(step.item.id, false);
-        if (!step.isRetry) L.steps.push(createStep('flashcard', step.item, { isRetry: true }));
+      } else if (!step.isRetry) {
+        L.steps.push(createStep('flashcard', step.item, { isRetry: true }));
       }
+      const savePromise = recordExerciseOutcome(step.item.id, known);
       advanceLessonStep();
+      await savePromise;
     }
 
     function advanceLessonStep() {
       const L = appState.lesson;
-      if (!L) return;
+      if (!L || L.finished) return;
+      clearTimeout(autoAudioTimer);
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       L.completedCount++;
       if (L.index + 1 >= L.steps.length) {
         L.finished = true;
-        const bonus = L.xpEarned > 0 ? 15 : 10;
-        L.xpEarned += bonus;
-        appState.stats.lessonsCompleted = (appState.stats.lessonsCompleted || 0) + 1;
-        awardXp(L.xpEarned);
+        const hadEngagement = L.xpEarned > 0 || L.gradedAttempts > 0;
+        if (hadEngagement) {
+          const bonus = L.xpEarned > 0 ? 15 : 5;
+          L.xpEarned += bonus;
+          appState.stats.lessonsCompleted = (appState.stats.lessonsCompleted || 0) + 1;
+          awardXp(L.xpEarned);
+        }
 
         // Auto-advance active unit if current unit is now 100% mastered
         if (L.unitId) {
@@ -3694,9 +3754,13 @@
 
       // Celebration Screen
       if (L.finished) {
-        const acc = L.gradedAttempts ? Math.round((L.gradedCorrect / L.gradedAttempts) * 100) : 100;
-        const { todayXp, dailyGoal, streakDays } = appState.stats;
-        const goalPct = Math.min(100, Math.round((todayXp / Math.max(1, dailyGoal)) * 100));
+        const accLabel = L.gradedAttempts ? `${Math.round((L.gradedCorrect / L.gradedAttempts) * 100)}%` : '—';
+        const todayXp = Math.max(0, Math.floor(Number(appState.stats.todayXp) || 0));
+        const dailyGoal = Math.max(1, Math.floor(Number(appState.stats.dailyGoal) || 50));
+        const streakDays = Math.max(0, Math.floor(Number(appState.stats.streakDays) || 0));
+        const xpEarned = Math.max(0, Math.floor(Number(L.xpEarned) || 0));
+        const goalPct = Math.min(100, Math.round((todayXp / dailyGoal) * 100));
+        const headingText = xpEarned > 0 ? 'Bravo ! Lesson Complete' : 'Session Finished';
 
         stageEl.innerHTML = `
           <div class="celebrate-wrap">
@@ -3704,21 +3768,21 @@
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
             </div>
             <div>
-              <h1 class="serif" style="font-size:2rem;font-weight:500;">Bravo ! Lesson Complete</h1>
+              <h1 class="serif" style="font-size:2rem;font-weight:500;">${escapeHtml(headingText)}</h1>
               <p style="color:var(--muted);margin-top:0.25rem;">${escapeHtml(L.title)}</p>
             </div>
 
             <div class="celebrate-stats">
               <div class="celebrate-stat">
-                <div class="celebrate-val" style="color:var(--primary);">+${L.xpEarned}</div>
+                <div class="celebrate-val" style="color:var(--primary);">+${escapeHtml(String(xpEarned))}</div>
                 <div class="celebrate-lbl">XP Earned</div>
               </div>
               <div class="celebrate-stat">
-                <div class="celebrate-val" style="color:var(--success);">${acc}%</div>
+                <div class="celebrate-val" style="color:var(--success);">${escapeHtml(accLabel)}</div>
                 <div class="celebrate-lbl">Accuracy</div>
               </div>
               <div class="celebrate-stat">
-                <div class="celebrate-val" style="color:var(--accent);">${streakDays}d</div>
+                <div class="celebrate-val" style="color:var(--accent);">${escapeHtml(String(streakDays))}d</div>
                 <div class="celebrate-lbl">Streak</div>
               </div>
             </div>
@@ -3726,7 +3790,7 @@
             <div class="card" style="width:100%;text-align:left;">
               <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;margin-bottom:0.45rem;">
                 <span>Daily Goal</span>
-                <span style="color:var(--primary);">${todayXp} / ${dailyGoal} XP</span>
+                <span style="color:var(--primary);">${escapeHtml(String(todayXp))} / ${escapeHtml(String(dailyGoal))} XP</span>
               </div>
               <div class="progress-track">
                 <div class="progress-fill ${goalPct >= 100 ? 'progress-fill-success' : ''}" style="width:${goalPct}%;"></div>
@@ -3787,7 +3851,7 @@
                           <div><strong style="font-size:0.78rem;color:var(--muted);">${escapeHtml(l.speaker)}:</strong> ${escapeHtml(l.fr)}</div>
                           <div style="font-size:0.8rem;color:var(--muted);">${escapeHtml(l.en)}</div>
                         </div>
-                        <button type="button" data-action="speak" data-speak="${escapeAttr(l.fr)}" data-rate="1" class="audio-btn" style="width:32px;height:32px;">${SVG.speaker}</button>
+                        <button type="button" data-action="speak" data-speak="${escapeAttr(l.fr)}" data-rate="1" class="audio-btn" style="width:32px;height:32px;" aria-label="Play dialogue line">${SVG.speaker}</button>
                       </div>
                     `).join('')}
                   </div>
@@ -4097,7 +4161,7 @@
         const valid = rows.filter(r => r && r.id && ['new', 'practicing', 'mastered'].includes(r.status));
         await ClarteDB.putMany('progress', valid);
         if (parsed.stats && typeof parsed.stats === 'object') {
-          appState.stats = { ...appState.stats, ...parsed.stats };
+          appState.stats = sanitizeStats(parsed.stats, appState.stats.dailyGoal);
           saveLearnerStats();
         }
         await hydrateStateFromDB();
@@ -4112,7 +4176,7 @@
     async function resetAllProgress() {
       if (!window.confirm('Reset all learning progress, XP, and streak? Your curriculum units will remain installed.')) return;
       await ClarteDB.clearStore('progress');
-      appState.stats = { streakDays: 0, lastActiveDate: null, todayDate: localDateKey(), todayXp: 0, totalXp: 0, dailyGoal: appState.stats.dailyGoal || 50, lessonsCompleted: 0 };
+      appState.stats = sanitizeStats(null, appState.stats.dailyGoal);
       saveLearnerStats();
       await hydrateStateFromDB();
       renderAll();
@@ -4162,6 +4226,7 @@
 
     function renderAll() {
       renderGlobalStats();
+      renderSettingsPacks();
       if (appState.view === 'learn') renderLearnView();
       else if (appState.view === 'unit') renderUnitDetailView();
       else if (appState.view === 'review') renderReviewView();
@@ -4298,6 +4363,8 @@
           step.feedback = null;
           inp.focus();
           inp.selectionStart = inp.selectionEnd = start + ch.length;
+          const blank = document.querySelector('.cloze-blank');
+          if (blank) blank.textContent = step.typedValue || '_____';
           const btn = document.getElementById('btn-lesson-primary');
           if (btn) btn.disabled = !canSubmitCurrentStep(step);
         }
@@ -4342,17 +4409,24 @@
     document.addEventListener('keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
+      const guidebookOpen = !document.getElementById('guidebook-modal')?.classList.contains('hidden');
+      const settingsOpen = !document.getElementById('settings-modal')?.classList.contains('hidden');
+
       if (e.key === 'Escape') {
-        if (!document.getElementById('guidebook-modal')?.classList.contains('hidden')) { closeModal('guidebook-modal'); return; }
-        if (!document.getElementById('settings-modal')?.classList.contains('hidden')) { closeModal('settings-modal'); return; }
+        if (guidebookOpen) { closeModal('guidebook-modal'); return; }
+        if (settingsOpen) { closeModal('settings-modal'); return; }
         return;
       }
 
+      if (guidebookOpen || settingsOpen) return;
       if (!appState.lesson) return;
+
       const step = currentLessonStep();
       const tag = (e.target?.tagName || '').toUpperCase();
 
       if (e.key === 'Enter') {
+        // Respect native activation of focused buttons, links, and form controls other than the lesson answer input
+        if (tag === 'BUTTON' || tag === 'A' || tag === 'SELECT' || tag === 'SUMMARY') return;
         if (appState.lesson.finished) { e.preventDefault(); closeLesson(); return; }
         if (!step) return;
         e.preventDefault();
