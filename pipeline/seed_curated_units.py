@@ -53,7 +53,7 @@ def build_curated_units(repo_root: Path | None = None) -> dict:
             category=unit_meta["category"],
             cefr=unit_meta["cefr"],
             unit_number=unit_meta["unitNumber"],
-            version="1.0.0",
+            version="1.1.0",
             source="Clarté Curated Curriculum",
             items=normalized,
         )

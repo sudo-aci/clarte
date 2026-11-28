@@ -6,7 +6,7 @@
     "description": "Modal verbs vouloir, pouvoir, devoir, and faire, polite requests, and partitive articles (du, de la, pas de).",
     "category": "Social",
     "cefr": "A1",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "source": "Clarté Curated Curriculum",
     "unitNumber": 6
   },
@@ -472,6 +472,280 @@
         "Regularized '*faisez / *faisent' do not exist.",
         "Wrong person and wrong second verb.",
         "Mismatched tenses and verbs."
+      ],
+      "packId": "u06-a1-modals-food"
+    },
+    {
+      "id": "u06-07",
+      "unitId": "u06-a1-modals-food",
+      "cefr": "A1",
+      "kind": "phrase",
+      "category": "Social",
+      "french": "Je suis végétarien(ne) · Je suis allergique aux noix.",
+      "english": "I'm vegetarian · I'm allergic to nuts.",
+      "ipa": "/ʒə sɥi ve.ʒe.ta.ʁjɛ̃ ʒə sɥi.z‿a.lɛʁ.ʒik o nwa/",
+      "speechText": "Je suis végétarien. Est-ce qu'il y a un plat sans viande ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Masculine 'végétarien' ends in nasal /jɛ̃/; feminine 'végétarienne' pronounces the /n/ (/ve.ʒe.ta.ʁjɛn/).",
+      "grammarNote": "Use 'sans + noun' (with NO article!) for dietary requests: 'sans viande' (meat-free), 'sans gluten', 'sans lactose'. For allergies: 'Je suis allergique à / au / aux…'.",
+      "pitfall": "Never put an article after 'sans': say 'sans viande' and 'sans sucre', NOT '*sans de la viande'.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "French Bistro",
+          "lines": [
+            {
+              "speaker": "Maya",
+              "fr": "Excusez-moi, je suis végétarienne. Vous avez un plat sans viande ?",
+              "en": "Excuse me, I'm vegetarian. Do you have a dish without meat?"
+            },
+            {
+              "speaker": "Serveur",
+              "fr": "Oui, nous avons une tarte aux légumes et une salade de chèvre chaud.",
+              "en": "Yes, we have a vegetable tart and a warm goat cheese salad."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Do you have a dish without meat?",
+      "builderTokens": [
+        "Vous",
+        "avez",
+        "un",
+        "plat",
+        "sans",
+        "viande",
+        "?"
+      ],
+      "builderDistractors": [
+        "de la",
+        "pas"
+      ],
+      "clozeSentence": "Je préfère mon café ___ sucre, s'il vous plaît.",
+      "clozeAnswer": "sans",
+      "clozeAccepted": [
+        "sans"
+      ],
+      "clozeHint": "4-letter preposition meaning 'without' (takes no article after it).",
+      "quizPrompt": "How do you ask for a sandwich without cheese at a bakery?",
+      "quizOptions": [
+        "Un sandwich sans fromage, s'il vous plaît.",
+        "Un sandwich sans du fromage, s'il vous plaît.",
+        "Un sandwich pas fromage.",
+        "Un sandwich avec non fromage."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "'Sans' connects directly to the bare noun ('sans fromage').",
+        "Never add 'du/de la' after 'sans'.",
+        "'Pas' needs a verb or 'de' ('pas de fromage').",
+        "Literal English-style error."
+      ],
+      "packId": "u06-a1-modals-food"
+    },
+    {
+      "id": "u06-08",
+      "unitId": "u06-a1-modals-food",
+      "cefr": "A1",
+      "kind": "phrase",
+      "category": "Social",
+      "french": "L'addition, s'il vous plaît ! · C'était délicieux.",
+      "english": "The check, please! · It was delicious.",
+      "ipa": "/la.di.sjɔ̃ sil vu plɛ se.tɛ de.li.sjø/",
+      "speechText": "Excusez-moi, l'addition, s'il vous plaît ! C'était délicieux.",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Silent final '-x' in 'délicieux' (/de.li.sjø/) and silent '-t' in 'c'était' (/se.tɛ/).",
+      "grammarNote": "Cultural rule in France: waiters consider it rude to rush you, so they almost NEVER bring the check until you make eye contact and say 'Excusez-moi, l'addition, s'il vous plaît !'. Service is already included ('service compris').",
+      "pitfall": "Don't ask for '*le chèque'—that means a paper bank check! Always say 'l'addition'.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Finishing Dinner",
+          "lines": [
+            {
+              "speaker": "Claire",
+              "fr": "Excusez-moi, on peut avoir l'addition, s'il vous plaît ? C'était délicieux !",
+              "en": "Excuse me, could we have the check, please? It was delicious!"
+            },
+            {
+              "speaker": "Serveur",
+              "fr": "Merci beaucoup ! Je vous apporte ça tout de suite.",
+              "en": "Thank you very much! I'll bring that right over."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Could we have the check, please?",
+      "builderTokens": [
+        "On",
+        "peut",
+        "avoir",
+        "l'addition,",
+        "s'il vous plaît",
+        "?"
+      ],
+      "builderDistractors": [
+        "le chèque,",
+        "pouvons"
+      ],
+      "clozeSentence": "Excusez-moi, ___ s'il vous plaît !",
+      "clozeAnswer": "l'addition",
+      "clozeAccepted": [
+        "l'addition"
+      ],
+      "clozeHint": "French word for the restaurant bill/check (elided feminine noun).",
+      "quizPrompt": "You're ready to pay after dinner in Lyon. What do you say to the waiter?",
+      "quizOptions": [
+        "Excusez-moi, l'addition, s'il vous plaît !",
+        "Le chèque, merci !",
+        "Donne-moi la facture vite.",
+        "Combien manger ?"
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Polite, universal French phrase to request the check.",
+        "'Le chèque' is a bank check, not a restaurant bill.",
+        "Uses rude imperative 'tu' and 'facture' (invoice).",
+        "Broken grammar."
+      ],
+      "packId": "u06-a1-modals-food"
+    },
+    {
+      "id": "u06-09",
+      "unitId": "u06-a1-modals-food",
+      "cefr": "A1",
+      "kind": "phrase",
+      "category": "Social",
+      "french": "Je peux essayer ? · Vous avez la taille au-dessus ?",
+      "english": "Can I try it on? · Do you have the next size up?",
+      "ipa": "/ʒə pø e.sɛ.je vu.z‿a.ve la taj o də.sy/",
+      "speechText": "Excusez-moi, je peux essayer cette veste ? Vous avez la taille au-dessus ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Soft 'y' glide in 'taille' (/taj/); 'dessus' (above/up) has rounded /y/ at the end (/də.sy/).",
+      "grammarNote": "Essential shopping kit: 'Je peux essayer ?' (Can I try it on?), 'la cabine d'essayage' (fitting room), 'la taille au-dessus' (size up), 'la taille en dessous' (size down), 'C'est un peu trop grand / petit.'",
+      "pitfall": "Remember shoe size is 'la pointure' ('Quelle est votre pointure ?'), while clothing size is 'la taille'!",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Clothing Boutique",
+          "lines": [
+            {
+              "speaker": "Inès",
+              "fr": "Bonjour, je peux essayer ce manteau ? La cabine est où ?",
+              "en": "Hello, can I try on this coat? Where is the fitting room?"
+            },
+            {
+              "speaker": "Vendeuse",
+              "fr": "Bien sûr, les cabines sont tout au fond à droite.",
+              "en": "Of course, the fitting rooms are all the way in the back on the right."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "Can I try on this jacket?",
+      "builderTokens": [
+        "Je",
+        "peux",
+        "essayer",
+        "cette",
+        "veste",
+        "?"
+      ],
+      "builderDistractors": [
+        "ce",
+        "essaie"
+      ],
+      "clozeSentence": "Excusez-moi, je ___ essayer ce pull ?",
+      "clozeAnswer": "peux",
+      "clozeAccepted": [
+        "peux"
+      ],
+      "clozeHint": "'Je' form of modal verb 'pouvoir' ('can I...?').",
+      "quizPrompt": "The sweater you tried on is slightly tight. How do you ask for the next size up?",
+      "quizOptions": [
+        "Vous avez la taille au-dessus, s'il vous plaît ?",
+        "Vous avez le grand numéro ?",
+        "Je veux plus gros taille.",
+        "C'est taille haut merci."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Natural boutique French ('la taille au-dessus' = the size up).",
+        "Not how French expresses clothing sizes.",
+        "Wrong gender ('la taille') and phrasing.",
+        "Broken syntax."
+      ],
+      "packId": "u06-a1-modals-food"
+    },
+    {
+      "id": "u06-10",
+      "unitId": "u06-a1-modals-food",
+      "cefr": "A1",
+      "kind": "phrase",
+      "category": "Social",
+      "french": "J'ai une réservation au nom de… · Le petit déjeuner est inclus ?",
+      "english": "I have a reservation under the name… · Is breakfast included?",
+      "ipa": "/ʒe yn ʁe.zɛʁ.va.sjɔ̃ o nɔ̃ də lə pə.ti de.ʒœ.ne ɛ.t‿ɛ̃.kly/",
+      "speechText": "Bonjour, j'ai une réservation au nom de Martin. Le petit déjeuner est inclus ?",
+      "gender": null,
+      "articlePair": null,
+      "pronunciationTip": "Silent '-s' in 'inclus' (/ɛ̃.kly/); '-tion' in 'réservation' is ALWAYS pronounced /sjɔ̃/ and makes the noun FEMININE!",
+      "grammarNote": "Babbel gender shortcut: 99% of nouns ending in '-tion' are FEMININE ('une réservation, une station, une addition'). Pair with 'au nom de' ('under the name of', literally 'at the name of').",
+      "pitfall": "Never say '*sous le nom de' for hotel/restaurant bookings—French uses 'au nom de'.",
+      "verbMini": null,
+      "dialogues": [
+        {
+          "context": "Hotel Check-In",
+          "lines": [
+            {
+              "speaker": "Noah",
+              "fr": "Bonjour, j'ai une réservation au nom de Martin pour deux nuits.",
+              "en": "Hello, I have a reservation under Martin for two nights."
+            },
+            {
+              "speaker": "Réceptionniste",
+              "fr": "Parfait ! Voici votre clé, chambre 304. Le petit déjeuner est inclus.",
+              "en": "Perfect! Here's your key, room 304. Breakfast is included."
+            }
+          ]
+        }
+      ],
+      "builderPrompt": "I have a reservation under Martin.",
+      "builderTokens": [
+        "J'ai",
+        "une",
+        "réservation",
+        "au",
+        "nom",
+        "de",
+        "Martin."
+      ],
+      "builderDistractors": [
+        "un",
+        "sous"
+      ],
+      "clozeSentence": "Bonjour, j'ai ___ réservation au nom de Dubois.",
+      "clozeAnswer": "une",
+      "clozeAccepted": [
+        "une"
+      ],
+      "clozeHint": "Feminine article (nouns ending in -tion are feminine!).",
+      "quizPrompt": "How do you say 'I have a reservation under the name Dupont'?",
+      "quizOptions": [
+        "J'ai une réservation au nom de Dupont.",
+        "J'ai un réservation sous le nom Dupont.",
+        "Je suis réservé le nom Dupont.",
+        "J'ai la réservation en Dupont."
+      ],
+      "quizCorrectIndex": 0,
+      "quizExplanations": [
+        "Feminine 'une réservation' + idiomatic 'au nom de'.",
+        "'Réservation' is feminine (-tion) and takes 'au nom de'.",
+        "Ungrammatical.",
+        "Wrong preposition."
       ],
       "packId": "u06-a1-modals-food"
     }
