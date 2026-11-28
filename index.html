@@ -4723,6 +4723,8 @@
     function previousLessonStep() {
       const L = appState.lesson;
       if (!L || L.finished || L.index <= 0) return;
+      const cur = currentLessonStep();
+      if (cur) cur.isListening = false;
       clearTimeout(autoAudioTimer);
       clearTimeout(matchFlashTimer);
       stopActiveRecognition();
@@ -4735,6 +4737,8 @@
     function advanceLessonStep() {
       const L = appState.lesson;
       if (!L || L.finished) return;
+      const cur = currentLessonStep();
+      if (cur) cur.isListening = false;
       clearTimeout(autoAudioTimer);
       clearTimeout(matchFlashTimer);
       stopActiveRecognition();
@@ -5173,18 +5177,27 @@
       dockEl.className = 'lesson-dock' + (fb ? ` state-${fb.state}` : '');
 
       if (step.type === 'flashcard') {
-        dockSlot.innerHTML = step.flipped ? `
-          <div class="dock-actions" style="width:100%;">
-            ${prevDockBtn}
-            <button type="button" data-action="flashcard-grade" data-known="0" class="btn" style="flex:1;color:var(--warn);">Still learning</button>
-            <button type="button" data-action="flashcard-grade" data-known="1" class="btn btn-success" style="flex:1;">Got it!</button>
-          </div>
-        ` : `
-          <div class="dock-actions" style="width:100%;">
-            ${prevDockBtn}
-            <button type="button" data-action="flip-flashcard" class="btn btn-primary" style="flex:1;">Show Meaning</button>
-          </div>
-        `;
+        if (step.answered) {
+          dockSlot.innerHTML = `
+            <div class="dock-actions" style="width:100%;">
+              ${prevDockBtn}
+              <button type="button" id="btn-lesson-primary" data-action="lesson-continue" class="btn btn-primary" style="flex:1;">Continue</button>
+            </div>
+          `;
+        } else {
+          dockSlot.innerHTML = step.flipped ? `
+            <div class="dock-actions" style="width:100%;">
+              ${prevDockBtn}
+              <button type="button" data-action="flashcard-grade" data-known="0" class="btn" style="flex:1;color:var(--warn);">Still learning</button>
+              <button type="button" data-action="flashcard-grade" data-known="1" class="btn btn-success" style="flex:1;">Got it!</button>
+            </div>
+          ` : `
+            <div class="dock-actions" style="width:100%;">
+              ${prevDockBtn}
+              <button type="button" data-action="flip-flashcard" class="btn btn-primary" style="flex:1;">Show Meaning</button>
+            </div>
+          `;
+        }
       } else if (step.type === 'grammar') {
         dockSlot.innerHTML = `
           <div class="dock-actions" style="width:100%;">
@@ -5803,16 +5816,16 @@
         if (appState.lesson.finished) { e.preventDefault(); closeLesson(); return; }
         if (!step) return;
         e.preventDefault();
+        if (step.answered) { advanceLessonStep(); return; }
         if (step.type === 'flashcard') {
           if (!step.flipped) { step.flipped = true; renderLesson(); }
           return;
         }
-        if (step.type === 'shadow' && !step.answered) {
+        if (step.type === 'shadow') {
           completeShadowStep(false);
           return;
         }
-        if (step.answered) advanceLessonStep();
-        else if (canSubmitCurrentStep(step)) checkCurrentStep();
+        if (canSubmitCurrentStep(step)) checkCurrentStep();
         return;
       }
 
