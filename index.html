@@ -82,8 +82,7 @@
       --font-serif: 'Newsreader', Georgia, Charter, serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-      --sidebar-w: 248px;
-      --mobile-header-h: 58px;
+      --app-header-h: 64px;
       --mobile-nav-h: 64px;
     }
 
@@ -200,40 +199,55 @@
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
 
-    /* ==================== APP SHELL (DESKTOP SIDEBAR + MOBILE TOP/BOTTOM BAR) ==================== */
+    /* ==================== 3-CONTEXT APP SHELL (DESKTOP TOP BAR + MOBILE BOTTOM TABS + LESSON FOCUS) ==================== */
     .app-shell {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* Desktop Left Navigation Rail */
-    .desktop-sidebar {
-      display: none;
-      position: fixed;
+    /* Unified Sticky Top Header (Slim Utility Bar on Mobile, Centered Primary Nav Bar on >=768px) */
+    .app-header {
+      position: sticky;
       top: 0;
-      left: 0;
-      bottom: 0;
-      width: var(--sidebar-w);
-      background: var(--card);
-      border-right: 1px solid var(--border);
-      padding: 1.35rem 1rem 1.15rem;
-      flex-direction: column;
-      gap: 1.25rem;
-      z-index: 30;
+      z-index: 35;
+      padding-top: env(safe-area-inset-top);
+      background: var(--bg-elevated);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .app-header-inner {
+      height: 58px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+      justify-self: start;
     }
 
     .brand-lockup {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.7rem;
-      padding: 0.2rem 0.4rem;
+      gap: 0.6rem;
+      padding: 0.15rem 0.2rem;
       text-align: left;
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       overflow: hidden;
       flex-shrink: 0;
@@ -242,7 +256,7 @@
 
     .brand-name {
       font-family: var(--font-serif);
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 600;
       line-height: 1;
       letter-spacing: -0.02em;
@@ -250,123 +264,84 @@
     }
 
     .brand-tag {
-      display: block;
-      font-size: 0.72rem;
+      display: none;
+      font-size: 0.7rem;
       font-weight: 500;
       color: var(--muted);
       margin-top: 2px;
+      white-space: nowrap;
     }
 
-    .rail-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .rail-btn {
-      width: 100%;
-      display: flex;
+    /* Desktop & Tablet Centered Segmented Top Navigation (>=768px) */
+    .top-nav {
+      display: none;
       align-items: center;
-      gap: 0.8rem;
-      padding: 0.75rem 0.9rem;
-      border-radius: var(--r-md);
-      font-size: 0.94rem;
+      gap: 0.2rem;
+      padding: 0.24rem;
+      border-radius: var(--r-full);
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      justify-self: center;
+    }
+
+    .topnav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.44rem;
+      padding: 0.42rem 0.86rem;
+      border-radius: var(--r-full);
+      border: 1px solid transparent;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--muted);
-      transition: background-color 0.15s ease, color 0.15s ease;
+      min-height: 38px;
+      white-space: nowrap;
     }
 
-    .rail-btn:hover { background: var(--subtle); color: var(--ink); }
-    .rail-btn.active {
+    .topnav-btn svg {
+      display: none;
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .topnav-btn:hover:not(.active) {
+      color: var(--ink);
+      background: var(--subtle-hover);
+    }
+
+    .topnav-btn.active {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: var(--shadow-xs);
+    }
+
+    html.dark .topnav-btn.active {
       background: var(--primary-soft);
+      border-color: var(--primary-border);
       color: var(--primary);
     }
 
-    .rail-btn svg { width: 21px; height: 21px; flex-shrink: 0; }
-
     .nav-badge {
-      margin-left: auto;
-      padding: 0.12rem 0.5rem;
+      padding: 0.08rem 0.44rem;
       border-radius: var(--r-full);
       background: var(--accent);
       color: #FFFFFF;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
-    .rail-goal-card {
-      margin-top: auto;
-      padding: 0.95rem;
-      border-radius: var(--r-lg);
-      background: var(--subtle);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .rail-goal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .rail-goal-card .progress-track { background: var(--border); }
-
-    .rail-footer {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding-top: 0.5rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .rail-util-btn {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0.55rem 0.65rem;
-      border-radius: var(--r-sm);
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--muted);
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .rail-util-btn:hover { background: var(--subtle); color: var(--ink); }
-    .rail-util-btn svg { width: 17px; height: 17px; }
-
-    /* Mobile Top Header */
-    .mobile-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      padding-top: env(safe-area-inset-top);
-      background: var(--bg-elevated);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .mobile-header-inner {
-      height: var(--mobile-header-h);
-      padding: 0 0.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.35rem;
-    }
-
-    .mobile-stats-bar {
+    /* Right Status & Utility Cluster + Floating 7-Day Habit Popover */
+    .header-right {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 0.35rem;
       flex-shrink: 0;
+      justify-self: end;
     }
 
     .stat-pill {
@@ -382,10 +357,40 @@
       color: var(--ink);
       min-height: 34px;
       white-space: nowrap;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    button.stat-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-xs);
     }
 
     .stat-pill-streak { color: var(--accent); border-color: var(--accent-border); background: var(--accent-soft); }
     .stat-pill-xp { color: var(--primary); border-color: var(--primary-border); background: var(--primary-soft); }
+
+    .streak-popover {
+      position: absolute;
+      top: calc(100% + 0.55rem);
+      right: 0;
+      width: min(308px, calc(100vw - 1.5rem));
+      padding: 1.05rem;
+      border-radius: var(--r-lg);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .streak-popover-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
 
     .icon-btn {
       width: 40px;
@@ -403,7 +408,7 @@
     .icon-btn:hover { color: var(--ink); border-color: var(--border-strong); background: var(--subtle); }
     .icon-btn svg { width: 19px; height: 19px; }
 
-    /* Mobile Bottom Tab Bar */
+    /* Mobile Bottom Tab Bar (<768px Thumb Zone) */
     .mobile-nav {
       position: fixed;
       left: 0;
@@ -456,7 +461,7 @@
       justify-content: center;
     }
 
-    /* Main Content Stage */
+    /* Centered Main Content Stage */
     .main-stage {
       flex: 1;
       width: 100%;
@@ -2231,99 +2236,94 @@
       .dock-actions .btn-danger { min-width: 170px; }
     }
 
-    @media (min-width: 920px) {
-      .desktop-sidebar { display: flex; }
-      .mobile-header, .mobile-nav { display: none; }
-      .main-stage {
-        margin-left: var(--sidebar-w);
-        width: calc(100% - var(--sidebar-w));
-        padding: 2.25rem 2.25rem 4rem;
-      }
+    @media (min-width: 768px) {
+      .app-header-inner { height: var(--app-header-h); padding: 0 1.35rem; }
+      .top-nav { display: inline-flex; }
+      .mobile-nav { display: none; }
+      .header-back-btn { display: none !important; }
+      .stat-pill { font-size: 0.78rem; padding: 0.34rem 0.68rem; min-height: 36px; }
+      .main-stage { padding: 2rem 1.5rem 4rem; }
       .toast { bottom: 1.5rem; }
+    }
+
+    @media (min-width: 960px) {
+      .app-header-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        gap: 1rem;
+      }
+      .topnav-btn svg { display: block; }
+      .main-stage { padding: 2.35rem 2rem 4.5rem; }
+    }
+
+    @media (min-width: 1080px) {
+      .brand-tag { display: block; }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- ==================== DESKTOP LEFT SIDEBAR ==================== -->
-    <aside class="desktop-sidebar" aria-label="Main Navigation">
-      <button type="button" data-action="nav" data-view="learn" class="brand-lockup" aria-label="Clarté Home">
-        <span id="sidebar-app-icon" class="brand-icon"></span>
-        <span>
-          <span class="brand-name">Clarté</span>
-          <span class="brand-tag">French A0 → A2</span>
-        </span>
-      </button>
-
-      <nav class="rail-nav">
-        <button type="button" id="rail-nav-learn" data-action="nav" data-view="learn" aria-current="page" class="rail-btn active">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-          <span>Learn</span>
-        </button>
-        <button type="button" id="rail-nav-review" data-action="nav" data-view="review" class="rail-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
-          <span>Review</span>
-          <span id="rail-due-badge" class="nav-badge hidden">0</span>
-        </button>
-        <button type="button" id="rail-nav-grammar" data-action="nav" data-view="grammar" class="rail-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          <span>Grammar</span>
-        </button>
-        <button type="button" id="rail-nav-reference" data-action="nav" data-view="reference" class="rail-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span>Phrasebook</span>
-        </button>
-      </nav>
-
-      <div class="rail-goal-card">
-        <div class="rail-goal-top">
-          <span style="color:var(--accent);" id="rail-streak-label">0 day streak</span>
-          <span style="color:var(--primary);" id="rail-xp-label">0 / 50 XP</span>
-        </div>
-        <div class="progress-track">
-          <div id="rail-xp-fill" class="progress-fill" style="width:0%;"></div>
-        </div>
-        <div id="rail-week-strip" class="week-strip" aria-label="7-day study habit tracker"></div>
-        <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);">
-          <span>Mastered</span>
-          <strong id="rail-mastered-label" style="color:var(--ink);">0 / 0</strong>
-        </div>
-      </div>
-
-      <div class="rail-footer">
-        <button type="button" id="btn-rail-theme" data-action="toggle-theme" class="rail-util-btn" title="Toggle theme">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <span>Theme</span>
-        </button>
-        <button type="button" id="btn-rail-settings" data-action="open-settings" class="rail-util-btn" title="Settings &amp; Backup">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-          <span>Settings</span>
-        </button>
-      </div>
-    </aside>
-
-    <!-- ==================== MOBILE TOP BAR ==================== -->
-    <header class="mobile-header">
-      <div class="mobile-header-inner">
-        <div style="display:flex;align-items:center;gap:0.45rem;min-width:0;">
-          <button type="button" id="btn-mobile-back" data-action="go-back" class="icon-btn hidden" aria-label="Return to previous">
+    <!-- ==================== UNIFIED STICKY TOP BAR (CONTEXT 1: DESKTOP/TABLET PRIMARY NAV · CONTEXT 2: MOBILE UTILITY BAR) ==================== -->
+    <header class="app-header">
+      <div class="app-header-inner">
+        <div class="header-left">
+          <button type="button" id="btn-header-back" data-action="go-back" class="icon-btn header-back-btn hidden" aria-label="Return to previous">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           </button>
-          <button type="button" data-action="nav" data-view="learn" class="brand-lockup" style="padding:0;" aria-label="Clarté Home">
-            <span id="mobile-app-icon" class="brand-icon" style="width:32px;height:32px;"></span>
-            <span class="brand-name" style="font-size:1.3rem;">Clarté</span>
+          <button type="button" data-action="nav" data-view="learn" class="brand-lockup" aria-label="Clarté Home">
+            <span id="app-brand-icon" class="brand-icon"></span>
+            <span>
+              <span class="brand-name">Clarté</span>
+              <span class="brand-tag">French A0 → A2</span>
+            </span>
           </button>
         </div>
 
-        <div class="mobile-stats-bar">
-          <span id="mobile-streak-pill" class="stat-pill stat-pill-streak" title="Daily streak">0d</span>
-          <span id="mobile-xp-pill" class="stat-pill stat-pill-xp" title="Today's XP goal">0/50 XP</span>
-          <button type="button" id="btn-mobile-theme" data-action="toggle-theme" class="icon-btn" aria-label="Toggle theme">
+        <nav class="top-nav" aria-label="Main Navigation">
+          <button type="button" id="topnav-learn" data-action="nav" data-view="learn" aria-current="page" class="topnav-btn active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <span>Learn</span>
+          </button>
+          <button type="button" id="topnav-review" data-action="nav" data-view="review" class="topnav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+            <span>Review</span>
+            <span id="topnav-due-badge" class="nav-badge hidden">0</span>
+          </button>
+          <button type="button" id="topnav-grammar" data-action="nav" data-view="grammar" class="topnav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Grammar</span>
+          </button>
+          <button type="button" id="topnav-reference" data-action="nav" data-view="reference" class="topnav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Phrasebook</span>
+          </button>
+        </nav>
+
+        <div class="header-right">
+          <button type="button" id="header-streak-pill" data-action="toggle-streak-popover" aria-haspopup="dialog" aria-expanded="false" aria-controls="streak-popover" class="stat-pill stat-pill-streak" title="View 7-day study habit">0d</button>
+          <button type="button" id="header-xp-pill" data-action="toggle-streak-popover" aria-haspopup="dialog" aria-expanded="false" aria-controls="streak-popover" class="stat-pill stat-pill-xp" title="View daily XP goal &amp; habit">0/50 XP</button>
+          <button type="button" id="btn-header-theme" data-action="toggle-theme" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           </button>
-          <button type="button" id="btn-mobile-settings" data-action="open-settings" class="icon-btn" aria-label="Settings">
+          <button type="button" id="btn-header-settings" data-action="open-settings" class="icon-btn" aria-label="Settings" title="Settings &amp; Backup">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
+
+          <div id="streak-popover" class="streak-popover hidden" role="dialog" aria-label="Daily Study Habit &amp; Progress">
+            <div class="streak-popover-top">
+              <span style="color:var(--accent);" id="popover-streak-label">0 days streak</span>
+              <span style="color:var(--primary);" id="popover-xp-label">0 / 50 XP</span>
+            </div>
+            <div class="progress-track">
+              <div id="popover-xp-fill" class="progress-fill" style="width:0%;"></div>
+            </div>
+            <div id="popover-week-strip" class="week-strip" aria-label="7-day study habit tracker"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--muted);padding-top:0.2rem;border-top:1px solid var(--border);">
+              <span>Mastered Phrases</span>
+              <strong id="popover-mastered-label" style="color:var(--ink);">0 / 0</strong>
+            </div>
+            <button type="button" data-action="popover-open-review" class="btn btn-sm" style="width:100%;">Open Daily Review →</button>
+          </div>
         </div>
       </div>
     </header>
@@ -3052,10 +3052,8 @@
     };
 
     function initBrandIcons() {
-      const sIcon = document.getElementById('sidebar-app-icon');
-      const mIcon = document.getElementById('mobile-app-icon');
-      if (sIcon) sIcon.innerHTML = getBrandSvg('sb');
-      if (mIcon) mIcon.innerHTML = getBrandSvg('mb');
+      const bIcon = document.getElementById('app-brand-icon');
+      if (bIcon) bIcon.innerHTML = getBrandSvg('hd');
     }
 
     // ==================== FRENCH AUDIO ENGINE (fr-FR) ====================
@@ -3714,7 +3712,26 @@
       return firstIncomplete || active || all[0];
     }
 
-    // ==================== GLOBAL HEADER / SIDEBAR STATS ====================
+    // ==================== GLOBAL HEADER & HABIT POPOVER STATS ====================
+    function setStreakPopoverOpen(open) {
+      const pop = document.getElementById('streak-popover');
+      if (!pop) return;
+      pop.classList.toggle('hidden', !open);
+      ['header-streak-pill', 'header-xp-pill'].forEach(id => {
+        document.getElementById(id)?.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
+    function closeStreakPopover() {
+      setStreakPopoverOpen(false);
+    }
+
+    function toggleStreakPopover() {
+      const pop = document.getElementById('streak-popover');
+      if (!pop) return;
+      setStreakPopoverOpen(pop.classList.contains('hidden'));
+    }
+
     function renderGlobalStats() {
       const mastered = appState.items.filter(i => i.status === 'mastered').length;
       const total = appState.items.length;
@@ -3723,17 +3740,17 @@
       const xpPct = Math.min(100, Math.round((todayXp / Math.max(1, dailyGoal)) * 100));
 
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      setTxt('rail-streak-label', `${streakDays} day${streakDays === 1 ? '' : 's'} streak`);
-      setTxt('rail-xp-label', `${todayXp} / ${dailyGoal} XP`);
-      setTxt('rail-mastered-label', `${mastered} / ${total}`);
-      setTxt('mobile-streak-pill', `${streakDays}d`);
-      setTxt('mobile-xp-pill', `${todayXp}/${dailyGoal} XP`);
+      setTxt('popover-streak-label', `${streakDays} day${streakDays === 1 ? '' : 's'} streak`);
+      setTxt('popover-xp-label', `${todayXp} / ${dailyGoal} XP`);
+      setTxt('popover-mastered-label', `${mastered} / ${total}`);
+      setTxt('header-streak-pill', `${streakDays}d`);
+      setTxt('header-xp-pill', `${todayXp}/${dailyGoal} XP`);
 
-      const xpFill = document.getElementById('rail-xp-fill');
+      const xpFill = document.getElementById('popover-xp-fill');
       if (xpFill) xpFill.style.width = `${xpPct}%`;
 
-      // 7-day habit calendar (Duolingo-style visual consistency tracker)
-      const weekEl = document.getElementById('rail-week-strip');
+      // 7-day habit calendar (accessible from header Streak / XP pills on desktop & mobile)
+      const weekEl = document.getElementById('popover-week-strip');
       if (weekEl) {
         const activeSet = new Set(Array.isArray(activeDates) ? activeDates : []);
         const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
@@ -3755,11 +3772,11 @@
         weekEl.innerHTML = cells.join('');
       }
 
-      const railBadge = document.getElementById('rail-due-badge');
+      const topBadge = document.getElementById('topnav-due-badge');
       const mobDot = document.getElementById('mnav-due-dot');
-      if (railBadge) {
-        railBadge.textContent = String(dueCount);
-        railBadge.classList.toggle('hidden', dueCount === 0);
+      if (topBadge) {
+        topBadge.textContent = String(dueCount);
+        topBadge.classList.toggle('hidden', dueCount === 0);
       }
       if (mobDot) {
         mobDot.textContent = dueCount > 9 ? '9+' : String(dueCount);
@@ -4623,6 +4640,7 @@
     }
 
     function openLessonSession(cfg) {
+      closeStreakPopover();
       clearTimeout(autoAudioTimer);
       clearTimeout(matchFlashTimer);
       stopActiveRecognition();
@@ -5699,6 +5717,7 @@
     }
 
     function openSettingsModal() {
+      closeStreakPopover();
       const goalSel = document.getElementById('select-daily-goal');
       if (goalSel) goalSel.value = String(appState.stats.dailyGoal || 50);
       renderSettingsPacks();
@@ -5891,12 +5910,12 @@
       const activeTab = appState.view === 'unit' ? 'learn' : appState.view;
       ['learn', 'review', 'grammar', 'reference'].forEach(t => {
         const isCurrent = t === activeTab;
-        const railBtn = document.getElementById(`rail-nav-${t}`);
+        const topBtn = document.getElementById(`topnav-${t}`);
         const mobBtn = document.getElementById(`mnav-${t}`);
-        if (railBtn) {
-          railBtn.classList.toggle('active', isCurrent);
-          if (isCurrent) railBtn.setAttribute('aria-current', 'page');
-          else railBtn.removeAttribute('aria-current');
+        if (topBtn) {
+          topBtn.classList.toggle('active', isCurrent);
+          if (isCurrent) topBtn.setAttribute('aria-current', 'page');
+          else topBtn.removeAttribute('aria-current');
         }
         if (mobBtn) {
           mobBtn.classList.toggle('active', isCurrent);
@@ -5911,11 +5930,11 @@
       const isDrillDown = appState.view === 'unit' || Boolean(prev);
       const backLabel = prev ? `Back to ${describeNavEntry(prev)}` : 'All Units';
 
-      const mobBack = document.getElementById('btn-mobile-back');
-      if (mobBack) {
-        mobBack.classList.toggle('hidden', !isDrillDown);
-        mobBack.setAttribute('aria-label', backLabel);
-        mobBack.title = backLabel;
+      const hdrBack = document.getElementById('btn-header-back');
+      if (hdrBack) {
+        hdrBack.classList.toggle('hidden', !isDrillDown);
+        hdrBack.setAttribute('aria-label', backLabel);
+        hdrBack.title = backLabel;
       }
 
       const unitBackLbl = document.getElementById('unit-back-label');
@@ -5937,6 +5956,7 @@
     }
 
     function navigate(view, opts = {}) {
+      closeStreakPopover();
       const validViews = ['learn', 'unit', 'review', 'grammar', 'reference'];
       const targetView = validViews.includes(view) ? view : 'learn';
       const targetUnitId = opts.unitId || appState.selectedUnitId;
@@ -6078,6 +6098,7 @@
     }
 
     window.addEventListener('popstate', (e) => {
+      closeStreakPopover();
       const guidebookOpen = !document.getElementById('guidebook-modal')?.classList.contains('hidden');
       const settingsOpen = !document.getElementById('settings-modal')?.classList.contains('hidden');
       if (guidebookOpen) closeModal('guidebook-modal');
@@ -6107,10 +6128,15 @@
 
     // ==================== DELEGATED EVENT CONTROLLER ====================
     document.addEventListener('click', (e) => {
+      if (!e.target.closest('#streak-popover') && !e.target.closest('[data-action="toggle-streak-popover"]')) {
+        closeStreakPopover();
+      }
       const el = e.target.closest('[data-action]');
       if (!el || el.disabled) return;
       const action = el.dataset.action;
 
+      if (action === 'toggle-streak-popover') { toggleStreakPopover(); return; }
+      if (action === 'popover-open-review') { closeStreakPopover(); navigate('review'); return; }
       if (action === 'close-backdrop') {
         if (e.target === el) closeModal(el.dataset.modal);
         return;
@@ -6361,14 +6387,16 @@
 
       const guidebookOpen = !document.getElementById('guidebook-modal')?.classList.contains('hidden');
       const settingsOpen = !document.getElementById('settings-modal')?.classList.contains('hidden');
+      const streakOpen = !document.getElementById('streak-popover')?.classList.contains('hidden');
 
       if (e.key === 'Escape') {
+        if (streakOpen) { closeStreakPopover(); return; }
         if (guidebookOpen) { closeModal('guidebook-modal'); return; }
         if (settingsOpen) { closeModal('settings-modal'); return; }
         return;
       }
 
-      if (guidebookOpen || settingsOpen) return;
+      if (guidebookOpen || settingsOpen || streakOpen) return;
       if (!appState.lesson) return;
 
       const step = currentLessonStep();
