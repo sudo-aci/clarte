@@ -10,10 +10,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Clarté">
-  <meta name="theme-color" content="#F5F8FC" id="meta-theme-color">
+  <meta name="theme-color" content="#FAF7F3" id="meta-theme-color">
 
-  <!-- Dynamic Favicon -->
-  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23245B96'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23F5F8FC' text-anchor='middle'%3E%C3%89%3C/text%3E%3C/svg%3E">
+  <!-- Dynamic Favicon (L'Accent Bulle — Bordeaux & Crème) -->
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='16' y1='8' x2='104' y2='114' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%237E2D43'/%3E%3Cstop offset='100%25' stop-color='%234E1928'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='27' fill='url(%23g)'/%3E%3Cpath d='M31 61C31 45.5 43.5 33 59 33H63C78.5 33 91 45.5 91 61C91 76.5 78.5 89 63 89H43L32.5 95.5C31.1 96.3 29.5 95.1 29.9 93.5L32.8 81.2C31.6 77.9 31 74.3 31 70.5V61Z' fill='%23FAF7F3'/%3E%3Cpath d='M67.5 52.5C65.2 49.8 61.8 48.2 58 48.2C50.8 48.2 45 54 45 61.2C45 68.4 50.8 74.2 58 74.2C61.8 74.2 65.2 72.6 67.5 69.9' stroke='%23682236' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M74 28L85 18' stroke='%23E5A574' stroke-width='8.5' stroke-linecap='round'/%3E%3C/svg%3E">
 
   <!-- Typography: Inter + Newsreader + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,56 +21,58 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet">
 
   <style>
-    /* ==================== DESIGN TOKENS (HUE-HARMONIZED SLATE-AZURE PALETTE) ==================== */
+    /* ==================== DESIGN TOKENS (BORDEAUX & CRÈME — LEFT-BANK LITERARY CAFÉ) ==================== */
     :root {
-      --bg: #F5F8FC;
-      --bg-elevated: rgba(245, 248, 252, 0.92);
+      --bg: #FAF7F3;
+      --bg-elevated: rgba(250, 247, 243, 0.92);
       --card: #FFFFFF;
-      --subtle: #ECF1F8;
-      --subtle-hover: #E1E9F4;
-      --border: #D9E2EF;
-      --border-strong: #BECCDF;
-      --ink: #142030;
-      --ink-soft: #334459;
-      --muted: #5B6D84;
-      --faint: #8697AE;
+      --subtle: #F2ECE4;
+      --subtle-hover: #E8DFD4;
+      --border: #E4DBD0;
+      --border-strong: #CFC2B4;
+      --ink: #221B1D;
+      --ink-soft: #46393D;
+      --muted: #6B5D61;
+      --faint: #948488;
 
-      --primary: #245B96;
-      --primary-dark: #1A4574;
-      --primary-hover: #1E4E82;
-      --primary-fg: #FFFFFF;
-      --primary-soft: rgba(36, 91, 150, 0.10);
-      --primary-border: rgba(36, 91, 150, 0.26);
+      --primary: #6E2639;
+      --primary-dark: #511B29;
+      --primary-hover: #5D1F30;
+      --primary-fg: #FAF7F3;
+      --primary-soft: rgba(110, 38, 57, 0.10);
+      --primary-border: rgba(110, 38, 57, 0.25);
 
-      --accent: #C25A52;
-      --accent-soft: rgba(194, 90, 82, 0.11);
-      --accent-border: rgba(194, 90, 82, 0.28);
+      --accent: #944F21;
+      --accent-soft: rgba(148, 79, 33, 0.12);
+      --accent-border: rgba(148, 79, 33, 0.28);
 
-      --masc-bg: rgba(36, 91, 150, 0.11);
-      --masc-fg: #1E5085;
-      --fem-bg: rgba(194, 90, 82, 0.11);
-      --fem-fg: #A3423B;
-      --pl-bg: rgba(25, 123, 101, 0.11);
-      --pl-fg: #176956;
+      --masc-bg: rgba(53, 74, 115, 0.11);
+      --masc-fg: #2D426B;
+      --fem-bg: rgba(110, 38, 57, 0.11);
+      --fem-fg: #6E2639;
+      --pl-bg: rgba(42, 107, 86, 0.11);
+      --pl-fg: #235B49;
 
-      --success: #197B65;
-      --success-dark: #125E4D;
-      --success-bg: #E9F7F3;
-      --success-border: #B2DFD4;
+      --success: #2A6B56;
+      --success-dark: #1E5040;
+      --success-hover: #225846;
+      --success-bg: #E9F4F0;
+      --success-border: #B5DCD0;
 
-      --warn: #A6681B;
-      --warn-bg: #FCF5E8;
-      --warn-border: #E8CFA2;
+      --warn: #9A5B1A;
+      --warn-bg: #FCF4E7;
+      --warn-border: #E6CCA0;
 
-      --err: #BD3F4D;
-      --err-dark: #972E3A;
-      --err-bg: #FCEFF1;
-      --err-border: #EBC1C6;
+      --err: #B03545;
+      --err-dark: #892633;
+      --err-hover: #962A38;
+      --err-bg: #FCEEEF;
+      --err-border: #EABEC3;
 
-      --shadow-xs: 0 1px 2px rgba(20, 32, 48, 0.05);
-      --shadow-sm: 0 2px 8px rgba(20, 32, 48, 0.06), 0 1px 2px rgba(20, 32, 48, 0.04);
-      --shadow-md: 0 10px 30px rgba(20, 32, 48, 0.09);
-      --shadow-lg: 0 20px 50px rgba(20, 32, 48, 0.14);
+      --shadow-xs: 0 1px 2px rgba(34, 27, 29, 0.05);
+      --shadow-sm: 0 2px 8px rgba(34, 27, 29, 0.06), 0 1px 2px rgba(34, 27, 29, 0.04);
+      --shadow-md: 0 10px 30px rgba(34, 27, 29, 0.09);
+      --shadow-lg: 0 20px 50px rgba(34, 27, 29, 0.14);
 
       --r-sm: 10px;
       --r-md: 14px;
@@ -87,54 +89,56 @@
     }
 
     html.dark {
-      --bg: #0E141D;
-      --bg-elevated: rgba(14, 20, 29, 0.92);
-      --card: #151E2B;
-      --subtle: #1C2738;
-      --subtle-hover: #253348;
-      --border: #263448;
-      --border-strong: #394C67;
-      --ink: #EDF3FA;
-      --ink-soft: #C5D2E3;
-      --muted: #8D9FB7;
-      --faint: #61748E;
+      --bg: #151113;
+      --bg-elevated: rgba(21, 17, 19, 0.92);
+      --card: #1F191C;
+      --subtle: #2A2226;
+      --subtle-hover: #362B31;
+      --border: #3B2F35;
+      --border-strong: #52414A;
+      --ink: #F5EFEA;
+      --ink-soft: #D9CDD1;
+      --muted: #A8989E;
+      --faint: #78686E;
 
-      --primary: #68A6E6;
-      --primary-dark: #4886C8;
-      --primary-hover: #80B7EE;
-      --primary-fg: #0B1320;
-      --primary-soft: rgba(104, 166, 230, 0.15);
-      --primary-border: rgba(104, 166, 230, 0.34);
+      --primary: #E494A6;
+      --primary-dark: #C46E82;
+      --primary-hover: #EDA6B6;
+      --primary-fg: #230E14;
+      --primary-soft: rgba(228, 148, 166, 0.16);
+      --primary-border: rgba(228, 148, 166, 0.34);
 
-      --accent: #E4867E;
-      --accent-soft: rgba(228, 134, 126, 0.15);
-      --accent-border: rgba(228, 134, 126, 0.32);
+      --accent: #E5A574;
+      --accent-soft: rgba(229, 165, 116, 0.15);
+      --accent-border: rgba(229, 165, 116, 0.32);
 
-      --masc-bg: rgba(104, 166, 230, 0.16);
-      --masc-fg: #99C6F2;
-      --fem-bg: rgba(228, 134, 126, 0.16);
-      --fem-fg: #F3B0AA;
-      --pl-bg: rgba(76, 202, 166, 0.16);
-      --pl-fg: #8DE0C7;
+      --masc-bg: rgba(142, 174, 232, 0.16);
+      --masc-fg: #A8C4F4;
+      --fem-bg: rgba(228, 148, 166, 0.16);
+      --fem-fg: #F0B0BF;
+      --pl-bg: rgba(90, 196, 162, 0.16);
+      --pl-fg: #8FE0C5;
 
-      --success: #4CCAA6;
-      --success-dark: #32A886;
-      --success-bg: #122B27;
-      --success-border: #215249;
+      --success: #58C4A1;
+      --success-dark: #3CA080;
+      --success-hover: #6BD0B0;
+      --success-bg: #142923;
+      --success-border: #244F43;
 
-      --warn: #E9B866;
-      --warn-bg: #292216;
-      --warn-border: #524226;
+      --warn: #E8B86B;
+      --warn-bg: #2A2116;
+      --warn-border: #544127;
 
-      --err: #ED7F8B;
-      --err-dark: #C85763;
-      --err-bg: #2C171C;
-      --err-border: #5B2B36;
+      --err: #EC828E;
+      --err-dark: #C65A67;
+      --err-hover: #F296A0;
+      --err-bg: #2D171C;
+      --err-border: #5C2C37;
 
-      --shadow-xs: 0 1px 2px rgba(4, 8, 15, 0.32);
-      --shadow-sm: 0 2px 10px rgba(4, 8, 15, 0.38);
-      --shadow-md: 0 12px 32px rgba(4, 8, 15, 0.50);
-      --shadow-lg: 0 24px 56px rgba(4, 8, 15, 0.65);
+      --shadow-xs: 0 1px 2px rgba(10, 6, 8, 0.36);
+      --shadow-sm: 0 2px 10px rgba(10, 6, 8, 0.42);
+      --shadow-md: 0 12px 32px rgba(10, 6, 8, 0.54);
+      --shadow-lg: 0 24px 56px rgba(10, 6, 8, 0.68);
     }
 
     /* ==================== BASE RESET ==================== */
@@ -440,7 +444,6 @@
       font-weight: 600;
       color: var(--muted);
       min-height: 48px;
-      transition: color 0.15s ease, background-color 0.15s ease;
     }
 
     .mnav-btn svg { width: 22px; height: 22px; }
@@ -522,10 +525,19 @@
       color: #FFFFFF;
     }
 
+    .btn-success:hover:not(:disabled) { background: var(--success-hover); }
+
     .btn-danger {
       background: var(--err);
       border-color: var(--err-dark);
       color: #FFFFFF;
+    }
+
+    .btn-danger:hover:not(:disabled) { background: var(--err-hover); }
+
+    html.dark .btn-success,
+    html.dark .btn-danger {
+      color: var(--primary-fg);
     }
 
     .btn-ghost {
@@ -683,8 +695,8 @@
 
     /* ==================== VIEW 1: LEARN PATH (BABBEL + DUOLINGO) ==================== */
     .hero-continue {
-      background: linear-gradient(135deg, #245B96 0%, #173D68 100%);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, #7B2C41 0%, #4E1928 100%);
+      color: #FAF7F3;
       border-radius: var(--r-xl);
       padding: 1.45rem;
       box-shadow: var(--shadow-md);
@@ -695,8 +707,8 @@
     }
 
     html.dark .hero-continue {
-      background: linear-gradient(135deg, #1E3E66 0%, #132946 100%);
-      border: 1px solid rgba(104, 166, 230, 0.26);
+      background: linear-gradient(135deg, #5A2030 0%, #36121C 100%);
+      border: 1px solid rgba(228, 148, 166, 0.28);
     }
 
     .hero-eyebrow {
@@ -731,14 +743,14 @@
       flex: 1;
       height: 8px;
       border-radius: var(--r-full);
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(250, 247, 243, 0.22);
       overflow: hidden;
     }
 
     .hero-fill {
       height: 100%;
       border-radius: var(--r-full);
-      background: #FFFFFF;
+      background: #FAF7F3;
       transition: width 0.35s ease;
     }
 
@@ -749,23 +761,23 @@
     }
 
     .btn-hero-main {
-      background: #FFFFFF;
-      color: #194164;
-      border-color: #D6E1EC;
+      background: #FAF7F3;
+      color: #541B2B;
+      border-color: #E2D2D7;
       flex: 1;
       min-width: 170px;
     }
 
-    .btn-hero-main:hover:not(:disabled) { background: #F5F8FB; }
+    .btn-hero-main:hover:not(:disabled) { background: #FFFFFF; }
 
     .btn-hero-sub {
-      background: rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(250, 247, 243, 0.14);
+      color: #FAF7F3;
+      border-color: rgba(250, 247, 243, 0.30);
       border-bottom-width: 2px;
     }
 
-    .btn-hero-sub:hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); }
+    .btn-hero-sub:hover:not(:disabled) { background: rgba(250, 247, 243, 0.22); }
 
     /* Chapter & Vertical Unit Path */
     .chapter-block {
@@ -1948,7 +1960,7 @@
       border-radius: 8px;
       font-size: 0.66rem;
       font-weight: 700;
-      color: var(--faint);
+      color: var(--muted);
       background: var(--card);
       border: 1px solid var(--border);
     }
@@ -2194,6 +2206,10 @@
       background: var(--accent);
       color: #FFFFFF;
       box-shadow: 0 0 0 6px var(--accent-soft);
+    }
+    html.dark .mic-btn:hover:not(:disabled),
+    html.dark .mic-btn.listening {
+      color: var(--primary-fg);
     }
 
     /* Grammar & Sounds Reference Cheat-Sheets */
@@ -3055,19 +3071,20 @@
       return { open, getAll, putOne, putMany, deleteOne, clearStore, deleteItemsByPack };
     })();
 
-    // ==================== BRAND MONOGRAM & ICONS ====================
+    // ==================== BRAND MONOGRAM & ICONS (L'ACCENT BULLE — BORDEAUX & CRÈME) ====================
     function getBrandSvg(prefix) {
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%" role="img" aria-label="Clarté">
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%" fill="none" role="img" aria-label="Clarté">
         <defs>
-          <linearGradient id="${prefix}-bg" x1="10%" y1="10%" x2="90%" y2="90%">
-            <stop offset="0%" stop-color="#245B96"/>
-            <stop offset="100%" stop-color="#173D68"/>
+          <linearGradient id="${prefix}-bg" x1="16" y1="8" x2="104" y2="114" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7E2D43"/>
+            <stop offset="100%" stop-color="#4E1928"/>
           </linearGradient>
         </defs>
-        <rect width="512" height="512" rx="124" fill="url(#${prefix}-bg)"/>
-        <rect x="104" y="104" width="304" height="304" rx="64" fill="#F5F8FC" fill-opacity="0.96"/>
-        <circle cx="322" cy="172" r="16" fill="#C25A52"/>
-        <path d="M316 208 C297 186 270 178 242 182 C196 188 170 222 170 260 C170 298 196 332 242 338 C270 342 297 334 316 312 L297 295 C283 310 264 316 245 313 C214 309 196 287 196 260 C196 233 214 211 245 207 C264 204 283 210 297 225 Z" fill="#142030"/>
+        <rect width="120" height="120" rx="27" fill="url(#${prefix}-bg)"/>
+        <rect x="0.75" y="0.75" width="118.5" height="118.5" rx="26.25" stroke="#FAF7F3" stroke-opacity="0.18" stroke-width="1.5"/>
+        <path d="M31 61C31 45.536 43.536 33 59 33H63C78.464 33 91 45.536 91 61C91 76.464 78.464 89 63 89H43L32.5 95.5C31.1 96.3 29.5 95.1 29.9 93.5L32.8 81.2C31.6 77.9 31 74.3 31 70.5V61Z" fill="#FAF7F3"/>
+        <path d="M67.5 52.5C65.2 49.8 61.8 48.2 58 48.2C50.8 48.2 45 54 45 61.2C45 68.4 50.8 74.2 58 74.2C61.8 74.2 65.2 72.6 67.5 69.9" stroke="#682236" stroke-width="6.8" stroke-linecap="round"/>
+        <path d="M74 28L85 18" stroke="#E5A574" stroke-width="8.2" stroke-linecap="round"/>
       </svg>`;
     }
 
@@ -5486,7 +5503,7 @@
                 <div style="font-size:1.1rem;font-weight:600;color:var(--ink);">${escapeHtml(item.english)}</div>
                 ${item.grammarNote ? `<p style="font-size:0.84rem;color:var(--muted);margin-top:0.4rem;">${escapeHtml(item.grammarNote)}</p>` : ''}
               </div>
-            ` : `<span style="font-size:0.82rem;color:var(--faint);margin-top:0.5rem;">Tap card to reveal English meaning</span>`}
+            ` : `<span style="font-size:0.82rem;color:var(--muted);margin-top:0.5rem;">Tap card to reveal English meaning</span>`}
           </div>
         `;
       } else if (step.type === 'builder') {
@@ -5494,7 +5511,7 @@
           ? step.builderPicked.map((bIdx, pos) =>
               `<button type="button" data-action="lesson-remove-tile" data-pos="${pos}" ${step.answered ? 'disabled' : ''} class="word-tile placed">${escapeHtml(step.builderBank[bIdx])}</button>`
             ).join('')
-          : `<span style="font-size:0.88rem;color:var(--faint);">Tap the French words below in order…</span>`;
+          : `<span style="font-size:0.88rem;color:var(--muted);">Tap the French words below in order…</span>`;
 
         const bankHtml = step.builderBank.map((word, bIdx) => {
           const used = step.builderPicked.includes(bIdx);
@@ -5857,7 +5874,7 @@
       root.classList.add('theme-switching');
       root.classList.toggle('dark', dark);
       const meta = document.getElementById('meta-theme-color');
-      if (meta) meta.setAttribute('content', dark ? '#0E141D' : '#F5F8FC');
+      if (meta) meta.setAttribute('content', dark ? '#151113' : '#FAF7F3');
       const btn = document.getElementById('btn-settings-theme');
       if (btn) btn.textContent = dark ? 'Switch to Light' : 'Switch to Dark';
       void root.offsetHeight;
