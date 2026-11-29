@@ -42,9 +42,9 @@
       --primary-soft: rgba(110, 38, 57, 0.10);
       --primary-border: rgba(110, 38, 57, 0.25);
 
-      --accent: #A35B2A;
-      --accent-soft: rgba(163, 91, 42, 0.12);
-      --accent-border: rgba(163, 91, 42, 0.28);
+      --accent: #944F21;
+      --accent-soft: rgba(148, 79, 33, 0.12);
+      --accent-border: rgba(148, 79, 33, 0.28);
 
       --masc-bg: rgba(53, 74, 115, 0.11);
       --masc-fg: #2D426B;
@@ -55,6 +55,7 @@
 
       --success: #2A6B56;
       --success-dark: #1E5040;
+      --success-hover: #225846;
       --success-bg: #E9F4F0;
       --success-border: #B5DCD0;
 
@@ -64,6 +65,7 @@
 
       --err: #B03545;
       --err-dark: #892633;
+      --err-hover: #962A38;
       --err-bg: #FCEEEF;
       --err-border: #EABEC3;
 
@@ -119,6 +121,7 @@
 
       --success: #58C4A1;
       --success-dark: #3CA080;
+      --success-hover: #6BD0B0;
       --success-bg: #142923;
       --success-border: #244F43;
 
@@ -128,6 +131,7 @@
 
       --err: #EC828E;
       --err-dark: #C65A67;
+      --err-hover: #F296A0;
       --err-bg: #2D171C;
       --err-border: #5C2C37;
 
@@ -521,11 +525,15 @@
       color: #FFFFFF;
     }
 
+    .btn-success:hover:not(:disabled) { background: var(--success-hover); }
+
     .btn-danger {
       background: var(--err);
       border-color: var(--err-dark);
       color: #FFFFFF;
     }
+
+    .btn-danger:hover:not(:disabled) { background: var(--err-hover); }
 
     html.dark .btn-success,
     html.dark .btn-danger {
@@ -1952,7 +1960,7 @@
       border-radius: 8px;
       font-size: 0.66rem;
       font-weight: 700;
-      color: var(--faint);
+      color: var(--muted);
       background: var(--card);
       border: 1px solid var(--border);
     }
@@ -5495,7 +5503,7 @@
                 <div style="font-size:1.1rem;font-weight:600;color:var(--ink);">${escapeHtml(item.english)}</div>
                 ${item.grammarNote ? `<p style="font-size:0.84rem;color:var(--muted);margin-top:0.4rem;">${escapeHtml(item.grammarNote)}</p>` : ''}
               </div>
-            ` : `<span style="font-size:0.82rem;color:var(--faint);margin-top:0.5rem;">Tap card to reveal English meaning</span>`}
+            ` : `<span style="font-size:0.82rem;color:var(--muted);margin-top:0.5rem;">Tap card to reveal English meaning</span>`}
           </div>
         `;
       } else if (step.type === 'builder') {
@@ -5503,7 +5511,7 @@
           ? step.builderPicked.map((bIdx, pos) =>
               `<button type="button" data-action="lesson-remove-tile" data-pos="${pos}" ${step.answered ? 'disabled' : ''} class="word-tile placed">${escapeHtml(step.builderBank[bIdx])}</button>`
             ).join('')
-          : `<span style="font-size:0.88rem;color:var(--faint);">Tap the French words below in order…</span>`;
+          : `<span style="font-size:0.88rem;color:var(--muted);">Tap the French words below in order…</span>`;
 
         const bankHtml = step.builderBank.map((word, bIdx) => {
           const used = step.builderPicked.includes(bIdx);
