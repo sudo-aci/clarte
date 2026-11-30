@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T10:14:02Z",
+  "generatedAt": "2026-11-30T12:36:57Z",
   "totalItems": 105,
   "units": [
     {
@@ -21,7 +21,90 @@
           "fr": "Enchanté, je m'appelle Lucas.",
           "en": "Nice to meet you, my name is Lucas."
         }
-      ]
+      ],
+      "lessonTitles": [
+        "Bonjour, Register & Greetings",
+        "Politeness & Communication Lifelines",
+        "Origins, Numbers & Spelling"
+      ],
+      "miniStory": {
+        "id": "story-u01-lyon",
+        "title": "First Morning in Lyon",
+        "context": "Hotel Lobby & Street · 9:15 a.m.",
+        "beats": [
+          {
+            "speaker": "Réceptionniste",
+            "fr": "Bonjour monsieur ! Comment allez-vous ce matin ?",
+            "en": "Good morning sir! How are you doing this morning?"
+          },
+          {
+            "speaker": "Lucas",
+            "fr": "Bonjour ! Très bien, merci. Excusez-moi, je cherche une boulangerie.",
+            "en": "Hello! Very well, thank you. Excuse me, I'm looking for a bakery.",
+            "checkpoint": {
+              "kind": "next_line",
+              "prompt": "Greet the receptionist politely and say you're doing very well:",
+              "options": [
+                "Bonjour ! Très bien, merci. Excusez-moi, je cherche une boulangerie.",
+                "Salut ! Ça roule, où est le pain ?",
+                "Bonne nuit monsieur, au revoir !",
+                "De rien, je m'appelle Lucas."
+              ],
+              "correctIndex": 0,
+              "explanation": "Open with 'Bonjour', reply politely ('Très bien, merci'), and keep 'vous' register ('Excusez-moi')."
+            }
+          },
+          {
+            "speaker": "Réceptionniste",
+            "fr": "Il y a la boulangerie Saint-Paul juste à côté, au numéro vingt.",
+            "en": "There's the Saint-Paul bakery right next door, at number twenty."
+          },
+          {
+            "speaker": "Lucas",
+            "fr": "Pardon, pouvez-vous répéter le numéro plus lentement, s'il vous plaît ?",
+            "en": "Sorry, can you repeat the number more slowly, please?",
+            "checkpoint": {
+              "kind": "next_line",
+              "prompt": "The receptionist spoke fast. Politely ask them to repeat the number more slowly:",
+              "options": [
+                "Pardon, pouvez-vous répéter le numéro plus lentement, s'il vous plaît ?",
+                "Répète maintenant, s'il te plaît !",
+                "Je parle très bien français, merci.",
+                "Bonsoir, comment ça s'écrit ?"
+              ],
+              "correctIndex": 0,
+              "explanation": "'Pouvez-vous répéter ... plus lentement, s'il vous plaît ?' is your #1 polite A0 lifeline."
+            }
+          },
+          {
+            "speaker": "Réceptionniste",
+            "fr": "Bien sûr ! Numéro vingt — deux, zéro. Vous venez d'où ?",
+            "en": "Of course! Number twenty — two, zero. Where are you from?"
+          },
+          {
+            "speaker": "Lucas",
+            "fr": "Je viens des États-Unis, mais j'habite à Lyon maintenant. Merci beaucoup, bonne journée !",
+            "en": "I'm from the United States, but I live in Lyon now. Thank you very much, have a nice day!",
+            "checkpoint": {
+              "kind": "comprehension",
+              "prompt": "What did we just learn about Lucas?",
+              "options": [
+                "He is from the United States and now lives in Lyon.",
+                "He is looking for the train station at night.",
+                "He works at the Saint-Paul bakery.",
+                "He doesn't want to speak any French."
+              ],
+              "correctIndex": 0,
+              "explanation": "'Je viens des États-Unis' = I'm from the US; 'j'habite à Lyon maintenant' = I live in Lyon now."
+            }
+          },
+          {
+            "speaker": "Réceptionniste",
+            "fr": "Bienvenue à Lyon alors ! Je vous en prie, bonne journée !",
+            "en": "Welcome to Lyon then! You're very welcome, have a great day!"
+          }
+        ]
+      }
     },
     {
       "id": "u02-a0-gender-cafe",
@@ -41,6 +124,11 @@
           "fr": "Il y a une pharmacie près d'ici ?",
           "en": "Is there a pharmacy near here?"
         }
+      ],
+      "lessonTitles": [
+        "Gender, Articles & Places",
+        "At the Café & Bakery Counter",
+        "Water, Cards & Train Tickets"
       ]
     },
     {
@@ -61,6 +149,11 @@
           "fr": "Je n'ai pas le temps aujourd'hui.",
           "en": "I don't have time today."
         }
+      ],
+      "lessonTitles": [
+        "Être, Avoir & Negation",
+        "On = We & Everyday Needs",
+        "Age, Feelings & Agreement"
       ]
     },
     {
@@ -81,6 +174,10 @@
           "fr": "Je travaille à distance le vendredi.",
           "en": "I work remotely on Fridays."
         }
+      ],
+      "lessonTitles": [
+        "Regular -er Verbs & Spoken Questions",
+        "Preferences, Habits & Frequency"
       ]
     },
     {
@@ -101,6 +198,10 @@
           "fr": "Vous prenez la ligne quatre jusqu'à Châtelet.",
           "en": "Take line 4 to Châtelet."
         }
+      ],
+      "lessonTitles": [
+        "Aller, Venir, Prendre & Clock Time",
+        "Directions, Days & City Transit"
       ]
     },
     {
@@ -121,6 +222,10 @@
           "fr": "Je ne prends pas de sucre.",
           "en": "I don't take any sugar."
         }
+      ],
+      "lessonTitles": [
+        "Modals, Partitives & Carafe d'eau",
+        "Bistro, Shopping & Hotel Requests"
       ]
     },
     {
@@ -141,6 +246,10 @@
           "fr": "C'est mon amie d'enfance.",
           "en": "She's my childhood friend."
         }
+      ],
+      "lessonTitles": [
+        "Possessives, Reflexives & Weather",
+        "Family, Regular -ir Verbs & Adjectives"
       ]
     },
     {
@@ -255,8 +364,8 @@
       "source": "Clarté Curated Curriculum",
       "file": "data/packs/u01-a0-bonjour.json",
       "itemCount": 12,
-      "sizeBytes": 29942,
-      "sha256": "749f92117679312b",
+      "sizeBytes": 31167,
+      "sha256": "6f9089757492ad75",
       "default": true,
       "unitNumber": 1
     },
@@ -270,8 +379,8 @@
       "source": "Clarté Curated Curriculum",
       "file": "data/packs/u02-a0-gender-cafe.json",
       "itemCount": 12,
-      "sizeBytes": 30177,
-      "sha256": "f36b8351b9ea0acb",
+      "sizeBytes": 31094,
+      "sha256": "14575c4de1c8b97b",
       "default": true,
       "unitNumber": 2
     },
@@ -285,8 +394,8 @@
       "source": "Clarté Curated Curriculum",
       "file": "data/packs/u03-a0-etre-avoir.json",
       "itemCount": 11,
-      "sizeBytes": 28441,
-      "sha256": "8a2ddd9a9c48e33a",
+      "sizeBytes": 28895,
+      "sha256": "c4677dd3e21d75d6",
       "default": true,
       "unitNumber": 3
     },
@@ -300,8 +409,8 @@
       "source": "Clarté Curated Curriculum",
       "file": "data/packs/u04-a1-present-questions.json",
       "itemCount": 10,
-      "sizeBytes": 27789,
-      "sha256": "31ce8c3555ed5252",
+      "sizeBytes": 28243,
+      "sha256": "ea6486bc22241a2f",
       "default": true,
       "unitNumber": 4
     },
@@ -315,8 +424,8 @@
       "source": "Clarté Curated Curriculum",
       "file": "data/packs/u05-a1-city-movement.json",
       "itemCount": 10,
-      "sizeBytes": 28268,
-      "sha256": "30d4f58d7211b51b",
+      "sizeBytes": 28700,
+      "sha256": "bb7be7857d3eedfd",
       "default": true,
       "unitNumber": 5
     },
@@ -330,8 +439,8 @@
       "source": "Clarté Curated Curriculum",
       "file": "data/packs/u06-a1-modals-food.json",
       "itemCount": 10,
-      "sizeBytes": 28488,
-      "sha256": "5aea720f8844daa9",
+      "sizeBytes": 29146,
+      "sha256": "e743b886f1b60c0f",
       "default": true,
       "unitNumber": 6
     },
@@ -345,8 +454,8 @@
       "source": "Clarté Curated Curriculum",
       "file": "data/packs/u07-a1-daily-reflexives.json",
       "itemCount": 10,
-      "sizeBytes": 29114,
-      "sha256": "f9f1a5cceca07553",
+      "sizeBytes": 29561,
+      "sha256": "7bec790d46a89582",
       "default": true,
       "unitNumber": 7
     },
@@ -360,8 +469,8 @@
       "source": "Clarté Curated Curriculum",
       "file": "data/packs/u08-a2-futur-proche.json",
       "itemCount": 6,
-      "sizeBytes": 16917,
-      "sha256": "ecd12a91a6ec7357",
+      "sizeBytes": 17223,
+      "sha256": "3815217e86b2dc49",
       "default": true,
       "unitNumber": 8
     },
@@ -375,8 +484,8 @@
       "source": "Clarté Curated Curriculum",
       "file": "data/packs/u09-a2-passe-avoir.json",
       "itemCount": 6,
-      "sizeBytes": 16819,
-      "sha256": "f63fb8e7c6f67b1d",
+      "sizeBytes": 17074,
+      "sha256": "9704db8564060c14",
       "default": true,
       "unitNumber": 9
     },
@@ -390,8 +499,8 @@
       "source": "Clarté Curated Curriculum",
       "file": "data/packs/u10-a2-passe-etre-pronouns.json",
       "itemCount": 6,
-      "sizeBytes": 18231,
-      "sha256": "28481af88834aa3d",
+      "sizeBytes": 18477,
+      "sha256": "557ac11d2dc98a6b",
       "default": true,
       "unitNumber": 10
     },
@@ -405,8 +514,8 @@
       "source": "Clarté Curated Curriculum",
       "file": "data/packs/u11-a2-imparfait-stories.json",
       "itemCount": 6,
-      "sizeBytes": 17772,
-      "sha256": "1f96e293b4331c57",
+      "sizeBytes": 18028,
+      "sha256": "268a146c1d4b1986",
       "default": true,
       "unitNumber": 11
     },
@@ -420,8 +529,8 @@
       "source": "Clarté Curated Curriculum",
       "file": "data/packs/u12-a2-connectors-nuance.json",
       "itemCount": 6,
-      "sizeBytes": 19125,
-      "sha256": "d2965a40c98b814f",
+      "sizeBytes": 19431,
+      "sha256": "75238a2ce67cb7e6",
       "default": true,
       "unitNumber": 12
     }

@@ -11,6 +11,8 @@ VALID_CEFR = ("A0", "A1", "A2")
 VALID_KINDS = ("phrase", "noun", "verb", "pattern")
 VALID_CATEGORIES = ("Survival", "Everyday", "Grammar", "Social")
 VALID_GENDERS = ("m", "f", "pl", None)
+VALID_SCENARIO_TAGS = ("travel", "dining", "conversation", "daily", "health")
+VALID_CHECKPOINT_KINDS = ("next_line", "comprehension")
 
 FRENCH_STOPWORDS = {
     "le", "la", "les", "un", "une", "des", "du", "de", "au", "aux", "ce", "cet",
@@ -41,6 +43,89 @@ CURRICULUM_UNITS: list[dict[str, Any]] = [
             {"fr": "Bonjour, excusez-moi !", "en": "Hello, excuse me!"},
             {"fr": "Enchanté, je m'appelle Lucas.", "en": "Nice to meet you, my name is Lucas."},
         ],
+        "lessonTitles": [
+            "Bonjour, Register & Greetings",
+            "Politeness & Communication Lifelines",
+            "Origins, Numbers & Spelling",
+        ],
+        "miniStory": {
+            "id": "story-u01-lyon",
+            "title": "First Morning in Lyon",
+            "context": "Hotel Lobby & Street · 9:15 a.m.",
+            "beats": [
+                {
+                    "speaker": "Réceptionniste",
+                    "fr": "Bonjour monsieur ! Comment allez-vous ce matin ?",
+                    "en": "Good morning sir! How are you doing this morning?",
+                },
+                {
+                    "speaker": "Lucas",
+                    "fr": "Bonjour ! Très bien, merci. Excusez-moi, je cherche une boulangerie.",
+                    "en": "Hello! Very well, thank you. Excuse me, I'm looking for a bakery.",
+                    "checkpoint": {
+                        "kind": "next_line",
+                        "prompt": "Greet the receptionist politely and say you're doing very well:",
+                        "options": [
+                            "Bonjour ! Très bien, merci. Excusez-moi, je cherche une boulangerie.",
+                            "Salut ! Ça roule, où est le pain ?",
+                            "Bonne nuit monsieur, au revoir !",
+                            "De rien, je m'appelle Lucas.",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "Open with 'Bonjour', reply politely ('Très bien, merci'), and keep 'vous' register ('Excusez-moi').",
+                    },
+                },
+                {
+                    "speaker": "Réceptionniste",
+                    "fr": "Il y a la boulangerie Saint-Paul juste à côté, au numéro vingt.",
+                    "en": "There's the Saint-Paul bakery right next door, at number twenty.",
+                },
+                {
+                    "speaker": "Lucas",
+                    "fr": "Pardon, pouvez-vous répéter le numéro plus lentement, s'il vous plaît ?",
+                    "en": "Sorry, can you repeat the number more slowly, please?",
+                    "checkpoint": {
+                        "kind": "next_line",
+                        "prompt": "The receptionist spoke fast. Politely ask them to repeat the number more slowly:",
+                        "options": [
+                            "Pardon, pouvez-vous répéter le numéro plus lentement, s'il vous plaît ?",
+                            "Répète maintenant, s'il te plaît !",
+                            "Je parle très bien français, merci.",
+                            "Bonsoir, comment ça s'écrit ?",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "'Pouvez-vous répéter ... plus lentement, s'il vous plaît ?' is your #1 polite A0 lifeline.",
+                    },
+                },
+                {
+                    "speaker": "Réceptionniste",
+                    "fr": "Bien sûr ! Numéro vingt — deux, zéro. Vous venez d'où ?",
+                    "en": "Of course! Number twenty — two, zero. Where are you from?",
+                },
+                {
+                    "speaker": "Lucas",
+                    "fr": "Je viens des États-Unis, mais j'habite à Lyon maintenant. Merci beaucoup, bonne journée !",
+                    "en": "I'm from the United States, but I live in Lyon now. Thank you very much, have a nice day!",
+                    "checkpoint": {
+                        "kind": "comprehension",
+                        "prompt": "What did we just learn about Lucas?",
+                        "options": [
+                            "He is from the United States and now lives in Lyon.",
+                            "He is looking for the train station at night.",
+                            "He works at the Saint-Paul bakery.",
+                            "He doesn't want to speak any French.",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "'Je viens des États-Unis' = I'm from the US; 'j'habite à Lyon maintenant' = I live in Lyon now.",
+                    },
+                },
+                {
+                    "speaker": "Réceptionniste",
+                    "fr": "Bienvenue à Lyon alors ! Je vous en prie, bonne journée !",
+                    "en": "Welcome to Lyon then! You're very welcome, have a great day!",
+                },
+            ],
+        },
     },
     {
         "id": "u02-a0-gender-cafe",
@@ -57,6 +142,11 @@ CURRICULUM_UNITS: list[dict[str, Any]] = [
         "examples": [
             {"fr": "la boulangerie · une boulangerie", "en": "the bakery · a bakery"},
             {"fr": "Il y a une pharmacie près d'ici ?", "en": "Is there a pharmacy near here?"},
+        ],
+        "lessonTitles": [
+            "Gender, Articles & Places",
+            "At the Café & Bakery Counter",
+            "Water, Cards & Train Tickets",
         ],
     },
     {
@@ -75,6 +165,11 @@ CURRICULUM_UNITS: list[dict[str, Any]] = [
             {"fr": "J'ai faim, on est en avance.", "en": "I'm hungry, we're early."},
             {"fr": "Je n'ai pas le temps aujourd'hui.", "en": "I don't have time today."},
         ],
+        "lessonTitles": [
+            "Être, Avoir & Negation",
+            "On = We & Everyday Needs",
+            "Age, Feelings & Agreement",
+        ],
     },
     {
         "id": "u04-a1-present-questions",
@@ -91,6 +186,10 @@ CURRICULUM_UNITS: list[dict[str, Any]] = [
         "examples": [
             {"fr": "Où est-ce que tu habites ?", "en": "Where do you live?"},
             {"fr": "Je travaille à distance le vendredi.", "en": "I work remotely on Fridays."},
+        ],
+        "lessonTitles": [
+            "Regular -er Verbs & Spoken Questions",
+            "Preferences, Habits & Frequency",
         ],
     },
     {
@@ -109,6 +208,10 @@ CURRICULUM_UNITS: list[dict[str, Any]] = [
             {"fr": "Je vais au marché à neuf heures.", "en": "I'm going to the market at nine o'clock."},
             {"fr": "Vous prenez la ligne quatre jusqu'à Châtelet.", "en": "Take line 4 to Châtelet."},
         ],
+        "lessonTitles": [
+            "Aller, Venir, Prendre & Clock Time",
+            "Directions, Days & City Transit",
+        ],
     },
     {
         "id": "u06-a1-modals-food",
@@ -126,6 +229,10 @@ CURRICULUM_UNITS: list[dict[str, Any]] = [
             {"fr": "Je voudrais un café allongé, s'il vous plaît.", "en": "I'd like an americano, please."},
             {"fr": "Je ne prends pas de sucre.", "en": "I don't take any sugar."},
         ],
+        "lessonTitles": [
+            "Modals, Partitives & Carafe d'eau",
+            "Bistro, Shopping & Hotel Requests",
+        ],
     },
     {
         "id": "u07-a1-daily-reflexives",
@@ -142,6 +249,10 @@ CURRICULUM_UNITS: list[dict[str, Any]] = [
         "examples": [
             {"fr": "Je me lève tôt la semaine.", "en": "I get up early on weekdays."},
             {"fr": "C'est mon amie d'enfance.", "en": "She's my childhood friend."},
+        ],
+        "lessonTitles": [
+            "Possessives, Reflexives & Weather",
+            "Family, Regular -ir Verbs & Adjectives",
         ],
     },
     {
@@ -456,6 +567,108 @@ def normalize_verb_mini(raw_verb: Any) -> dict[str, Any] | None:
     }
 
 
+TAG_ALIASES: dict[str, str] = {
+    "travel": "travel",
+    "transit": "travel",
+    "hotel": "travel",
+    "airport": "travel",
+    "directions": "travel",
+    "dining": "dining",
+    "food": "dining",
+    "cafe": "dining",
+    "café": "dining",
+    "restaurant": "dining",
+    "market": "dining",
+    "conversation": "conversation",
+    "conversations": "conversation",
+    "social": "conversation",
+    "smalltalk": "conversation",
+    "greetings": "conversation",
+    "daily": "daily",
+    "everyday": "daily",
+    "routine": "daily",
+    "shopping": "daily",
+    "home": "daily",
+    "work": "daily",
+    "health": "health",
+    "pharmacy": "health",
+    "emergency": "health",
+    "help": "health",
+}
+
+
+def normalize_tags(
+    raw_tags: Any,
+    *,
+    french: str = "",
+    english: str = "",
+    unit_id: str = "",
+    category: str = "",
+) -> list[str]:
+    """Normalize explicit scenario tags or infer practical tags from card content."""
+    tags: list[str] = []
+    if isinstance(raw_tags, (list, tuple)):
+        for raw_t in raw_tags:
+            key = str(raw_t or "").strip().lower()
+            mapped = TAG_ALIASES.get(key)
+            if mapped and mapped in VALID_SCENARIO_TAGS and mapped not in tags:
+                tags.append(mapped)
+
+    if tags:
+        return tags
+
+    haystack = f"{french} {english} {unit_id}".lower()
+    if any(
+        kw in haystack
+        for kw in (
+            "mal à", "fièvre", "gorge", "pharmacie", "médecin", "allergique",
+            "besoin d'aide", "urgence", "secours", "perdu",
+        )
+    ):
+        tags.append("health")
+    if any(
+        kw in haystack
+        for kw in (
+            "hôtel", "hotel", "train", "métro", "subway", "gare", "quai", "billet",
+            "ticket", "aller-retour", "rue", "droite", "gauche", "tout droit",
+            "aéroport", "réservation", "valise", "correspondance", "composter",
+            "vélo", "à pied", "toilettes", "sortie", "corse", "voyage",
+        )
+    ):
+        tags.append("travel")
+    if any(
+        kw in haystack
+        for kw in (
+            "café", "boulangerie", "croissant", "baguette", "addition", "emporter",
+            "eau", "pain", "soupe", "sucre", "carafe", "végétarien", "délicieux",
+            "manger", "boire", "boire un verre", "faim", "soif", "restaurant", "table",
+        )
+    ):
+        tags.append("dining")
+    if any(
+        kw in haystack
+        for kw in (
+            "bonjour", "bonsoir", "salut", "enchanté", "m'appelle", "s'il vous plaît",
+            "merci", "répéter", "au revoir", "comprends", "parler", "ça te dit",
+            "avec plaisir", "ton message", "t'appeler", "parce que", "pourrais",
+        )
+    ) or category == "Social":
+        tags.append("conversation")
+
+    if not tags or any(
+        kw in haystack
+        for kw in (
+            "habite", "travaille", "appartement", "quartier", "podcast", "acheter",
+            "courses", "essayer", "taille", "lève", "couche", "manteau", "famille",
+            "frère", "sœur", "parents", "météo", "temps fait-il", "matin",
+        )
+    ):
+        if "daily" not in tags:
+            tags.append("daily")
+
+    return tags or ["daily"]
+
+
 def normalize_item(
     raw: dict[str, Any],
     *,
@@ -611,6 +824,13 @@ def normalize_item(
         ]
 
     verb_mini = normalize_verb_mini(raw.get("verbMini"))
+    tags = normalize_tags(
+        raw.get("tags"),
+        french=french,
+        english=english,
+        unit_id=unit_id,
+        category=category,
+    )
 
     item: dict[str, Any] = {
         "id": item_id,
@@ -618,6 +838,7 @@ def normalize_item(
         "cefr": cefr,
         "kind": kind,
         "category": category,
+        "tags": tags,
         "french": french,
         "english": english,
         "ipa": ipa,
@@ -646,6 +867,79 @@ def normalize_item(
     if raw.get("source"):
         item["source"] = str(raw["source"])
     return item
+
+
+def validate_mini_story(story: Any, unit_id: str = "") -> list[str]:
+    """Validate optional unit-level Duolingo-style Mini-Story schema."""
+    prefix = f"unit '{unit_id}' miniStory" if unit_id else "miniStory"
+    if not isinstance(story, dict):
+        return [f"{prefix} must be an object"]
+    errors: list[str] = []
+    for req_field in ("id", "title", "context"):
+        val = story.get(req_field)
+        if not isinstance(val, str) or not val.strip():
+            errors.append(f"{prefix}.{req_field} must be a non-empty string")
+    beats = story.get("beats")
+    if not isinstance(beats, list) or len(beats) < 4:
+        errors.append(f"{prefix}.beats must be a list of at least 4 story beats")
+        return errors
+
+    checkpoint_count = 0
+    for b_i, beat in enumerate(beats):
+        if not isinstance(beat, dict):
+            errors.append(f"{prefix}.beats[{b_i}] must be an object")
+            continue
+        for bf in ("speaker", "fr", "en"):
+            bval = beat.get(bf)
+            if not isinstance(bval, str) or not bval.strip():
+                errors.append(f"{prefix}.beats[{b_i}].{bf} must be a non-empty string")
+        cp = beat.get("checkpoint")
+        if cp is not None:
+            checkpoint_count += 1
+            if not isinstance(cp, dict):
+                errors.append(f"{prefix}.beats[{b_i}].checkpoint must be an object")
+                continue
+            if cp.get("kind") not in VALID_CHECKPOINT_KINDS:
+                errors.append(
+                    f"{prefix}.beats[{b_i}].checkpoint.kind must be one of {VALID_CHECKPOINT_KINDS}"
+                )
+            if not isinstance(cp.get("prompt"), str) or not cp["prompt"].strip():
+                errors.append(f"{prefix}.beats[{b_i}].checkpoint.prompt must be a non-empty string")
+            opts = cp.get("options")
+            if not isinstance(opts, list) or len(opts) != 4 or len(set(opts)) < 4:
+                errors.append(f"{prefix}.beats[{b_i}].checkpoint.options must be 4 distinct strings")
+            c_idx = cp.get("correctIndex")
+            if not isinstance(c_idx, int) or not (0 <= c_idx < 4):
+                errors.append(f"{prefix}.beats[{b_i}].checkpoint.correctIndex must be an integer 0..3")
+            if not isinstance(cp.get("explanation"), str) or not cp["explanation"].strip():
+                errors.append(f"{prefix}.beats[{b_i}].checkpoint.explanation must be a non-empty string")
+
+    if checkpoint_count < 2:
+        errors.append(f"{prefix} must include at least 2 interactive checkpoints")
+    return errors
+
+
+def validate_unit_meta(unit: dict[str, Any]) -> list[str]:
+    """Validate a curriculum unit entry in CURRICULUM_UNITS / manifest['units']."""
+    errors: list[str] = []
+    uid = str(unit.get("id") or "<missing-unit-id>")
+    for req in ("id", "cefr", "category", "name", "description", "grammarBrief", "soundFocus"):
+        val = unit.get(req)
+        if not isinstance(val, str) or not val.strip():
+            errors.append(f"Unit '{uid}' missing non-empty string '{req}'")
+    if unit.get("cefr") not in VALID_CEFR:
+        errors.append(f"Unit '{uid}' has invalid cefr '{unit.get('cefr')}'")
+    if unit.get("category") not in VALID_CATEGORIES:
+        errors.append(f"Unit '{uid}' has invalid category '{unit.get('category')}'")
+    lesson_titles = unit.get("lessonTitles")
+    if lesson_titles is not None:
+        if not isinstance(lesson_titles, list) or not lesson_titles or any(
+            not isinstance(t, str) or not t.strip() for t in lesson_titles
+        ):
+            errors.append(f"Unit '{uid}' lessonTitles must be a non-empty list of strings")
+    if unit.get("miniStory") is not None:
+        errors.extend(validate_mini_story(unit["miniStory"], unit_id=uid))
+    return errors
 
 
 def validate_item(item: dict[str, Any]) -> list[str]:
@@ -683,6 +977,13 @@ def validate_item(item: dict[str, Any]) -> list[str]:
         errors.append(f"Invalid category '{item.get('category')}' (expected one of {VALID_CATEGORIES})")
     if item.get("gender") not in VALID_GENDERS:
         errors.append(f"Invalid gender '{item.get('gender')}'")
+
+    tags = item.get("tags")
+    if tags is not None:
+        if not isinstance(tags, list) or not tags:
+            errors.append("tags must be a non-empty list when present")
+        elif len(set(tags)) != len(tags) or any(t not in VALID_SCENARIO_TAGS for t in tags):
+            errors.append(f"tags must be unique values from {VALID_SCENARIO_TAGS}")
 
     if item.get("kind") == "noun":
         if item.get("gender") not in {"m", "f", "pl"}:

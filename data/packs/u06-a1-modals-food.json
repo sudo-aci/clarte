@@ -17,6 +17,10 @@
       "cefr": "A1",
       "kind": "verb",
       "category": "Social",
+      "tags": [
+        "dining",
+        "conversation"
+      ],
       "french": "vouloir — je voudrais un croissant, s'il vous plaît",
       "english": "to want · 'je voudrais' (I would like)",
       "ipa": "/vu.lwaʁ ʒə vu.dʁɛ œ̃ kʁwa.sɑ̃/",
@@ -100,6 +104,9 @@
       "cefr": "A1",
       "kind": "verb",
       "category": "Social",
+      "tags": [
+        "conversation"
+      ],
       "french": "pouvoir — je peux payer par carte ?",
       "english": "can / to be able to",
       "ipa": "/pu.vwaʁ ʒə pø pe.je paʁ kaʁt/",
@@ -179,6 +186,10 @@
       "cefr": "A1",
       "kind": "verb",
       "category": "Social",
+      "tags": [
+        "travel",
+        "conversation"
+      ],
       "french": "devoir — je dois y aller · vous devez composter",
       "english": "must / to have to",
       "ipa": "/də.vwaʁ ʒə dwa i a.le/",
@@ -259,6 +270,10 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Social",
+      "tags": [
+        "dining",
+        "conversation"
+      ],
       "french": "du pain, de la soupe, de l'eau → pas de sucre",
       "english": "Partitive articles ('some/any') & negation collapse",
       "ipa": "/dy pɛ̃ də la sup də lo pa də sykʁ/",
@@ -329,6 +344,10 @@
       "cefr": "A1",
       "kind": "phrase",
       "category": "Social",
+      "tags": [
+        "dining",
+        "conversation"
+      ],
       "french": "Une carafe d'eau, s'il vous plaît !",
       "english": "A pitcher of tap water, please! (free at every French restaurant)",
       "ipa": "/yn ka.ʁaf do sil vu plɛ/",
@@ -400,6 +419,10 @@
       "cefr": "A1",
       "kind": "verb",
       "category": "Social",
+      "tags": [
+        "conversation",
+        "daily"
+      ],
       "french": "faire — je fais les courses · vous faites du sport ?",
       "english": "to do / to make (+ sports, chores & activities)",
       "ipa": "/fɛʁ ʒə fɛ le kuʁs vu fɛt dy spɔʁ/",
@@ -481,6 +504,11 @@
       "cefr": "A1",
       "kind": "phrase",
       "category": "Social",
+      "tags": [
+        "health",
+        "dining",
+        "conversation"
+      ],
       "french": "Je suis végétarien(ne) · Je suis allergique aux noix.",
       "english": "I'm vegetarian · I'm allergic to nuts.",
       "ipa": "/ʒə sɥi ve.ʒe.ta.ʁjɛ̃ ʒə sɥi.z‿a.lɛʁ.ʒik o nwa/",
@@ -550,6 +578,10 @@
       "cefr": "A1",
       "kind": "phrase",
       "category": "Social",
+      "tags": [
+        "dining",
+        "conversation"
+      ],
       "french": "L'addition, s'il vous plaît ! · C'était délicieux.",
       "english": "The check, please! · It was delicious.",
       "ipa": "/la.di.sjɔ̃ sil vu plɛ se.tɛ de.li.sjø/",
@@ -618,6 +650,10 @@
       "cefr": "A1",
       "kind": "phrase",
       "category": "Social",
+      "tags": [
+        "conversation",
+        "daily"
+      ],
       "french": "Je peux essayer ? · Vous avez la taille au-dessus ?",
       "english": "Can I try it on? · Do you have the next size up?",
       "ipa": "/ʒə pø e.sɛ.je vu.z‿a.ve la taj o də.sy/",
@@ -686,6 +722,10 @@
       "cefr": "A1",
       "kind": "phrase",
       "category": "Social",
+      "tags": [
+        "travel",
+        "conversation"
+      ],
       "french": "J'ai une réservation au nom de… · Le petit déjeuner est inclus ?",
       "english": "I have a reservation under the name… · Is breakfast included?",
       "ipa": "/ʒe yn ʁe.zɛʁ.va.sjɔ̃ o nɔ̃ də lə pə.ti de.ʒœ.ne ɛ.t‿ɛ̃.kly/",

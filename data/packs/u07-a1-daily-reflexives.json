@@ -17,6 +17,9 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "mon frère, ma sœur, mes amis · mon amie !",
       "english": "Possessive adjectives (matching the noun owned, NOT the owner)",
       "ipa": "/mɔ̃ fʁɛʁ ma sœʁ me.z‿a.mi mɔ̃.n‿a.mi/",
@@ -87,6 +90,9 @@
       "cefr": "A1",
       "kind": "verb",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "se lever — je me lève à sept heures",
       "english": "to get up (reflexive daily-routine verbs)",
       "ipa": "/sə lə.ve ʒə mə lɛv a sɛ.t‿œʁ/",
@@ -169,6 +175,9 @@
       "cefr": "A1",
       "kind": "phrase",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "On se dépêche ! · Je me prépare en dix minutes.",
       "english": "Let's hurry up! · I get ready in ten minutes.",
       "ipa": "/ɔ̃ sə de.pɛʃ ʒə mə pʁe.paʁ ɑ̃ di mi.nyt/",
@@ -241,6 +250,10 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "dining",
+        "daily"
+      ],
       "french": "Quel temps fait-il ? — Il fait beau, mais il pleut demain.",
       "english": "What's the weather like? — It's nice out, but it's raining tomorrow.",
       "ipa": "/kɛl tɑ̃ fɛ.t‿il il fɛ bo mɛ il plø də.mɛ̃/",
@@ -311,6 +324,10 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "dining",
+        "daily"
+      ],
       "french": "Ce manteau vert · Cet immeuble · Cette veste",
       "english": "Demonstrative adjectives ('this / that': ce, cet, cette, ces)",
       "ipa": "/sə mɑ̃.to vɛʁ sɛ.t‿i.mœbl sɛt vɛst/",
@@ -378,6 +395,9 @@
       "cefr": "A1",
       "kind": "verb",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "finir & choisir — on choisit ensemble ?",
       "english": "Regular -ir verbs (-is, -is, -it, -issons, -issez, -issent)",
       "ipa": "/fi.niʁ ʃwa.ziʁ ɔ̃ ʃwa.zi ɑ̃.sɑ̃bl/",
@@ -459,6 +479,9 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "mes parents · mon mari · ma femme · mes enfants",
       "english": "my parents · my husband · my wife · my children",
       "ipa": "/me pa.ʁɑ̃ mɔ̃ ma.ʁi ma fam me.z‿ɑ̃.fɑ̃/",
@@ -527,6 +550,9 @@
       "cefr": "A1",
       "kind": "verb",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "se coucher & s'habiller — Je me couche vers vingt-trois heures.",
       "english": "to go to bed & to get dressed — I go to bed around 11 p.m.",
       "ipa": "/sə ku.ʃe sa.bi.je ʒə mə kuʃ vɛʁ vɛ̃t.tʁwa.z‿œʁ/",
@@ -607,6 +633,9 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "le matin · l'après-midi · le soir · tous les jours",
       "english": "in the morning · in the afternoon · in the evening · every day",
       "ipa": "/lə ma.tɛ̃ la.pʁɛ.mi.di lə swaʁ tu le ʒuʁ/",
@@ -677,6 +706,9 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "dining"
+      ],
       "french": "un sac noir · une chemise bleue · un petit café",
       "english": "a black bag · a blue shirt · a small coffee (adjective placement)",
       "ipa": "/œ̃ sak nwaʁ yn ʃə.miz blø œ̃ pə.ti ka.fe/",

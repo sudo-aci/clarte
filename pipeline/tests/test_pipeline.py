@@ -19,9 +19,12 @@ from pipeline.schema import (
     dedupe_items,
     make_stable_id,
     normalize_item,
+    normalize_tags,
     strip_accents,
     tokenize_builder,
     validate_item,
+    validate_mini_story,
+    validate_unit_meta,
 )
 
 
@@ -67,7 +70,47 @@ class SchemaTests(unittest.TestCase):
         assert card is not None
         self.assertEqual(card["articlePair"], "la pharmacie · une pharmacie")
         self.assertEqual(card["ipa"], "/la faʁ.ma.si/")
+        self.assertIn("health", card["tags"])
         self.assertEqual(validate_item(card), [])
+
+    def test_scenario_tags_aliases_and_validation(self) -> None:
+        tags = normalize_tags(["Transit", "restaurant", "transit", "smalltalk"])
+        self.assertEqual(tags, ["travel", "dining", "conversation"])
+
+        inferred = normalize_tags(None, french="Un billet de train", english="A train ticket")
+        self.assertIn("travel", inferred)
+
+        card = normalize_item({"french": "Bonjour !", "english": "Hello!"})
+        assert card is not None
+        bad = dict(card)
+        bad["tags"] = ["invalid_tag"]
+        self.assertTrue(any("tags" in e for e in validate_item(bad)))
+
+    def test_unit_meta_and_mini_story_validation(self) -> None:
+        for unit in CURRICULUM_UNITS:
+            self.assertEqual(validate_unit_meta(unit), [], f"Invalid unit meta: {unit.get('id')}")
+        self.assertIn("miniStory", CURRICULUM_UNITS[0])
+
+        bad_story = {
+            "id": "bad-1",
+            "title": "Too Short",
+            "context": "Café",
+            "beats": [{"speaker": "A", "fr": "Bonjour", "en": "Hello"}],
+        }
+        self.assertTrue(any("beats" in e for e in validate_mini_story(bad_story)))
+
+        no_cp_story = {
+            "id": "bad-2",
+            "title": "No Checkpoints",
+            "context": "Café",
+            "beats": [
+                {"speaker": "A", "fr": "Un", "en": "One"},
+                {"speaker": "B", "fr": "Deux", "en": "Two"},
+                {"speaker": "A", "fr": "Trois", "en": "Three"},
+                {"speaker": "B", "fr": "Quatre", "en": "Four"},
+            ],
+        }
+        self.assertTrue(any("checkpoints" in e for e in validate_mini_story(no_cp_story)))
 
     def test_dedupe_keeps_richest_card(self) -> None:
         thin = normalize_item({"french": "Salut !", "english": "Hi!", "grammarNote": "Short."})

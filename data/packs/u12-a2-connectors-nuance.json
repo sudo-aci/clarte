@@ -17,6 +17,9 @@
       "cefr": "A2",
       "kind": "pattern",
       "category": "Social",
+      "tags": [
+        "conversation"
+      ],
       "french": "J'apprends le français depuis six mois.",
       "english": "I have been learning French for six months ('depuis' + PRESENT!)",
       "ipa": "/ʒa.pʁɑ̃ lə fʁɑ̃.sɛ də.pɥi si mwa/",
@@ -84,6 +87,9 @@
       "cefr": "A2",
       "kind": "pattern",
       "category": "Social",
+      "tags": [
+        "conversation"
+      ],
       "french": "parce que, donc, pourtant, pendant que",
       "english": "Core A2 connectors (because, so/therefore, yet/however, while)",
       "ipa": "/paʁs kə dɔ̃k puʁ.tɑ̃ pɑ̃.dɑ̃ kə/",
@@ -155,6 +161,9 @@
       "cefr": "A2",
       "kind": "pattern",
       "category": "Social",
+      "tags": [
+        "conversation"
+      ],
       "french": "plus rapide que · moins cher que · meilleur que !",
       "english": "Comparisons ('more / less / as ... as' + irregular 'meilleur')",
       "ipa": "/ply ʁa.pid kə mwɛ̃ ʃɛʁ kə mɛ.jœʁ kə/",
@@ -228,6 +237,9 @@
       "cefr": "A2",
       "kind": "verb",
       "category": "Social",
+      "tags": [
+        "conversation"
+      ],
       "french": "Polite Conditional — Tu pourrais m'aider ? · On devrait réserver.",
       "english": "Softening requests & giving advice (pourrais, voudrais, devrais)",
       "ipa": "/ty pu.ʁɛ me.de ɔ̃ də.vʁɛ ʁe.zɛʁ.ve/",
@@ -310,6 +322,10 @@
       "cefr": "A2",
       "kind": "verb",
       "category": "Social",
+      "tags": [
+        "travel",
+        "conversation"
+      ],
       "french": "Futur simple — Quand j'aurai le temps, je visiterai la Corse.",
       "english": "Simple future (-ai, -as, -a, -ons, -ez, -ont) & 'quand + future' rule",
       "ipa": "/kɑ̃ ʒo.ʁe lə tɑ̃ ʒə vi.zi.tə.ʁe la kɔʁs/",
@@ -391,6 +407,9 @@
       "cefr": "A2",
       "kind": "pattern",
       "category": "Social",
+      "tags": [
+        "conversation"
+      ],
       "french": "avant de partir · sans hésiter · pour mieux comprendre",
       "english": "Preposition + INFINITIVE (never '-ant' after avant de / sans / pour!)",
       "ipa": "/a.vɑ̃ də paʁ.tiʁ sɑ̃.z‿e.zi.te puʁ mjø kɔ̃.pʁɑ̃dʁ/",

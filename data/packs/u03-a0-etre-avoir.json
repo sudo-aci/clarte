@@ -17,6 +17,9 @@
       "cefr": "A0",
       "kind": "verb",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "être — je suis, tu es, on est, vous êtes",
       "english": "to be (present tense)",
       "ipa": "/ɛtʁ ʒə sɥi ty ɛ ɔ̃.n‿ɛ vu.z‿ɛt/",
@@ -97,6 +100,9 @@
       "cefr": "A0",
       "kind": "verb",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "avoir — j'ai, tu as, il a, vous avez, ils ont",
       "english": "to have (present tense + age & feelings)",
       "ipa": "/a.vwaʁ ʒe ty a i.l‿a vu.z‿a.ve il.z‿ɔ̃/",
@@ -176,6 +182,9 @@
       "cefr": "A0",
       "kind": "pattern",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "Je ne parle pas encore très bien français.",
       "english": "I don't speak French very well yet.",
       "ipa": "/ʒə nə paʁl pa.z‿ɑ̃.kɔʁ tʁɛ bjɛ̃ fʁɑ̃.sɛ/",
@@ -246,6 +255,9 @@
       "cefr": "A0",
       "kind": "pattern",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "Ce n'est pas grave ! · Je n'ai pas le temps.",
       "english": "It's no big deal! · I don't have time.",
       "ipa": "/sə nɛ pa ɡʁav ʒə ne pa lə tɑ̃/",
@@ -313,6 +325,9 @@
       "cefr": "A0",
       "kind": "pattern",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "On est prêts ? — Oui, on est en avance !",
       "english": "Are we ready? — Yes, we're early!",
       "ipa": "/ɔ̃.n‿ɛ pʁɛ wi ɔ̃.n‿ɛ.t‿ɑ̃.n‿a.vɑ̃s/",
@@ -381,6 +396,9 @@
       "cefr": "A0",
       "kind": "pattern",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "L'appartement est petit, mais très lumineux.",
       "english": "The apartment is small, but very bright.",
       "ipa": "/la.paʁ.tə.mɑ̃ ɛ pə.ti mɛ tʁɛ ly.mi.nø/",
@@ -449,6 +467,9 @@
       "cefr": "A0",
       "kind": "phrase",
       "category": "Grammar",
+      "tags": [
+        "health"
+      ],
       "french": "J'ai besoin d'aide · J'ai envie d'un thé",
       "english": "I need help · I feel like having a tea",
       "ipa": "/ʒe bə.zwɛ̃ dɛd ʒe ɑ̃.vi dœ̃ te/",
@@ -516,6 +537,9 @@
       "cefr": "A0",
       "kind": "pattern",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "J'ai trente ans. · Quel âge avez-vous ?",
       "english": "I am thirty years old. · How old are you?",
       "ipa": "/ʒe tʁɑ̃t ɑ̃ kɛl ɑʒ a.ve vu/",
@@ -581,6 +605,9 @@
       "cefr": "A0",
       "kind": "phrase",
       "category": "Grammar",
+      "tags": [
+        "dining"
+      ],
       "french": "J'ai faim · J'ai soif · J'ai froid · J'ai chaud",
       "english": "I'm hungry · I'm thirsty · I'm cold · I'm hot",
       "ipa": "/ʒe fɛ̃ ʒe swaf ʒe fʁwa ʒe ʃo/",
@@ -648,6 +675,9 @@
       "cefr": "A0",
       "kind": "pattern",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "Il est français · Elle est française.",
       "english": "He is French · She is French. (adjective gender agreement)",
       "ipa": "/il ɛ fʁɑ̃.sɛ ɛl ɛ fʁɑ̃.sɛz/",
@@ -713,6 +743,9 @@
       "cefr": "A0",
       "kind": "pattern",
       "category": "Grammar",
+      "tags": [
+        "dining"
+      ],
       "french": "Il n'y a pas de problème · Il n'y a plus de pain.",
       "english": "There is no problem · There is no more bread.",
       "ipa": "/il nja pa də pʁɔ.blɛm il nja ply də pɛ̃/",

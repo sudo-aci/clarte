@@ -170,13 +170,30 @@ def check_pack_schemas(repo_root: Path) -> list[str]:
     """Validate card schema integrity and manifest consistency across data/packs/*.json."""
     errors: list[str] = []
     sys.path.insert(0, str(repo_root))
-    from pipeline.schema import validate_item  # noqa: WPS433
+    from pipeline.schema import validate_item, validate_unit_meta  # noqa: WPS433
 
     manifest_path = repo_root / "data" / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     packs = manifest.get("packs")
     if not isinstance(packs, list) or not packs:
         return ["data/manifest.json must contain a non-empty 'packs' list"]
+
+    units = manifest.get("units")
+    if not isinstance(units, list) or not units:
+        errors.append("data/manifest.json must contain a non-empty 'units' list")
+    else:
+        seen_story_ids: set[str] = set()
+        for u_entry in units:
+            if not isinstance(u_entry, dict):
+                errors.append("data/manifest.json 'units' entries must be objects")
+                continue
+            errors.extend(validate_unit_meta(u_entry))
+            story = u_entry.get("miniStory")
+            if isinstance(story, dict) and story.get("id"):
+                sid = str(story["id"])
+                if sid in seen_story_ids:
+                    errors.append(f"Duplicate miniStory id '{sid}' in data/manifest.json")
+                seen_story_ids.add(sid)
 
     packs_dir = repo_root / "data" / "packs"
     pack_files = sorted(packs_dir.glob("*.json")) if packs_dir.is_dir() else []

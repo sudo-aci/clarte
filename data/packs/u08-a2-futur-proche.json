@@ -17,6 +17,10 @@
       "cefr": "A2",
       "kind": "pattern",
       "category": "Social",
+      "tags": [
+        "dining",
+        "conversation"
+      ],
       "french": "On va boire un verre après le travail ?",
       "english": "Shall we grab a drink after work? (futur proche)",
       "ipa": "/ɔ̃ va bwaʁ œ̃ vɛʁ a.pʁɛ lə tʁa.vaj/",
@@ -96,6 +100,9 @@
       "cefr": "A2",
       "kind": "pattern",
       "category": "Social",
+      "tags": [
+        "conversation"
+      ],
       "french": "Je ne vais pas sortir ce soir, je vais me reposer.",
       "english": "Negation & reflexives in the futur proche",
       "ipa": "/ʒə nə vɛ pa sɔʁ.tiʁ sə swaʁ ʒə vɛ mə ʁə.po.ze/",
@@ -165,6 +172,9 @@
       "cefr": "A2",
       "kind": "pattern",
       "category": "Social",
+      "tags": [
+        "conversation"
+      ],
       "french": "Il faut réserver à l'avance · Il ne faut pas oublier",
       "english": "We/you need to book ahead · Must not forget ('il faut')",
       "ipa": "/il fo ʁe.zɛʁ.ve a la.vɑ̃s/",
@@ -234,6 +244,9 @@
       "cefr": "A2",
       "kind": "phrase",
       "category": "Social",
+      "tags": [
+        "conversation"
+      ],
       "french": "Ça te dit d'aller voir une expo dimanche ?",
       "english": "Do you feel like going to see an exhibition on Sunday?",
       "ipa": "/sa tə di da.le vwaʁ yn ɛk.spo di.mɑ̃ʃ/",
@@ -305,6 +318,9 @@
       "cefr": "A2",
       "kind": "phrase",
       "category": "Social",
+      "tags": [
+        "conversation"
+      ],
       "french": "Avec plaisir ! · Désolé, j'ai déjà quelque chose de prévu.",
       "english": "With pleasure! · Sorry, I already have plans.",
       "ipa": "/a.vɛk plɛ.ziʁ de.zɔ.le ʒe de.ʒa kɛl.kə ʃoz də pʁe.vy/",
@@ -374,6 +390,9 @@
       "cefr": "A2",
       "kind": "pattern",
       "category": "Social",
+      "tags": [
+        "conversation"
+      ],
       "french": "Je viens d'arriver ! (venir de + infinitive)",
       "english": "I just arrived! (recent past with 'venir de')",
       "ipa": "/ʒə vjɛ̃ da.ʁi.ve/",

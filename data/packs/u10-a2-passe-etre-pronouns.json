@@ -17,6 +17,9 @@
       "cefr": "A2",
       "kind": "verb",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "Passé composé + être — Je suis allé(e), elle est partie",
       "english": "Movement & change-of-state verbs taking helper 'être'",
       "ipa": "/ʒə sɥi.z‿a.le ɛ.l‿ɛ paʁ.ti/",
@@ -99,6 +102,9 @@
       "cefr": "A2",
       "kind": "pattern",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "Reflexives in the Past — Je me suis réveillé(e) à huit heures",
       "english": "All reflexive verbs use 'être' in the passé composé",
       "ipa": "/ʒə mə sɥi ʁe.vɛ.je a ɥi.t‿œʁ/",
@@ -168,6 +174,9 @@
       "cefr": "A2",
       "kind": "pattern",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "Direct Object Pronouns (le, la, l', les) — Je le prends !",
       "english": "'It / him / her / them' placed BEFORE the verb",
       "ipa": "/ʒə lə pʁɑ̃/",
@@ -238,6 +247,9 @@
       "cefr": "A2",
       "kind": "pattern",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "Indirect Pronouns (lui, leur) — Je lui téléphone ce soir",
       "english": "'To him / to her' ('lui') and 'to them' ('leur')",
       "ipa": "/ʒə lɥi te.le.fɔn sə swaʁ/",
@@ -308,6 +320,9 @@
       "cefr": "A2",
       "kind": "pattern",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "Pronouns 'y' (there) & 'en' (some / of it) — J'y vais ! J'en prends deux.",
       "english": "Replacing places ('y') and quantities/de-phrases ('en')",
       "ipa": "/ʒi vɛ ʒɑ̃ pʁɑ̃ dø/",
@@ -375,6 +390,9 @@
       "cefr": "A2",
       "kind": "verb",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "savoir vs. connaître — Je sais nager · Je connais bien Lyon",
       "english": "Knowing facts/how-to ('savoir') vs. being familiar with people/places ('connaître')",
       "ipa": "/sa.vwaʁ kɔ.nɛtʁ ʒə se na.ʒe ʒə kɔ.nɛ bjɛ̃ ljɔ̃/",
