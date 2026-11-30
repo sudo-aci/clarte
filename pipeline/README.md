@@ -10,7 +10,8 @@ Open Datasets (French Kaikki JSONL / FLELex CEFR CSV / Tatoeba FR-EN TSV / Curat
   ├─ 1. pipeline/ingest_kaikki_fr.py     (extract French nouns + gender/articles, verbs, IPA, English glosses)
   ├─ 2. pipeline/ingest_tatoeba_fr_en.py (attach authentic FR-EN sentences, builder tiles & cloze blanks)
   ├─ 3. pipeline/enrich_llm.py           (optional: upgrade seeds -> grammar notes, pronunciation cues, quizzes)
-  └─ 4. pipeline/build_packs.py          (validate, dedupe, shard into data/packs/*.json + rebuild manifest)
+  ├─ 4. pipeline/build_packs.py          (validate, dedupe, shard into data/packs/*.json + rebuild manifest)
+  └─ 5. pipeline/generate_audio.py       (synthesize studio fr-FR MP3 clips + data/audio/manifest.json via Piper SIWIS)
 ```
 
 ## Quick Start
@@ -19,6 +20,16 @@ Open Datasets (French Kaikki JSONL / FLELex CEFR CSV / Tatoeba FR-EN TSV / Curat
 
 ```bash
 python3 pipeline/seed_curated_units.py
+```
+
+### Generate Studio Neural French (`fr-FR`) Audio Clips
+
+Clarté ships pre-generated 22.05 kHz neural `fr-FR` MP3 clips (`data/audio/*.mp3` + `data/audio/manifest.json`) synthesized with [Piper](https://github.com/rhasspy/piper) using the **SIWIS French Speech Synthesis** voice (`fr_FR-siwis-medium`, Honnet et al., Idiap / Univ. of Geneva, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) and `ffmpeg` fade-in/fade-out/silence padding:
+
+```bash
+python3 pipeline/generate_audio.py \
+  --piper-bin /path/to/piper \
+  --model /path/to/fr_FR-siwis-medium.onnx
 ```
 
 ### Extract French entries from Kaikki.org (Wiktionary)
