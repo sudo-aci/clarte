@@ -362,6 +362,54 @@ def strip_accents(text: str) -> str:
     return "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")
 
 
+def to_speakable_french(text: str) -> str:
+    """Convert displayed French UI text into a full, natural speakable utterance without dropping segments."""
+    s = normalize_apostrophes(str(text or ""))
+    s = re.sub(r"\b([A-Za-zÀ-ÖØ-öø-ÿŒœ]+)\(ne\)", r"\1, \1ne", s)
+    s = re.sub(r"\((?:e|s|es)\)", "", s, flags=re.IGNORECASE)
+    s = re.sub(r"\s*\([^)]*\)", "", s)
+    s = s.replace("«", "").replace("»", "").replace("‿", " ")
+    s = re.sub(r"\bne\s*(?:…|\.{2,})\s*", "ne ", s, flags=re.IGNORECASE)
+    s = re.sub(r"(?:…|\.{3,})", ".", s)
+    s = re.sub(r"([.!?])\s*[·/—→]+\s*", r"\1 ", s)
+    s = re.sub(r"\s*[·/—→]+\s*", ", ", s)
+    s = re.sub(r"\s+([!?:;,.])", r"\1", s)
+    s = re.sub(r",(\s*,)+", ",", s)
+    s = re.sub(r"\.(\s*\.)+", ".", s)
+    s = re.sub(r",\s*\.", ".", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def canonical_audio_key(text: str) -> str:
+    """Return canonical lowercase key for looking up pre-generated neural French audio clips."""
+    return to_speakable_french(text).lower()
+
+
+_ENGLISH_QUIZ_OPTION_RE = re.compile(
+    r"(=|/[^/]+/|\b(?:the|and|always|before|after|because|must|not|this|every|takes|small|straight|ahead|minutes|from|now|grammatical|subject)\b)",
+    re.IGNORECASE,
+)
+
+
+def is_speakable_french_option(text: str) -> bool:
+    """Return True when a quiz/checkpoint option is a speakable French utterance rather than an English meta-answer."""
+    s = str(text or "").strip()
+    if not s:
+        return False
+    return not bool(_ENGLISH_QUIZ_OPTION_RE.search(s))
+
+
+def short_french_label(item: dict[str, Any]) -> str:
+    """Return the primary French label displayed on Match Pairs tiles (matching shortFrenchLabel in index.html)."""
+    raw = (
+        item.get("articlePair")
+        if item.get("kind") == "noun" and item.get("articlePair")
+        else item.get("french", "")
+    )
+    return str(raw or "").split("·")[0].split("—")[0].strip()
+
+
+
 def normalize_cefr(raw_cefr: Any, default: str = "A1") -> str:
     if not isinstance(raw_cefr, str) or not raw_cefr.strip():
         return default
@@ -421,6 +469,7 @@ def normalize_gender(raw_gender: Any) -> str | None:
 def strip_leading_article(french: str) -> str:
     cleaned = normalize_apostrophes(french.strip())
     cleaned = re.sub(r"\s*·.*$", "", cleaned).strip()
+    cleaned = re.sub(r",\s*(?:l'|le |la |les |un |une |des ).*$", "", cleaned, flags=re.IGNORECASE).strip()
     for prefix in ("l'", "le ", "la ", "les ", "un ", "une ", "des "):
         if cleaned.lower().startswith(prefix):
             return cleaned[len(prefix) :].strip()
@@ -725,10 +774,10 @@ def normalize_item(
     else:
         ipa = ipa_raw or "/.../"
 
-    speech_default = french.split("·", 1)[0].strip()
-    if kind == "noun" and article_pair:
-        speech_default = article_pair.split("·", 1)[0].strip()
-    speech_text = normalize_apostrophes(str(raw.get("speechText") or speech_default).strip())
+    display_fr = article_pair if (kind == "noun" and article_pair) else french
+    speech_default = to_speakable_french(display_fr)
+    raw_speech = str(raw.get("speechText") or "").strip()
+    speech_text = to_speakable_french(raw_speech) if raw_speech else speech_default
 
     pronunciation_tip = str(
         raw.get("pronunciationTip")

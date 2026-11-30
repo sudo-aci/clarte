@@ -199,14 +199,55 @@ const sandbox = {
   window: null,
 };
 
+const playedAudioLog = [];
+const spokenUtterances = [];
+let mockVoices = [];
+
+class MockAudio {
+  constructor(src) {
+    this.src = src;
+    this.preload = '';
+    this.volume = 1;
+    this.preservesPitch = false;
+    this.defaultPlaybackRate = 1;
+    this.playbackRate = 1;
+    this.paused = true;
+    this.onended = null;
+    this.onerror = null;
+  }
+  play() {
+    this.paused = false;
+    playedAudioLog.push({ src: this.src, rate: this.playbackRate, preservesPitch: this.preservesPitch, volume: this.volume });
+    return Promise.resolve();
+  }
+  pause() {
+    this.paused = true;
+  }
+  removeAttribute(attr) {
+    if (attr === 'src') this.src = '';
+  }
+  load() {}
+}
+
+sandbox.Audio = MockAudio;
 sandbox.window = {
   ...sandbox,
+  Audio: MockAudio,
   innerWidth: 1024,
   location: { hash: '' },
   history: { state: null, pushState: () => {}, replaceState: () => {}, back: () => {} },
   matchMedia: () => ({ matches: false }),
   confirm: () => true,
-  speechSynthesis: { getVoices: () => [], cancel: () => {}, speak: () => {}, onvoiceschanged: null },
+  speechSynthesis: {
+    speaking: false,
+    pending: false,
+    paused: false,
+    getVoices: () => mockVoices,
+    cancel: () => {},
+    resume: () => {},
+    speak: (u) => { spokenUtterances.push(u); },
+    onvoiceschanged: null,
+  },
   SpeechSynthesisUtterance: class { constructor(t) { this.text = t; } },
   addEventListener: () => {},
   scrollTo: () => {},
@@ -215,7 +256,7 @@ sandbox.history = sandbox.window.history;
 sandbox.location = sandbox.window.location;
 
 vm.createContext(sandbox);
-vm.runInContext(`${scriptCode}\n;globalThis.__exp = { DEFAULT_UNITS, CORE_VERBS, GRAMMAR_CHEATSHEETS, appState, initStorageAndPacks, uninstallPackById, installPackById, getUnitLessonChunks, startUnitLesson, currentLessonStep, checkCurrentStep, advanceLessonStep, advanceDialogueTurn, previousLessonStep, handleMatchPick, completeShadowStep, isLessonChunkComplete, isStoryCompleted, isUnitFullyDone, getAllUnitEntries, getUnitById, renderAll, navigate, startFocusedDrill };`, sandbox);
+vm.runInContext(`${scriptCode}\n;globalThis.__exp = { DEFAULT_UNITS, CORE_VERBS, GRAMMAR_CHEATSHEETS, appState, initStorageAndPacks, uninstallPackById, installPackById, getUnitLessonChunks, startUnitLesson, currentLessonStep, checkCurrentStep, advanceLessonStep, advanceDialogueTurn, previousLessonStep, handleMatchPick, completeShadowStep, isLessonChunkComplete, isStoryCompleted, isUnitFullyDone, getAllUnitEntries, getUnitById, renderAll, navigate, startFocusedDrill, toSpeakableFrench, canonicalAudioKey, shortFrenchLabel, pickFrenchVoice, speakFrench, stopAllAudio, createStep };`, sandbox);
 
 const exp = sandbox.__exp;
 const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
@@ -304,6 +345,7 @@ async function solveCurrentLesson100Pct() {
       exp.advanceLessonStep();
     } else if (st.type === 'match') {
       for (const leftTile of st.matchLeft.slice()) {
+        assert(leftTile.speak === leftTile.label, `Match tile speak (${leftTile.speak}) != label (${leftTile.label})`);
         exp.handleMatchPick('left', leftTile.id);
         exp.handleMatchPick('right', leftTile.id);
       }
@@ -377,6 +419,59 @@ for (const tag of ['travel', 'dining', 'conversation', 'daily', 'health']) {
   exp.startFocusedDrill('quiz');
   assert(exp.appState.lesson.steps.length > 0, `Focused drill launched for tag:${tag}`);
 }
+
+// 7. French Audio Engine: neural MP3 manifest, voice scoring, text-to-speech alignment & fallback
+assert(exp.appState.audioManifest && exp.appState.audioManifest.clips, 'Audio manifest should load on boot');
+const clipMap = exp.appState.audioManifest.clips;
+assert(Object.keys(clipMap).length >= 1000, 'Expected >= 1000 pre-generated French audio clips');
+
+for (const item of exp.appState.items) {
+  const dispFr = (item.kind === 'noun' && item.articlePair) ? item.articlePair : item.french;
+  assert(
+    exp.toSpeakableFrench(dispFr) === item.speechText,
+    `Card ${item.id} speechText (${item.speechText}) mismatches displayFr (${dispFr})`
+  );
+  assert(Boolean(clipMap[exp.canonicalAudioKey(item.speechText)]), `Missing MP3 clip for ${item.id} speechText`);
+  assert(Boolean(clipMap[exp.canonicalAudioKey(exp.shortFrenchLabel(item))]), `Missing MP3 clip for ${item.id} shortFrenchLabel`);
+}
+
+// Voice ranking: reject macOS Eloquence Eddy & espeak in favor of Thomas / Google français / Natural
+mockVoices = [
+  { name: 'Eddy (French (France))', voiceURI: 'com.apple.eloquence.fr-FR.Eddy', lang: 'fr-FR', localService: true },
+  { name: 'French (France)+espeak', voiceURI: 'espeak-fr', lang: 'fr-FR', localService: true },
+  { name: 'Thomas', voiceURI: 'com.apple.voice.compact.fr-FR.Thomas', lang: 'fr-FR', localService: true },
+  { name: 'Microsoft Denise Online (Natural) - French (France)', voiceURI: 'DeniseNatural', lang: 'fr-FR', localService: false },
+];
+assert(exp.pickFrenchVoice().name.includes('Denise'), 'Expected neural fr-FR voice to outrank Eloquence Eddy and compact voices');
+
+mockVoices = [
+  { name: 'Eddy (French (France))', voiceURI: 'com.apple.eloquence.fr-FR.Eddy', lang: 'fr-FR', localService: true },
+  { name: 'Thomas', voiceURI: 'com.apple.voice.compact.fr-FR.Thomas', lang: 'fr-FR', localService: true },
+];
+assert(exp.pickFrenchVoice().name === 'Thomas', 'Expected Thomas to outrank Eloquence Eddy');
+
+// Never fall back to an English voice when no French voice exists
+mockVoices = [{ name: 'Samantha', voiceURI: 'com.apple.voice.compact.en-US.Samantha', lang: 'en-US', localService: true }];
+assert(exp.pickFrenchVoice() === null, 'pickFrenchVoice must return null when only English voices exist');
+const prevUtteranceCount = spokenUtterances.length;
+exp.speakFrench('Phrase personnalisée hors catalogue !', 1.0, true);
+assert(spokenUtterances.length === prevUtteranceCount, 'Must not speak French text using an English voice');
+
+// Pre-generated MP3 playback with pitch preservation at 0.72x slow speed
+playedAudioLog.length = 0;
+exp.speakFrench('Bonjour, excusez-moi !', 0.72, false);
+assert(playedAudioLog.length === 1, 'Expected pre-generated MP3 to play via HTML5 Audio');
+assert(playedAudioLog[0].src.startsWith('data/audio/') && playedAudioLog[0].src.endsWith('.mp3'), 'Expected data/audio/*.mp3 path');
+assert(playedAudioLog[0].rate === 0.72 && playedAudioLog[0].preservesPitch === true, 'Expected 0.72x playbackRate with preservesPitch');
+exp.stopAllAudio();
+
+// Fallback to fr-FR Web Speech with exclamation sanitization for custom uncached phrases
+mockVoices = [{ name: 'Thomas', voiceURI: 'com.apple.voice.compact.fr-FR.Thomas', lang: 'fr-FR', localService: true }];
+spokenUtterances.length = 0;
+exp.speakFrench('Salut tout le monde, bienvenue dans mon paquet personnalisé !', 0.9, true);
+assert(spokenUtterances.length === 1, 'Expected custom uncached phrase to use Web Speech fr-FR fallback');
+assert(!spokenUtterances[0].text.includes('!'), 'Expected exclamation marks softened to periods for Web Speech tail safety');
+assert(spokenUtterances[0].voice.name === 'Thomas' && spokenUtterances[0].volume === 0.88, 'Expected Thomas voice and safe 0.88 gain');
 """
 
 

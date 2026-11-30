@@ -6,7 +6,7 @@
     "description": "Narrating completed past actions with avoir + regular (-é, -i, -u) and high-frequency irregular past participles.",
     "category": "Grammar",
     "cefr": "A2",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "source": "Clarté Curated Curriculum",
     "unitNumber": 9
   },
@@ -20,10 +20,10 @@
       "tags": [
         "travel"
       ],
-      "french": "Passé composé (-er → -é) — J'ai acheté les billets hier.",
-      "english": "Past events with regular -er verbs (avoir + -é)",
+      "french": "J'ai acheté les billets hier.",
+      "english": "I bought the tickets yesterday. (passé composé: -er → -é)",
       "ipa": "/ʒe aʃ.te le bi.jɛ jɛʁ/",
-      "speechText": "Hier soir, on a dîné dans une petite crêperie.",
+      "speechText": "J'ai acheté les billets hier.",
       "gender": null,
       "articlePair": null,
       "pronunciationTip": "'J'ai acheté' (/ʒe aʃ.te/) vs. present 'j'achète' (/ʒa.ʃɛt/)—listen for 'j'ai' (/ʒe/) + final /e/!",
@@ -104,10 +104,10 @@
       "tags": [
         "daily"
       ],
-      "french": "Regular -ir → -i & -re → -u : J'ai fini · On a attendu",
-      "english": "Past participles for -ir ('fini, choisi') and -re ('attendu, vendu')",
+      "french": "J'ai fini · On a attendu",
+      "english": "I finished · We waited (passé composé: -ir → -i & -re → -u)",
       "ipa": "/ʒe fi.ni ɔ̃.n‿a a.tɑ̃.dy/",
-      "speechText": "J'ai déjà fini mon rapport, et on a attendu le bus dix minutes.",
+      "speechText": "J'ai fini, On a attendu",
       "gender": null,
       "articlePair": null,
       "pronunciationTip": "Notice 'attendre' already includes 'for' ('attendu le bus' = waited FOR the bus)!",
@@ -176,10 +176,10 @@
       "tags": [
         "daily"
       ],
-      "french": "Top Irregular Participles I : fait, pris, mis, dit, écrit",
-      "english": "High-frequency irregular past participles (did, took, put, said, wrote)",
+      "french": "fait, pris, mis, dit, écrit",
+      "english": "did, took, put, said, wrote (irregular past participles I)",
       "ipa": "/fɛ pʁi mi di e.kʁi/",
-      "speechText": "Qu'est-ce que tu as fait dimanche ? J'ai pris le train.",
+      "speechText": "fait, pris, mis, dit, écrit",
       "gender": null,
       "articlePair": null,
       "pronunciationTip": "All five end in silent '-s' or '-t': fait /fɛ/, pris /pʁi/, mis /mi/, dit /di/, écrit /e.kʁi/!",
@@ -250,10 +250,10 @@
       "tags": [
         "daily"
       ],
-      "french": "Top Irregular Participles II : eu, été, vu, bu, lu, pu, voulu",
-      "english": "Short '-u' irregular participles + 'été' (had, was/been, saw, drank, read)",
+      "french": "eu, été, vu, bu, lu, pu, voulu",
+      "english": "had, been, saw, drank, read, could, wanted (irregular participles II)",
       "ipa": "/y e.te vy by ly py vu.ly/",
-      "speechText": "J'ai eu de la chance, j'ai vu un super film.",
+      "speechText": "eu, été, vu, bu, lu, pu, voulu",
       "gender": null,
       "articlePair": null,
       "pronunciationTip": "Surprise pronunciation: 'eu' (had, from avoir) is pronounced simply /y/ ('ew' with tight rounded lips), NOT /ø/!",
@@ -325,7 +325,7 @@
       "french": "Désolé, je n'ai pas vu ton message · Je n'ai rien dit",
       "english": "Negation & short adverbs in the passé composé",
       "ipa": "/de.zɔ.le ʒə ne pa vy tɔ̃ mɛ.saʒ/",
-      "speechText": "Désolé, je n'ai pas vu ton message, j'ai déjà mangé.",
+      "speechText": "Désolé, je n'ai pas vu ton message, Je n'ai rien dit",
       "gender": null,
       "articlePair": null,
       "pronunciationTip": "'Rien' is one nasal syllable (/ʁjɛ̃/).",
@@ -395,7 +395,7 @@
       "french": "Il a plu toute la journée · Il a fait super beau",
       "english": "Talking about past weather (pleuvoir -> plu, faire -> fait)",
       "ipa": "/i.l‿a ply tut la ʒuʁ.ne/",
-      "speechText": "Dimanche, il a plu toute la journée, donc on est restés à la maison.",
+      "speechText": "Il a plu toute la journée, Il a fait super beau",
       "gender": null,
       "articlePair": null,
       "pronunciationTip": "'Plu' (rained, past participle of pleuvoir) = /ply/—exact homophone of 'plus' (/ply/)!",
