@@ -4902,31 +4902,76 @@
       const wave1 = selected.slice(0, splitAt);
       const wave2 = selected.slice(splitAt);
       const modeRotation = ['builder', 'ear', 'cloze', 'quiz'];
+      const exposures = new Map(selected.map(c => [c.id, 0]));
+      const bumpExposure = (id) => {
+        if (exposures.has(id)) exposures.set(id, (exposures.get(id) || 0) + 1);
+      };
 
       wave1.filter(c => c.status === 'new').forEach(c => steps.push(createStep('teach', c)));
-      wave1.forEach((c, idx) => steps.push(createStep(modeRotation[idx % modeRotation.length], c)));
+      wave1.forEach((c, idx) => {
+        steps.push(createStep(modeRotation[idx % modeRotation.length], c));
+        bumpExposure(c.id);
+      });
 
       wave2.filter(c => c.status === 'new').forEach(c => steps.push(createStep('teach', c)));
 
-      // Mid-lesson Dual-Coding Matching Pairs (audio + text across current lesson + same-stage context)
-      const matchPool = selected.length >= 4
-        ? selected.slice(0, 4)
-        : [...selected, ...pickContextualDistractors(selected[0], 4 - selected.length, x => !selected.some(s => s.id === x.id))].slice(0, 4);
+      // Mid-lesson Dual-Coding Matching Pairs (3-4 pairs; prefer already-seen cards if padding <3-card chunks)
+      let matchPool = [];
+      if (selected.length >= 4) {
+        matchPool = selected.slice(0, 4);
+      } else if (selected.length === 3) {
+        matchPool = selected.slice();
+      } else if (selected[0]) {
+        const seenPad = pickContextualDistractors(
+          selected[0],
+          3 - selected.length,
+          x => x.status !== 'new' && !selected.some(s => s.id === x.id)
+        );
+        const anyPad = seenPad.length < 3 - selected.length
+          ? pickContextualDistractors(
+              selected[0],
+              3 - selected.length - seenPad.length,
+              x => !selected.some(s => s.id === x.id) && !seenPad.some(p => p.id === x.id)
+            )
+          : [];
+        matchPool = [...selected, ...seenPad, ...anyPad].slice(0, 3);
+      }
       if (matchPool.length >= 3) {
         steps.push(createStep('match', selected[0], { pairs: matchPool }));
+        matchPool.forEach(c => bumpExposure(c.id));
       }
 
-      wave2.forEach((c, idx) => steps.push(createStep(modeRotation[(splitAt + idx) % modeRotation.length], c)));
+      wave2.forEach((c, idx) => {
+        steps.push(createStep(modeRotation[(splitAt + idx) % modeRotation.length], c));
+        bumpExposure(c.id);
+      });
 
-      // Shadowing & Echo Speaking (slow -> natural -> speak aloud)
-      const shadowCard = selected[selected.length - 1] || selected[0];
+      // Shadowing & Echo Speaking (prioritizes first card outside the 4-card match pool so 5+ card lessons reinforce tail cards)
+      const shadowCard = selected.slice(4)[0] || selected[selected.length - 1] || selected[0];
       if (shadowCard) {
         steps.push(createStep('shadow', shadowCard));
+        bumpExposure(shadowCard.id);
       }
 
-      // Culminating Real-Life Dialogue Roleplay (preferring richest multi-turn conversation in this chunk)
-      const dlgCandidates = selected.slice().sort((a, b) => (b.dialogues?.[0]?.lines?.length || 0) - (a.dialogues?.[0]?.lines?.length || 0));
-      const dlgCard = dlgCandidates.find(c => (c.dialogues?.[0]?.lines?.length || 0) >= 2) || selected[0];
+      // Culminating Real-Life Dialogue Roleplay (richest multi-turn exchange first, tie-breaking toward cards needing a 2nd exposure)
+      const dlgCandidates = selected.slice().sort((a, b) => {
+        const lenDiff = (b.dialogues?.[0]?.lines?.length || 0) - (a.dialogues?.[0]?.lines?.length || 0);
+        if (lenDiff !== 0) return lenDiff;
+        return (exposures.get(a.id) || 0) - (exposures.get(b.id) || 0);
+      });
+      const dlgCard = dlgCandidates.find(c => (c.dialogues?.[0]?.lines?.length || 0) >= 2) || dlgCandidates[0] || selected[0];
+      if (dlgCard) {
+        bumpExposure(dlgCard.id);
+      }
+
+      // Ensure every card in this lesson receives at least 2 graded exposures so a 100% pass achieves mastery
+      selected.forEach((c, idx) => {
+        while ((exposures.get(c.id) || 0) < 2) {
+          steps.push(createStep(modeRotation[(idx + 2) % modeRotation.length], c));
+          bumpExposure(c.id);
+        }
+      });
+
       if (dlgCard) {
         steps.push(createStep('dialogue', dlgCard));
       }
@@ -5441,7 +5486,9 @@
         await finalizeGradedStep(step, overallOk, {
           title: overallOk
             ? (totalTurns > 1 ? 'Conversation complete!' : 'Natural reply!')
-            : (isOk ? "Good final reply — let's replay the full exchange:" : 'Best reply in context:'),
+            : (isOk
+              ? (step.isRetry ? 'Good final reply — watch the earlier turn:' : "Good final reply — let's replay the full exchange:")
+              : 'Best reply in context:'),
           text: isOk
             ? (correct?.en ? `"${correct.fr}" — ${correct.en}` : item.grammarNote)
             : `"${correct?.fr || item.speechText}"${correct?.en ? ` (${correct.en})` : ''}`,

@@ -112,6 +112,43 @@ class SchemaTests(unittest.TestCase):
         }
         self.assertTrue(any("checkpoints" in e for e in validate_mini_story(no_cp_story)))
 
+        bad_cp_types_story = {
+            "id": "bad-3",
+            "title": "Bad Checkpoint Types",
+            "context": "Café",
+            "beats": [
+                {"speaker": "A", "fr": "Un", "en": "One"},
+                {
+                    "speaker": "B",
+                    "fr": "Deux",
+                    "en": "Two",
+                    "checkpoint": {
+                        "kind": "next_line",
+                        "prompt": "Pick:",
+                        "options": [{"bad": 1}, "Deux", "", 42],
+                        "correctIndex": True,
+                        "explanation": "Explained.",
+                    },
+                },
+                {"speaker": "A", "fr": "Trois", "en": "Three"},
+                {
+                    "speaker": "B",
+                    "fr": "Quatre",
+                    "en": "Four",
+                    "checkpoint": {
+                        "kind": "comprehension",
+                        "prompt": "Why?",
+                        "options": ["A", "B", "C", "D"],
+                        "correctIndex": 0,
+                        "explanation": "Explained.",
+                    },
+                },
+            ],
+        }
+        cp_errs = validate_mini_story(bad_cp_types_story)
+        self.assertTrue(any("options must be 4 distinct non-empty strings" in e for e in cp_errs))
+        self.assertTrue(any("correctIndex must be an integer 0..3" in e for e in cp_errs))
+
     def test_dedupe_keeps_richest_card(self) -> None:
         thin = normalize_item({"french": "Salut !", "english": "Hi!", "grammarNote": "Short."})
         rich = normalize_item({

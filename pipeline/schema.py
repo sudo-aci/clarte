@@ -906,10 +906,17 @@ def validate_mini_story(story: Any, unit_id: str = "") -> list[str]:
             if not isinstance(cp.get("prompt"), str) or not cp["prompt"].strip():
                 errors.append(f"{prefix}.beats[{b_i}].checkpoint.prompt must be a non-empty string")
             opts = cp.get("options")
-            if not isinstance(opts, list) or len(opts) != 4 or len(set(opts)) < 4:
-                errors.append(f"{prefix}.beats[{b_i}].checkpoint.options must be 4 distinct strings")
+            if (
+                not isinstance(opts, list)
+                or len(opts) != 4
+                or not all(isinstance(o, str) and o.strip() for o in opts)
+                or len(set(opts)) < 4
+            ):
+                errors.append(
+                    f"{prefix}.beats[{b_i}].checkpoint.options must be 4 distinct non-empty strings"
+                )
             c_idx = cp.get("correctIndex")
-            if not isinstance(c_idx, int) or not (0 <= c_idx < 4):
+            if isinstance(c_idx, bool) or not isinstance(c_idx, int) or not (0 <= c_idx < 4):
                 errors.append(f"{prefix}.beats[{b_i}].checkpoint.correctIndex must be an integer 0..3")
             if not isinstance(cp.get("explanation"), str) or not cp["explanation"].strip():
                 errors.append(f"{prefix}.beats[{b_i}].checkpoint.explanation must be a non-empty string")

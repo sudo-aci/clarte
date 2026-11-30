@@ -215,7 +215,7 @@ sandbox.history = sandbox.window.history;
 sandbox.location = sandbox.window.location;
 
 vm.createContext(sandbox);
-vm.runInContext(`${scriptCode}\n;globalThis.__exp = { DEFAULT_UNITS, CORE_VERBS, GRAMMAR_CHEATSHEETS, appState, initStorageAndPacks, uninstallPackById, installPackById, getUnitLessonChunks, startUnitLesson, currentLessonStep, checkCurrentStep, advanceLessonStep, advanceDialogueTurn, previousLessonStep, isStoryCompleted, isUnitFullyDone, getUnitById, renderAll, navigate, startFocusedDrill };`, sandbox);
+vm.runInContext(`${scriptCode}\n;globalThis.__exp = { DEFAULT_UNITS, CORE_VERBS, GRAMMAR_CHEATSHEETS, appState, initStorageAndPacks, uninstallPackById, installPackById, getUnitLessonChunks, startUnitLesson, currentLessonStep, checkCurrentStep, advanceLessonStep, advanceDialogueTurn, previousLessonStep, handleMatchPick, completeShadowStep, isLessonChunkComplete, isStoryCompleted, isUnitFullyDone, getAllUnitEntries, getUnitById, renderAll, navigate, startFocusedDrill };`, sandbox);
 
 const exp = sandbox.__exp;
 const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
@@ -253,7 +253,7 @@ for (const st of exp.appState.lesson.steps) {
   }
 }
 
-// 4. Multi-turn dialogue stepping & back-navigation on u01-06 (5 lines = 2 learner turns + 1 closing line)
+// 4. Multi-turn dialogue back-navigation check on u01-06
 exp.startUnitLesson('u01-a0-bonjour', 1);
 const dlgIdx = exp.appState.lesson.steps.findIndex(s => s.type === 'dialogue');
 exp.appState.lesson.index = dlgIdx;
@@ -267,26 +267,101 @@ exp.advanceDialogueTurn();
 assert(dlgStep.turnIdx === 1 && !dlgStep.turnAnswered, 'Advanced to Turn 2');
 exp.previousLessonStep();
 assert(dlgStep.turnIdx === 0 && dlgStep.turnAnswered, 'Stepped back to Turn 1');
-exp.advanceDialogueTurn();
-dlgStep.selectedIdx = dlgStep.dialogueCorrectIdx;
-await exp.checkCurrentStep();
-assert(dlgStep.answered && dlgStep.feedback.state === 'ok', 'Final turn completed dialogue step');
 
-// 5. Unit 1 Mini-Story runner & completion persistence
-const u01Chunks = exp.getUnitLessonChunks('u01-a0-bonjour');
-const storyChunk = u01Chunks.find(c => c.isStory);
-assert(storyChunk && storyChunk.story.id === 'story-u01-lyon', 'Unit 1 exposes mini-story chunk');
-exp.startUnitLesson('u01-a0-bonjour', storyChunk.index);
-while (!exp.appState.lesson.finished) {
-  const st = exp.currentLessonStep();
-  const cp = st.beat.checkpoint;
-  if (!cp) {
-    await exp.checkCurrentStep();
-  } else {
-    st.selectedIdx = st.quizOrder.indexOf(cp.correctIndex);
-    await exp.checkCurrentStep();
-    assert(st.answered && st.feedback.state === 'ok', 'Checkpoint graded ok');
-    exp.advanceLessonStep();
+// Reset progress before full 12-unit single-pass mastery simulation
+idbStores.progress.clear();
+await exp.initStorageAndPacks();
+
+// 5. Full 12-unit (u01..u12, including 3-card, 4-card, 6-card chunks & mini-stories) 100%-accuracy mastery pass
+async function solveCurrentLesson100Pct() {
+  let guard = 0;
+  while (!exp.appState.lesson.finished) {
+    guard++;
+    assert(guard < 120, 'Infinite loop guard in solveCurrentLesson100Pct');
+    const st = exp.currentLessonStep();
+    if (st.type === 'grammar' || st.type === 'teach') {
+      await exp.checkCurrentStep();
+    } else if (st.type === 'builder') {
+      const used = new Set();
+      st.builderPicked = st.item.builderTokens.map(tok => {
+        const idx = st.builderBank.findIndex((b, bi) => !used.has(bi) && b === tok);
+        used.add(idx);
+        return idx;
+      });
+      await exp.checkCurrentStep();
+      exp.advanceLessonStep();
+    } else if (st.type === 'ear') {
+      st.selectedId = st.item.id;
+      await exp.checkCurrentStep();
+      exp.advanceLessonStep();
+    } else if (st.type === 'cloze') {
+      st.typedValue = st.item.clozeAnswer;
+      await exp.checkCurrentStep();
+      exp.advanceLessonStep();
+    } else if (st.type === 'quiz') {
+      st.selectedIdx = st.quizOrder.indexOf(st.item.quizCorrectIndex);
+      await exp.checkCurrentStep();
+      exp.advanceLessonStep();
+    } else if (st.type === 'match') {
+      for (const leftTile of st.matchLeft.slice()) {
+        exp.handleMatchPick('left', leftTile.id);
+        exp.handleMatchPick('right', leftTile.id);
+      }
+      // Wait 2 microtasks for recordBatchExerciseOutcomes
+      await Promise.resolve();
+      await Promise.resolve();
+      exp.advanceLessonStep();
+    } else if (st.type === 'shadow') {
+      await exp.completeShadowStep(false);
+      exp.advanceLessonStep();
+    } else if (st.type === 'dialogue') {
+      while (!st.answered) {
+        st.selectedIdx = st.dialogueCorrectIdx;
+        await exp.checkCurrentStep();
+        if (st.turnAnswered && !st.answered) {
+          exp.advanceDialogueTurn();
+        }
+      }
+      exp.advanceLessonStep();
+    } else if (st.type === 'story') {
+      const cp = st.beat.checkpoint;
+      if (!cp) {
+        await exp.checkCurrentStep();
+      } else {
+        st.selectedIdx = st.quizOrder.indexOf(cp.correctIndex);
+        await exp.checkCurrentStep();
+        assert(st.answered && st.feedback.state === 'ok', 'Story checkpoint graded ok');
+        exp.advanceLessonStep();
+      }
+    } else {
+      throw new Error(`Unhandled step type: ${st.type}`);
+    }
+  }
+}
+
+const allUnits = exp.getAllUnitEntries();
+for (let uIdx = 0; uIdx < allUnits.length; uIdx++) {
+  const unit = allUnits[uIdx];
+  const chunks = exp.getUnitLessonChunks(unit.id);
+  assert(chunks.length >= 1, `Unit ${unit.id} should have >= 1 chunk`);
+  for (let cIdx = 0; cIdx < chunks.length; cIdx++) {
+    exp.startUnitLesson(unit.id, cIdx);
+    await solveCurrentLesson100Pct();
+    const refreshedChunk = exp.getUnitLessonChunks(unit.id)[cIdx];
+    assert(
+      exp.isLessonChunkComplete(refreshedChunk),
+      `Chunk ${cIdx} (${refreshedChunk.title}) of ${unit.id} not complete after 100% pass`
+    );
+    if (cIdx < chunks.length - 1) {
+      assert(!exp.isUnitFullyDone(unit), `Unit ${unit.id} marked done prematurely before final chunk`);
+    }
+  }
+  assert(exp.isUnitFullyDone(unit), `Unit ${unit.id} should be 100% done after completing all chunks`);
+  if (uIdx + 1 < allUnits.length) {
+    assert(
+      exp.appState.activeUnitId === allUnits[uIdx + 1].id,
+      `Expected activeUnitId to auto-advance to ${allUnits[uIdx + 1].id}, got ${exp.appState.activeUnitId}`
+    );
   }
 }
 assert(exp.isStoryCompleted('story-u01-lyon'), 'Story completion persisted to progressMap');
