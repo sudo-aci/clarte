@@ -17,6 +17,9 @@
       "cefr": "A1",
       "kind": "verb",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "aller — je vais, tu vas, on va, vous allez, ils vont",
       "english": "to go (present tense + contractions au / aux)",
       "ipa": "/a.le ʒə vɛ ty va ɔ̃ va vu.z‿a.le il vɔ̃/",
@@ -97,6 +100,9 @@
       "cefr": "A1",
       "kind": "verb",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "venir — je viens, tu viens, on vient · du / de la / de",
       "english": "to come (from a place / country)",
       "ipa": "/və.niʁ ʒə vjɛ̃ ty vjɛ̃ ɔ̃ vjɛ̃/",
@@ -177,6 +183,9 @@
       "cefr": "A1",
       "kind": "verb",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "prendre — je prends, on prend, vous prenez, ils prennent",
       "english": "to take (transit / directions / ordering food & drink)",
       "ipa": "/pʁɑ̃dʁ ʒə pʁɑ̃ ɔ̃ pʁɑ̃ vu pʁə.ne il pʁɛn/",
@@ -258,6 +267,9 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "health"
+      ],
       "french": "On se retrouve chez moi ou chez le médecin ?",
       "english": "Using 'chez' for someone's home, place, or office",
       "ipa": "/ɔ̃ sə ʁə.tʁuv ʃe mwa/",
@@ -327,6 +339,9 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "Quelle heure est-il ? — Il est huit heures et demie.",
       "english": "What time is it? — It's 8:30 (half past eight).",
       "ipa": "/kɛ.l‿œʁ ɛ.t‿il i.l‿ɛ ɥi.t‿œʁ e də.mi/",
@@ -396,6 +411,9 @@
       "cefr": "A1",
       "kind": "phrase",
       "category": "Everyday",
+      "tags": [
+        "travel"
+      ],
       "french": "Tout droit, puis la deuxième rue à gauche.",
       "english": "Straight ahead, then the second street on the left.",
       "ipa": "/tu dʁwa pɥi la dø.zjɛm ʁy a ɡoʃ/",
@@ -463,6 +481,10 @@
       "cefr": "A1",
       "kind": "phrase",
       "category": "Everyday",
+      "tags": [
+        "travel",
+        "dining"
+      ],
       "french": "Un aller-retour pour Bordeaux · C'est quel quai ?",
       "english": "A round-trip ticket to Bordeaux · Which platform is it?",
       "ipa": "/œ̃.n‿a.le ʁə.tuʁ puʁ bɔʁ.do sɛ kɛl kɛ/",
@@ -530,6 +552,9 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "lundi, mardi, mercredi, jeudi, vendredi · le samedi",
       "english": "Monday–Friday · on Saturdays (every Saturday)",
       "ipa": "/lœ̃.di maʁ.di mɛʁ.kʁə.di ʒø.di vɑ̃.dʁə.di lə sam.di/",
@@ -598,6 +623,9 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "à côté de · en face de · devant · derrière",
       "english": "next to · across from · in front of · behind",
       "ipa": "/a ko.te də ɑ̃ fas də də.vɑ̃ dɛ.ʁjɛʁ/",
@@ -667,6 +695,9 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "travel"
+      ],
       "french": "à pied · à vélo · en métro · en train",
       "english": "on foot · by bike · by subway · by train",
       "ipa": "/a pje a ve.lo ɑ̃ me.tʁo ɑ̃ tʁɛ̃/",

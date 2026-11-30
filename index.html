@@ -2034,6 +2034,11 @@
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
+    .lesson-part-card.is-story {
+      background: linear-gradient(135deg, var(--card) 0%, var(--accent-soft) 160%);
+      border-color: var(--accent-border);
+    }
+
     /* Daily Quests Strip */
     .quest-list {
       display: grid;
@@ -2125,7 +2130,7 @@
       animation: gentleShake 0.3s ease;
     }
 
-    /* Babbel Roleplay Dialogue Step */
+    /* Babbel Roleplay Dialogue & Duolingo Mini-Story Steps */
     .dialogue-stage {
       background: var(--card);
       border: 1px solid var(--border);
@@ -2144,6 +2149,24 @@
       border-radius: var(--r-lg);
       background: var(--subtle);
       border: 1px solid var(--border);
+    }
+
+    .speech-bubble-self {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      margin-left: 1.25rem;
+    }
+
+    .speech-bubble-past {
+      opacity: 0.88;
+      padding: 0.7rem 0.9rem;
+    }
+
+    .speech-bubble-current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+      background: var(--card);
+      animation: fadeSlideIn 0.2s ease-out;
     }
 
     .speech-bubble-reply {
@@ -2414,6 +2437,11 @@
         <div class="chip-scroll" id="review-scope-chips" style="margin-bottom:0.9rem;" aria-label="Practice scope">
           <button type="button" id="chip-scope-unit" data-action="set-review-scope" data-scope="unit" class="chip active">Active Unit</button>
           <button type="button" data-action="set-review-scope" data-scope="due" class="chip">Due &amp; Practicing</button>
+          <button type="button" data-action="set-review-scope" data-scope="tag:travel" class="chip">Travel &amp; Transit</button>
+          <button type="button" data-action="set-review-scope" data-scope="tag:dining" class="chip">Dining &amp; Markets</button>
+          <button type="button" data-action="set-review-scope" data-scope="tag:conversation" class="chip">Conversations &amp; Small Talk</button>
+          <button type="button" data-action="set-review-scope" data-scope="tag:daily" class="chip">Daily Life</button>
+          <button type="button" data-action="set-review-scope" data-scope="tag:health" class="chip">Health &amp; Help</button>
           <button type="button" data-action="set-review-scope" data-scope="A0" class="chip">Stage A0</button>
           <button type="button" data-action="set-review-scope" data-scope="A1" class="chip">Stage A1</button>
           <button type="button" data-action="set-review-scope" data-scope="A2" class="chip">Stage A2</button>
@@ -2499,12 +2527,12 @@
         <div id="reference-back-slot" class="context-back-bar hidden"></div>
         <div class="page-head">
           <h1 class="page-h1">Phrasebook &amp; Verbs</h1>
-          <p class="page-sub">Search all 105 French phrases with audio or drill the 12 core verb conjugations.</p>
+          <p id="ref-page-sub" class="page-sub">Search all French phrases with audio or drill the 16 core verb conjugations.</p>
         </div>
 
         <div class="seg-tabs" style="margin-bottom:1.1rem;" role="tablist">
           <button type="button" role="tab" aria-selected="true" id="tab-ref-cards" data-action="set-ref-tab" data-tab="cards" class="seg-tab active">Vocabulary</button>
-          <button type="button" role="tab" aria-selected="false" id="tab-ref-verbs" data-action="set-ref-tab" data-tab="verbs" class="seg-tab">Core Verbs (12)</button>
+          <button type="button" role="tab" aria-selected="false" id="tab-ref-verbs" data-action="set-ref-tab" data-tab="verbs" class="seg-tab">Core Verbs (16)</button>
         </div>
 
         <div id="ref-cards-panel">
@@ -2519,6 +2547,11 @@
             <button type="button" data-action="set-ref-filter" data-filter="A0" class="chip">A0</button>
             <button type="button" data-action="set-ref-filter" data-filter="A1" class="chip">A1</button>
             <button type="button" data-action="set-ref-filter" data-filter="A2" class="chip">A2</button>
+            <button type="button" data-action="set-ref-filter" data-filter="tag:travel" class="chip">Travel &amp; Transit</button>
+            <button type="button" data-action="set-ref-filter" data-filter="tag:dining" class="chip">Dining &amp; Markets</button>
+            <button type="button" data-action="set-ref-filter" data-filter="tag:conversation" class="chip">Conversations &amp; Small Talk</button>
+            <button type="button" data-action="set-ref-filter" data-filter="tag:daily" class="chip">Daily Life</button>
+            <button type="button" data-action="set-ref-filter" data-filter="tag:health" class="chip">Health &amp; Help</button>
             <button type="button" data-action="set-ref-filter" data-filter="noun" class="chip">Nouns (le/la)</button>
             <button type="button" data-action="set-ref-filter" data-filter="verb" class="chip">Verbs</button>
             <button type="button" data-action="set-ref-filter" data-filter="phrase" class="chip">Phrases</button>
@@ -2699,13 +2732,76 @@
     };
 
     const DEFAULT_UNITS = [
-      { id: 'u01-a0-bonjour', unitNumber: 1, cefr: 'A0', name: 'Unit 1 · Sounds, Greetings & Politeness', description: 'Bonjour reflex, tu vs. vous, introductions, and foundational sound rules.', grammarBrief: "Open every interaction with 'Bonjour' (daytime) or 'Bonsoir' (evening). Use 'vous' with strangers, staff, and groups; use 'tu' with friends and peers.", soundFocus: "Silent final consonants (-s, -t, -x, -d) and nasal vowels ('bon' /bɔ̃/, 'enchanté' /ɑ̃/).", examples: [{ fr: "Bonjour, excusez-moi !", en: "Hello, excuse me!" }, { fr: "Enchanté, je m'appelle Lucas.", en: "Nice to meet you, my name is Lucas." }] },
-      { id: 'u02-a0-gender-cafe', unitNumber: 2, cefr: 'A0', name: 'Unit 2 · Gender, Articles & Café Survival', description: 'Masculine/feminine nouns, le/la/l’ vs. un/une/des, c’est, and il y a.', grammarBrief: "Every noun is masculine ('le/un') or feminine ('la/une'). Before a vowel or mute 'h', 'le/la' elide to 'l''. 'Il y a' means both 'there is' and 'there are'.", soundFocus: "Elision ('l'addition') and mandatory plural liaison ('les‿amis' /le.za.mi/).", examples: [{ fr: "la boulangerie · une boulangerie", en: "the bakery · a bakery" }, { fr: "Il y a une pharmacie près d'ici ?", en: "Is there a pharmacy near here?" }] },
-      { id: 'u03-a0-etre-avoir', unitNumber: 3, cefr: 'A0', name: 'Unit 3 · Être, Avoir & Negation', description: 'Être, avoir, casual on = we, feelings with avoir, and ne…pas negation.', grammarBrief: "French uses 'avoir' for age, hunger, thirst, and cold ('J'ai faim'). Everyday speech uses 'on' + 3rd-singular verb for 'we'. Wrap the verb with 'ne ... pas' to negate.", soundFocus: "Contrast 'ils sont' (/il sɔ̃/, they are) vs. 'ils‿ont' (/il.zɔ̃/, they have).", examples: [{ fr: "J'ai faim, on est en avance.", en: "I'm hungry, we're early." }, { fr: "Ce n'est pas grave !", en: "It's no big deal!" }] },
-      { id: 'u04-a1-present-questions', unitNumber: 4, cefr: 'A1', name: 'Unit 4 · Everyday -er Verbs & Questions', description: 'Regular -er verbs and natural spoken question structures.', grammarBrief: "Drop '-er' -> -e, -es, -e, -ons, -ez, -ent. Ask effortless questions with rising intonation or 'Est-ce que / Qu'est-ce que' + normal word order.", soundFocus: "'Parle, parles, parlent' sound 100% identical (/paʁl/)—never pronounce '-ent' on verbs!", examples: [{ fr: "Où est-ce que vous habitez ?", en: "Where do you live?" }, { fr: "Qu'est-ce que tu fais ce week-end ?", en: "What are you doing this weekend?" }] },
-      { id: 'u05-a1-city-movement', unitNumber: 5, cefr: 'A1', name: 'Unit 5 · Moving Around, Time & Places', description: 'Aller, venir, prendre, contractions (au, aux, du, chez), time, and directions.', grammarBrief: "'À + le -> au', 'à + les -> aux', 'de + le -> du', 'de + les -> des'. Use 'chez' before a person or profession ('chez moi', 'chez le dentiste').", soundFocus: "Nasal 'le train' (/tʁɛ̃/) and linking in clock times ('huit‿heures' /ɥi.tœʁ/).", examples: [{ fr: "Je vais au marché à neuf heures.", en: "I'm going to the market at 9." }, { fr: "Tout droit, puis à gauche.", en: "Straight ahead, then on the left." }] },
-      { id: 'u06-a1-modals-food', unitNumber: 6, cefr: 'A1', name: 'Unit 6 · Wants, Modals & Ordering Food', description: 'Vouloir, pouvoir, devoir, faire, and partitive articles (du, de la, pas de).', grammarBrief: "Follow modals directly with an infinitive ('Je peux payer par carte ?'). Unspecified food quantities take 'du / de la / de l'', collapsing to 'de / d'' after negation ('pas de sucre').", soundFocus: "Vowel contrast in modals ('veux/peux' /ø/ vs. 'veulent/peuvent' /œ/).", examples: [{ fr: "Je voudrais un café, s'il vous plaît.", en: "I'd like an espresso, please." }, { fr: "Une carafe d'eau, s'il vous plaît.", en: "A pitcher of tap water, please." }] },
-      { id: 'u07-a1-daily-reflexives', unitNumber: 7, cefr: 'A1', name: 'Unit 7 · Routines, Family & Possessives', description: 'Possessives (mon/ma/mes), reflexive verbs (se lever), weather, and -ir verbs.', grammarBrief: "'Son/sa/ses' matches the item owned, not the owner! Before vowel-initial feminine nouns, 'ma/ta/sa' become 'mon/ton/son' ('mon amie').", soundFocus: "Liaison in 'mon‿amie' (/mɔ̃.na.mi/) and '-iss-' plural in regular -ir verbs ('ils finissent').", examples: [{ fr: "Je me lève à sept heures.", en: "I get up at seven." }, { fr: "Il fait beau aujourd'hui.", en: "It's nice out today." }] },
+      {
+        id: 'u01-a0-bonjour', unitNumber: 1, cefr: 'A0', name: 'Unit 1 · Sounds, Greetings & Politeness',
+        description: 'Bonjour reflex, tu vs. vous, introductions, and foundational sound rules.',
+        grammarBrief: "Open every interaction with 'Bonjour' (daytime) or 'Bonsoir' (evening). Use 'vous' with strangers, staff, and groups; use 'tu' with friends and peers.",
+        soundFocus: "Silent final consonants (-s, -t, -x, -d) and nasal vowels ('bon' /bɔ̃/, 'enchanté' /ɑ̃/).",
+        examples: [{ fr: "Bonjour, excusez-moi !", en: "Hello, excuse me!" }, { fr: "Enchanté, je m'appelle Lucas.", en: "Nice to meet you, my name is Lucas." }],
+        lessonTitles: ['Bonjour, Register & Greetings', 'Politeness & Communication Lifelines', 'Origins, Numbers & Spelling'],
+        miniStory: {
+          id: 'story-u01-lyon',
+          title: 'First Morning in Lyon',
+          context: 'Hotel Lobby & Street · 9:15 a.m.',
+          beats: [
+            { speaker: 'Réceptionniste', fr: 'Bonjour monsieur ! Comment allez-vous ce matin ?', en: 'Good morning sir! How are you doing this morning?' },
+            {
+              speaker: 'Lucas', fr: 'Bonjour ! Très bien, merci. Excusez-moi, je cherche une boulangerie.', en: "Hello! Very well, thank you. Excuse me, I'm looking for a bakery.",
+              checkpoint: {
+                kind: 'next_line',
+                prompt: "Greet the receptionist politely and say you're doing very well:",
+                options: [
+                  'Bonjour ! Très bien, merci. Excusez-moi, je cherche une boulangerie.',
+                  'Salut ! Ça roule, où est le pain ?',
+                  'Bonne nuit monsieur, au revoir !',
+                  "De rien, je m'appelle Lucas."
+                ],
+                correctIndex: 0,
+                explanation: "Open with 'Bonjour', reply politely ('Très bien, merci'), and keep 'vous' register ('Excusez-moi')."
+              }
+            },
+            { speaker: 'Réceptionniste', fr: 'Il y a la boulangerie Saint-Paul juste à côté, au numéro vingt.', en: "There's the Saint-Paul bakery right next door, at number twenty." },
+            {
+              speaker: 'Lucas', fr: "Pardon, pouvez-vous répéter le numéro plus lentement, s'il vous plaît ?", en: 'Sorry, can you repeat the number more slowly, please?',
+              checkpoint: {
+                kind: 'next_line',
+                prompt: 'The receptionist spoke fast. Politely ask them to repeat the number more slowly:',
+                options: [
+                  "Pardon, pouvez-vous répéter le numéro plus lentement, s'il vous plaît ?",
+                  "Répète maintenant, s'il te plaît !",
+                  'Je parle très bien français, merci.',
+                  "Bonsoir, comment ça s'écrit ?"
+                ],
+                correctIndex: 0,
+                explanation: "'Pouvez-vous répéter ... plus lentement, s'il vous plaît ?' is your #1 polite A0 lifeline."
+              }
+            },
+            { speaker: 'Réceptionniste', fr: "Bien sûr ! Numéro vingt — deux, zéro. Vous venez d'où ?", en: 'Of course! Number twenty — two, zero. Where are you from?' },
+            {
+              speaker: 'Lucas', fr: "Je viens des États-Unis, mais j'habite à Lyon maintenant. Merci beaucoup, bonne journée !", en: "I'm from the United States, but I live in Lyon now. Thank you very much, have a nice day!",
+              checkpoint: {
+                kind: 'comprehension',
+                prompt: 'What did we just learn about Lucas?',
+                options: [
+                  'He is from the United States and now lives in Lyon.',
+                  'He is looking for the train station at night.',
+                  'He works at the Saint-Paul bakery.',
+                  "He doesn't want to speak any French."
+                ],
+                correctIndex: 0,
+                explanation: "'Je viens des États-Unis' = I'm from the US; 'j'habite à Lyon maintenant' = I live in Lyon now."
+              }
+            },
+            { speaker: 'Réceptionniste', fr: 'Bienvenue à Lyon alors ! Je vous en prie, bonne journée !', en: "Welcome to Lyon then! You're very welcome, have a great day!" }
+          ]
+        }
+      },
+      { id: 'u02-a0-gender-cafe', unitNumber: 2, cefr: 'A0', name: 'Unit 2 · Gender, Articles & Café Survival', description: 'Masculine/feminine nouns, le/la/l’ vs. un/une/des, c’est, and il y a.', grammarBrief: "Every noun is masculine ('le/un') or feminine ('la/une'). Before a vowel or mute 'h', 'le/la' elide to 'l''. 'Il y a' means both 'there is' and 'there are'.", soundFocus: "Elision ('l'addition') and mandatory plural liaison ('les‿amis' /le.za.mi/).", examples: [{ fr: "la boulangerie · une boulangerie", en: "the bakery · a bakery" }, { fr: "Il y a une pharmacie près d'ici ?", en: "Is there a pharmacy near here?" }], lessonTitles: ['Gender, Articles & Places', 'At the Café & Bakery Counter', 'Water, Cards & Train Tickets'] },
+      { id: 'u03-a0-etre-avoir', unitNumber: 3, cefr: 'A0', name: 'Unit 3 · Être, Avoir & Negation', description: 'Être, avoir, casual on = we, feelings with avoir, and ne…pas negation.', grammarBrief: "French uses 'avoir' for age, hunger, thirst, and cold ('J'ai faim'). Everyday speech uses 'on' + 3rd-singular verb for 'we'. Wrap the verb with 'ne ... pas' to negate.", soundFocus: "Contrast 'ils sont' (/il sɔ̃/, they are) vs. 'ils‿ont' (/il.zɔ̃/, they have).", examples: [{ fr: "J'ai faim, on est en avance.", en: "I'm hungry, we're early." }, { fr: "Ce n'est pas grave !", en: "It's no big deal!" }], lessonTitles: ['Être, Avoir & Negation', 'On = We & Everyday Needs', 'Age, Feelings & Agreement'] },
+      { id: 'u04-a1-present-questions', unitNumber: 4, cefr: 'A1', name: 'Unit 4 · Everyday -er Verbs & Questions', description: 'Regular -er verbs and natural spoken question structures.', grammarBrief: "Drop '-er' -> -e, -es, -e, -ons, -ez, -ent. Ask effortless questions with rising intonation or 'Est-ce que / Qu'est-ce que' + normal word order.", soundFocus: "'Parle, parles, parlent' sound 100% identical (/paʁl/)—never pronounce '-ent' on verbs!", examples: [{ fr: "Où est-ce que vous habitez ?", en: "Where do you live?" }, { fr: "Qu'est-ce que tu fais ce week-end ?", en: "What are you doing this weekend?" }], lessonTitles: ['Regular -er Verbs & Spoken Questions', 'Preferences, Habits & Frequency'] },
+      { id: 'u05-a1-city-movement', unitNumber: 5, cefr: 'A1', name: 'Unit 5 · Moving Around, Time & Places', description: 'Aller, venir, prendre, contractions (au, aux, du, chez), time, and directions.', grammarBrief: "'À + le -> au', 'à + les -> aux', 'de + le -> du', 'de + les -> des'. Use 'chez' before a person or profession ('chez moi', 'chez le dentiste').", soundFocus: "Nasal 'le train' (/tʁɛ̃/) and linking in clock times ('huit‿heures' /ɥi.tœʁ/).", examples: [{ fr: "Je vais au marché à neuf heures.", en: "I'm going to the market at 9." }, { fr: "Tout droit, puis à gauche.", en: "Straight ahead, then on the left." }], lessonTitles: ['Aller, Venir, Prendre & Clock Time', 'Directions, Days & City Transit'] },
+      { id: 'u06-a1-modals-food', unitNumber: 6, cefr: 'A1', name: 'Unit 6 · Wants, Modals & Ordering Food', description: 'Vouloir, pouvoir, devoir, faire, and partitive articles (du, de la, pas de).', grammarBrief: "Follow modals directly with an infinitive ('Je peux payer par carte ?'). Unspecified food quantities take 'du / de la / de l'', collapsing to 'de / d'' after negation ('pas de sucre').", soundFocus: "Vowel contrast in modals ('veux/peux' /ø/ vs. 'veulent/peuvent' /œ/).", examples: [{ fr: "Je voudrais un café, s'il vous plaît.", en: "I'd like an espresso, please." }, { fr: "Une carafe d'eau, s'il vous plaît.", en: "A pitcher of tap water, please." }], lessonTitles: ["Modals, Partitives & Carafe d'eau", 'Bistro, Shopping & Hotel Requests'] },
+      { id: 'u07-a1-daily-reflexives', unitNumber: 7, cefr: 'A1', name: 'Unit 7 · Routines, Family & Possessives', description: 'Possessives (mon/ma/mes), reflexive verbs (se lever), weather, and -ir verbs.', grammarBrief: "'Son/sa/ses' matches the item owned, not the owner! Before vowel-initial feminine nouns, 'ma/ta/sa' become 'mon/ton/son' ('mon amie').", soundFocus: "Liaison in 'mon‿amie' (/mɔ̃.na.mi/) and '-iss-' plural in regular -ir verbs ('ils finissent').", examples: [{ fr: "Je me lève à sept heures.", en: "I get up at seven." }, { fr: "Il fait beau aujourd'hui.", en: "It's nice out today." }], lessonTitles: ['Possessives, Reflexives & Weather', 'Family, Regular -ir Verbs & Adjectives'] },
       { id: 'u08-a2-futur-proche', unitNumber: 8, cefr: 'A2', name: 'Unit 8 · Near Future & Making Plans', description: 'Futur proche (aller + infinitive), il faut, venir de, and invitations.', grammarBrief: "Present 'aller' + infinitive expresses upcoming plans ('On va dîner'); 'venir de' + infinitive expresses 'just did' ('Je viens d'arriver').", soundFocus: "Pronouns sit right before the infinitive ('Je vais me reposer').", examples: [{ fr: "On va boire un verre ce soir ?", en: "Shall we grab a drink tonight?" }, { fr: "Il faut réserver à l'avance.", en: "We need to book ahead." }] },
       { id: 'u09-a2-passe-avoir', unitNumber: 9, cefr: 'A2', name: 'Unit 9 · Past Events I (Passé composé + avoir)', description: 'Narrating past actions with avoir + regular and irregular past participles.', grammarBrief: "Present 'avoir' + past participle (-er -> -é, -ir -> -i, -re -> -u; fait, pris, mis, dit, eu, été, vu). Negation and 'déjà/bien' sit right after 'avoir'.", soundFocus: "Distinguish present 'j'achète' (/ʒa.ʃɛt/) from past 'j'ai acheté' (/ʒe aʃ.te/).", examples: [{ fr: "J'ai pris le métro ce matin.", en: "I took the subway this morning." }, { fr: "Je n'ai pas vu ton message.", en: "I didn't see your message." }] },
       { id: 'u10-a2-passe-etre-pronouns', unitNumber: 10, cefr: 'A2', name: 'Unit 10 · Past Events II (être) & Pronouns', description: 'Passé composé with être, object pronouns (le/la/lui/y/en), and savoir vs. connaître.', grammarBrief: "Movement verbs and ALL reflexives use 'être' in the past ('elle est partie'). Object pronouns sit BEFORE the verb ('Je lui ai parlé', 'J'y vais', 'J'en prends deux').", soundFocus: "Smooth pre-verbal elision ('j'y vais', 'tu l'as vu').", examples: [{ fr: "Elle est arrivée hier soir.", en: "She arrived last night." }, { fr: "Oui, j'en ai deux !", en: "Yes, I have two (of them)!" }] },
@@ -2716,6 +2812,7 @@
     const EMERGENCY_FALLBACK_CARDS = [
       {
         id: 'fb-01', unitId: 'u01-a0-bonjour', cefr: 'A0', kind: 'phrase', category: 'Survival',
+        tags: ['conversation', 'travel'],
         french: 'Bonjour, excusez-moi !', english: 'Hello, excuse me!', ipa: '/bɔ̃.ʒuʁ ɛk.sky.ze mwa/',
         speechText: 'Bonjour, excusez-moi !', gender: null, articlePair: null,
         pronunciationTip: "Nasal 'on' (/bɔ̃/) without a hard 'n'; '-ez' sounds like /e/.",
@@ -2812,6 +2909,26 @@
         }
       },
       {
+        infinitive: 'boire', gloss: 'to drink (café, bistro & apéro)', aux: 'avoir (j’ai bu)', group: 'Irregular Core · A1',
+        homophoneTip: "Singular = /bwa/, 'nous buvons' = /by.vɔ̃/, 'ils boivent' = /bwav/ (pronounced -v!). Past 'j’ai bu' = /ʒe by/.",
+        tenses: {
+          'Présent': ['je bois', 'tu bois', 'il / on boit', 'nous buvons', 'vous buvez', 'ils / elles boivent'],
+          'Futur proche': ['je vais boire', 'tu vas boire', 'on va boire', 'nous allons boire', 'vous allez boire', 'ils vont boire'],
+          'Passé composé': ["j'ai bu", 'tu as bu', 'on a bu', 'nous avons bu', 'vous avez bu', 'ils ont bu'],
+          'Imparfait': ['je buvais', 'tu buvais', 'on buvait', 'nous buvions', 'vous buviez', 'ils buvaient']
+        }
+      },
+      {
+        infinitive: 'mettre', gloss: 'to put / wear (clothes) / set', aux: 'avoir (j’ai mis)', group: 'Irregular Core · A1',
+        homophoneTip: "Singular 'mets / met' = /mɛ/ (silent -t/-s), plural 'mettent' = /mɛt/ (crisp /t/). Also: 'mettre un manteau' (put on a coat).",
+        tenses: {
+          'Présent': ['je mets', 'tu mets', 'il / on met', 'nous mettons', 'vous mettez', 'ils / elles mettent'],
+          'Futur proche': ['je vais mettre', 'tu vas mettre', 'on va mettre', 'nous allons mettre', 'vous allez mettre', 'ils vont mettre'],
+          'Passé composé': ["j'ai mis", 'tu as mis', 'on a mis', 'nous avons mis', 'vous avez mis', 'ils ont mis'],
+          'Imparfait': ['je mettais', 'tu mettais', 'on mettait', 'nous mettions', 'vous mettiez', 'ils mettaient']
+        }
+      },
+      {
         infinitive: 'venir', gloss: 'to come (venir de = just did)', aux: 'être (je suis venu·e)', group: 'Irregular Movement · A1',
         homophoneTip: "Takes helper ÊTRE in passé composé ('elle est venue'). Same family: devenir, revenir!",
         tenses: {
@@ -2819,6 +2936,26 @@
           'Futur proche': ['je vais venir', 'tu vas venir', 'on va venir', 'nous allons venir', 'vous allez venir', 'ils vont venir'],
           'Passé composé': ['je suis venu(e)', 'tu es venu(e)', 'elle est venue / il est venu', 'nous sommes venu(e)s', 'vous êtes venu(e)(s)', 'ils sont venus'],
           'Imparfait': ['je venais', 'tu venais', 'on venait', 'nous venions', 'vous veniez', 'ils venaient']
+        }
+      },
+      {
+        infinitive: 'partir', gloss: 'to leave / depart (same: sortir = go out)', aux: 'être (je suis parti·e)', group: 'Irregular Movement · A1',
+        homophoneTip: "Singular 'pars / part' drops the -t (/paʁ/), whereas 'ils partent' pronounces the /t/ (/paʁt/)! Takes helper ÊTRE in the past.",
+        tenses: {
+          'Présent': ['je pars', 'tu pars', 'il / on part', 'nous partons', 'vous partez', 'ils / elles partent'],
+          'Futur proche': ['je vais partir', 'tu vas partir', 'on va partir', 'nous allons partir', 'vous allez partir', 'ils vont partir'],
+          'Passé composé': ['je suis parti(e)', 'tu es parti(e)', 'elle est partie / il est parti', 'nous sommes parti(e)s', 'vous êtes parti(e)(s)', 'ils sont partis'],
+          'Imparfait': ['je partais', 'tu partais', 'on partait', 'nous partions', 'vous partiez', 'ils partaient']
+        }
+      },
+      {
+        infinitive: 'se lever', gloss: 'to get up (reflexive model)', aux: 'être (je me suis levé·e)', group: 'Reflexive Model · A1',
+        homophoneTip: "Notice accent grave in 'lève / lèvent' (/lɛv/) vs. 'nous nous levons' (/lə.vɔ̃/). In futur proche, the pronoun matches the subject ('je vais me lever')!",
+        tenses: {
+          'Présent': ['je me lève', 'tu te lèves', 'il / on se lève', 'nous nous levons', 'vous vous levez', 'ils / elles se lèvent'],
+          'Futur proche': ['je vais me lever', 'tu vas te lever', 'on va se lever', 'nous allons nous lever', 'vous allez vous lever', 'ils vont se lever'],
+          'Passé composé': ['je me suis levé(e)', "tu t'es levé(e)", "elle s'est levée / il s'est levé", 'nous nous sommes levé(e)s', 'vous vous êtes levé(e)(s)', 'ils se sont levés'],
+          'Imparfait': ['je me levais', 'tu te levais', 'on se levait', 'nous nous levions', 'vous vous leviez', 'ils se levaient']
         }
       },
       {
@@ -2924,6 +3061,32 @@
         ]
       },
       {
+        id: 'conversations',
+        label: 'Conversational Glue',
+        badge: 'A0–A1 Natural Speech',
+        title: 'Reactions, Fillers & Spoken Shortcuts',
+        summary: 'Sound natural in real conversations with the short listener reactions, connectors, and spoken habits French speakers use every minute:',
+        rules: [
+          { title: 'Active Listening Reactions', body: 'Keep conversations flowing: Ah bon ? (Really?), C’est vrai ! (That’s true!), Ça marche ! (Sounds good!), Bien sûr ! (Of course!).', example: 'Ah bon ? C’est génial ! Ça marche pour demain.', speak: "Ah bon ? C'est génial ! Ça marche pour demain." },
+          { title: 'Natural Spoken Fillers', body: 'Buy thinking time like a native with En fait… (Actually…), Du coup… (So / as a result…), Alors… (Well…), Bref… (Anyway…).', example: 'En fait, je suis libre ce soir.', speak: 'En fait, je suis libre ce soir.' },
+          { title: 'Stressed Pronouns (Moi, Toi, Lui)', body: 'Use moi, toi, lui, elle, nous, vous, eux/elles standalone or after prepositions (et, pour, avec, chez): Moi aussi ! Et toi ?', example: 'Moi aussi ! On y va avec eux ?', speak: 'Moi aussi ! On y va avec eux ?' },
+          { title: 'Everyday Spoken Shortcuts', body: 'In casual speech with friends, French speakers use on for we and often drop ne (Ce n’est pas grave → C’est pas grave). Keep ne…pas in writing!', example: 'On y va ? — Ce n’est pas grave.', speak: "On y va ? Ce n'est pas grave." }
+        ]
+      },
+      {
+        id: 'etiquette',
+        label: 'Travel & Bistro Survival',
+        badge: 'A0–A1 Culture & Trips',
+        title: 'Bistro Menus, Shops & Transit Etiquette',
+        summary: 'Four cultural and vocabulary shortcuts that prevent 90% of visitor misunderstandings in France:',
+        rules: [
+          { title: 'Decoding French Menus', body: 'Une entrée = starter/appetizer (NOT main course!), le plat (du jour) = main dish, la formule = set combo, la carte = full menu.', example: 'Je prends la formule midi, s’il vous plaît.', speak: "Je prends la formule midi, s'il vous plaît." },
+          { title: 'Free Water & Bread', body: 'Ask for une carafe d’eau for free tap water (une bouteille d’eau = paid bottle). Tipping is optional—service is already included!', example: 'Une carafe d’eau et l’addition, s’il vous plaît.', speak: "Une carafe d'eau et l'addition, s'il vous plaît." },
+          { title: 'Shop & Bakery Reflex', body: 'Always say Bonjour when stepping into any shop, Je regarde juste, merci if browsing, and Merci, bonne journée ! when leaving.', example: 'Bonjour ! Je regarde juste, merci.', speak: 'Bonjour ! Je regarde juste, merci.' },
+          { title: 'Trains & Green-Cross Pharmacies', body: 'Check voie / quai (track / platform) and validate tickets. Feeling unwell? Head first to a green-cross pharmacie for expert A1 help!', example: 'Bonjour, vous avez quelque chose pour la gorge ?', speak: 'Bonjour, vous avez quelque chose pour la gorge ?' }
+        ]
+      },
+      {
         id: 'methods',
         label: 'How to Learn Fast',
         badge: 'Proven SLA Science',
@@ -2982,6 +3145,17 @@
           }
         });
         return dbPromise;
+      }
+
+      async function getOne(store, key) {
+        const db = await open();
+        if (!db) return mem[store].get(key) || null;
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(store, 'readonly');
+          const req = tx.objectStore(store).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
       }
 
       async function getAll(store) {
@@ -3068,7 +3242,7 @@
         });
       }
 
-      return { open, getAll, putOne, putMany, deleteOne, clearStore, deleteItemsByPack };
+      return { open, getOne, getAll, putOne, putMany, deleteOne, clearStore, deleteItemsByPack };
     })();
 
     // ==================== BRAND MONOGRAM & ICONS (L'ACCENT BULLE — BORDEAUX & CRÈME) ====================
@@ -3187,6 +3361,26 @@
       return localDateKey(d);
     }
 
+    const VALID_SCENARIO_TAGS = ['travel', 'dining', 'conversation', 'daily', 'health'];
+
+    function normalizeClientTags(rawTags, french, english, unitId, category) {
+      const out = [];
+      if (Array.isArray(rawTags)) {
+        rawTags.forEach(t => {
+          const k = String(t || '').trim().toLowerCase();
+          if (VALID_SCENARIO_TAGS.includes(k) && !out.includes(k)) out.push(k);
+        });
+      }
+      if (out.length) return out;
+      const hay = `${french} ${english} ${unitId}`.toLowerCase();
+      if (/mal à|fièvre|gorge|pharmacie|médecin|allergique|besoin d'aide|secours|perdu/.test(hay)) out.push('health');
+      if (/hôtel|hotel|train|métro|subway|gare|quai|billet|ticket|aller-retour|rue|droite|gauche|tout droit|aéroport|réservation|valise|toilettes|sortie/.test(hay)) out.push('travel');
+      if (/café|boulangerie|croissant|baguette|addition|emporter|eau|pain|soupe|sucre|carafe|végétarien|délicieux|manger|boire|faim|soif|restaurant|table/.test(hay)) out.push('dining');
+      if (/bonjour|bonsoir|salut|enchanté|m'appelle|s'il vous plaît|merci|répéter|au revoir|comprends|parler|ça te dit|avec plaisir/.test(hay) || category === 'Social') out.push('conversation');
+      if (!out.length) out.push('daily');
+      return out;
+    }
+
     function normalizeCardItem(entry, fallbackPackId, idx) {
       if (!entry || typeof entry !== 'object') return null;
       const french = normalizeApostrophes(entry.french || entry.phrase || '').trim();
@@ -3195,16 +3389,19 @@
       const packId = String(entry.packId || fallbackPackId || 'custom');
       const unitId = String(entry.unitId || packId);
       const kind = ['phrase', 'noun', 'verb', 'pattern'].includes(entry.kind) ? entry.kind : 'phrase';
+      const category = entry.category || 'Everyday';
       const articlePair = entry.articlePair ? normalizeApostrophes(entry.articlePair).trim() : null;
       const defaultSpeech = (kind === 'noun' && articlePair) ? articlePair.split('·')[0] : french.split('·')[0];
       const speechText = toSpeakableFrench(entry.speechText || defaultSpeech);
+      const tags = normalizeClientTags(entry.tags, french, english, unitId, category);
       return {
         id: String(entry.id || `${packId}-${idx + 1}`),
         unitId,
         packId,
         cefr: ['A0', 'A1', 'A2'].includes(entry.cefr) ? entry.cefr : 'A1',
         kind,
-        category: entry.category || 'Everyday',
+        category,
+        tags,
         french,
         english,
         ipa: entry.ipa || '',
@@ -3243,7 +3440,8 @@
 
     function buildSearchBlob(item) {
       const dlgText = (item.dialogues || []).map(d => (d.lines || []).map(l => `${l.fr} ${l.en}`).join(' ')).join(' ');
-      const raw = `${item.french} ${item.english} ${item.ipa} ${item.grammarNote} ${item.pitfall} ${item.pronunciationTip} ${dlgText}`;
+      const tagText = Array.isArray(item.tags) ? item.tags.join(' ') : '';
+      const raw = `${item.french} ${item.english} ${item.ipa} ${item.grammarNote} ${item.pitfall} ${item.pronunciationTip} ${tagText} ${dlgText}`;
       return `${raw.toLowerCase()} ${stripAccentsJs(raw).toLowerCase()}`;
     }
 
@@ -3420,6 +3618,15 @@
       return normalized.length;
     }
 
+    async function getUninstalledDefaultIds() {
+      const row = await ClarteDB.getOne('meta', 'uninstalledDefaults');
+      return new Set(Array.isArray(row?.ids) ? row.ids : []);
+    }
+
+    async function setUninstalledDefaultIds(idSet) {
+      await ClarteDB.putOne('meta', { key: 'uninstalledDefaults', ids: Array.from(idSet) });
+    }
+
     async function installPackById(packId, silent = false) {
       const mPack = appState.packManifest?.packs?.find(p => p.id === packId);
       if (!mPack) return 0;
@@ -3431,6 +3638,10 @@
         const doc = await res.json();
         const items = Array.isArray(doc) ? doc : doc.items;
         const count = await installPackRecord(mPack, items);
+        if (!silent) {
+          const uninstalled = await getUninstalledDefaultIds();
+          if (uninstalled.delete(packId)) await setUninstalledDefaultIds(uninstalled);
+        }
         await hydrateStateFromDB();
         if (!silent) showToast(`Installed "${cleanUnitTitle(mPack.name)}" (${count} cards)`);
         return count;
@@ -3450,6 +3661,12 @@
       try {
         await ClarteDB.deleteItemsByPack(packId);
         await ClarteDB.deleteOne('packs', packId);
+        const mPack = appState.packManifest?.packs?.find(p => p.id === packId);
+        if (mPack?.default) {
+          const uninstalled = await getUninstalledDefaultIds();
+          uninstalled.add(packId);
+          await setUninstalledDefaultIds(uninstalled);
+        }
         await hydrateStateFromDB();
         showToast(`Removed "${cleanUnitTitle(pack.name)}"`);
       } finally {
@@ -3553,14 +3770,15 @@
         if (existingPacks.length === 0) {
           await Promise.all(defaults.map(p => installPackById(p.id, true)));
         } else {
-          // Silently upgrade any already-installed default pack when its manifest version or sha256 advances (never touches progress)
-          const toUpgrade = defaults.filter(mPack => {
+          const uninstalled = await getUninstalledDefaultIds();
+          // Install newly introduced curriculum defaults (unless user explicitly removed them) and silently upgrade changed packs
+          const toSync = defaults.filter(mPack => {
             const cur = existingById.get(mPack.id);
-            if (!cur) return false;
+            if (!cur) return !uninstalled.has(mPack.id);
             return cur.version !== mPack.version || (mPack.sha256 && cur.sha256 !== mPack.sha256);
           });
-          if (toUpgrade.length) {
-            await Promise.all(toUpgrade.map(p => installPackById(p.id, true)));
+          if (toSync.length) {
+            await Promise.all(toSync.map(p => installPackById(p.id, true)));
           }
         }
       }
@@ -3689,16 +3907,90 @@
       return appState.items.filter(i => i.unitId === unitId || i.packId === unitId);
     }
 
+    function isStoryCompleted(storyId) {
+      return Boolean(storyId && appState.progressMap.get(`story:${storyId}`)?.status === 'mastered');
+    }
+
+    async function markStoryCompleted(storyId) {
+      if (!storyId) return;
+      const record = {
+        id: `story:${storyId}`,
+        status: 'mastered',
+        srsLevel: 5,
+        streak: 1,
+        updatedAt: new Date().toISOString(),
+        nextDueAt: 0
+      };
+      appState.progressMap.set(record.id, record);
+      await ClarteDB.putOne('progress', record);
+    }
+
+    function isLessonChunkComplete(ch) {
+      if (!ch) return false;
+      if (ch.isStory) return isStoryCompleted(ch.story?.id);
+      return ch.cards.length > 0 && ch.cards.every(c => c.status === 'mastered');
+    }
+
+    function isUnitFullyDone(unit) {
+      if (!unit) return false;
+      const cards = getUnitCards(unit.id);
+      if (!cards.length || !cards.every(c => c.status === 'mastered')) return false;
+      if (unit.miniStory?.id && !isStoryCompleted(unit.miniStory.id)) return false;
+      return true;
+    }
+
     function getUnitLessonChunks(unitId) {
+      const unit = getUnitById(unitId);
       const cards = getUnitCards(unitId);
-      if (cards.length <= 8) {
-        return cards.length ? [{ index: 0, title: 'Lesson 1 · Core Lesson', cards }] : [];
+      if (!cards.length) return [];
+
+      const explicitTitles = Array.isArray(unit?.lessonTitles) ? unit.lessonTitles : null;
+      let numCardChunks = 1;
+      if (cards.length > 7) {
+        if (explicitTitles && explicitTitles.length >= 2 && cards.length >= explicitTitles.length * 3) {
+          numCardChunks = explicitTitles.length;
+        } else {
+          numCardChunks = Math.max(2, Math.round(cards.length / 5));
+        }
       }
-      const mid = Math.ceil(cards.length / 2);
-      return [
-        { index: 0, title: 'Lesson 1 · Foundations & Phrases', cards: cards.slice(0, mid) },
-        { index: 1, title: 'Lesson 2 · Real-Life Usage', cards: cards.slice(mid) }
+
+      const fallbackSubtitles = [
+        'Foundations & Phrases',
+        'Everyday Context',
+        'Real-Life Usage',
+        'Fluency & Conversation'
       ];
+      const chunks = [];
+      if (numCardChunks === 1) {
+        const sub = explicitTitles?.[0] || 'Core Lesson';
+        chunks.push({ index: 0, isStory: false, title: `Lesson 1 · ${sub}`, cards });
+      } else {
+        const base = Math.floor(cards.length / numCardChunks);
+        const rem = cards.length % numCardChunks;
+        let cursor = 0;
+        for (let i = 0; i < numCardChunks; i++) {
+          const size = base + (i < rem ? 1 : 0);
+          const sub = explicitTitles?.[i] || fallbackSubtitles[i % fallbackSubtitles.length];
+          chunks.push({
+            index: i,
+            isStory: false,
+            title: `Lesson ${i + 1} · ${sub}`,
+            cards: cards.slice(cursor, cursor + size)
+          });
+          cursor += size;
+        }
+      }
+
+      if (unit?.miniStory?.beats?.length >= 4) {
+        chunks.push({
+          index: chunks.length,
+          isStory: true,
+          story: unit.miniStory,
+          title: `Lesson ${chunks.length + 1} · Story: ${unit.miniStory.title}`,
+          cards: []
+        });
+      }
+      return chunks;
     }
 
     function getOrderedCourseLessons() {
@@ -3712,12 +4004,17 @@
             unitTitle: cleanUnitTitle(u.name),
             chunkIdx: ch.index,
             totalChunks: chunks.length,
-            shortLabel: chunks.length > 1
-              ? `U${u.unitNumber || 1} · Lesson ${ch.index + 1}/${chunks.length}`
-              : `Unit ${u.unitNumber || 1}`,
-            fullLabel: chunks.length > 1
-              ? `Unit ${u.unitNumber || 1} · Lesson ${ch.index + 1}`
-              : `Unit ${u.unitNumber || 1}: ${cleanUnitTitle(u.name)}`
+            isStory: Boolean(ch.isStory),
+            shortLabel: ch.isStory
+              ? `U${u.unitNumber || 1} · Story`
+              : (chunks.length > 1
+                ? `U${u.unitNumber || 1} · Lesson ${ch.index + 1}/${chunks.length}`
+                : `Unit ${u.unitNumber || 1}`),
+            fullLabel: ch.isStory
+              ? `Unit ${u.unitNumber || 1} · Story: ${ch.story?.title || 'Mini-Story'}`
+              : (chunks.length > 1
+                ? `Unit ${u.unitNumber || 1} · Lesson ${ch.index + 1}`
+                : `Unit ${u.unitNumber || 1}: ${cleanUnitTitle(u.name)}`)
           });
         });
       });
@@ -3746,14 +4043,10 @@
     function getRecommendedUnit() {
       const all = getAllUnitEntries();
       const active = all.find(u => u.id === appState.activeUnitId);
-      if (active) {
-        const cards = getUnitCards(active.id);
-        if (cards.some(c => c.status !== 'mastered')) return active;
+      if (active && getUnitCards(active.id).length > 0 && !isUnitFullyDone(active)) {
+        return active;
       }
-      const firstIncomplete = all.find(u => {
-        const cards = getUnitCards(u.id);
-        return cards.length > 0 && cards.some(c => c.status !== 'mastered');
-      });
+      const firstIncomplete = all.find(u => getUnitCards(u.id).length > 0 && !isUnitFullyDone(u));
       return firstIncomplete || active || all[0];
     }
 
@@ -3947,11 +4240,16 @@
       const recMastered = recCards.filter(c => c.status === 'mastered').length;
       const recPct = recCards.length ? Math.round((recMastered / recCards.length) * 100) : 0;
       const chunks = rec ? getUnitLessonChunks(rec.id) : [];
-      const nextChunk = chunks.find(ch => ch.cards.some(c => c.status !== 'mastered')) || chunks[0];
+      const nextChunk = chunks.find(ch => !isLessonChunkComplete(ch)) || chunks[0];
       const adjHero = rec && nextChunk ? getAdjacentLessons(rec.id, nextChunk.index) : { prev: null };
-      const ctaLabel = chunks.length > 1 && nextChunk
-        ? (recMastered === recCards.length && recCards.length ? 'Review Unit' : `Start Lesson ${nextChunk.index + 1} of ${chunks.length}`)
-        : (recMastered > 0 && recMastered < recCards.length ? 'Continue Lesson' : (recMastered === recCards.length && recCards.length ? 'Review Unit' : 'Start Lesson'));
+      const recDone = rec ? isUnitFullyDone(rec) : false;
+      const ctaLabel = recDone
+        ? 'Review Unit'
+        : (nextChunk?.isStory
+          ? `Play Unit Story: ${nextChunk.story?.title || 'Story'}`
+          : (chunks.length > 1 && nextChunk
+            ? `Start Lesson ${nextChunk.index + 1} of ${chunks.length}`
+            : (recMastered > 0 ? 'Continue Lesson' : 'Start Lesson')));
 
       if (rec) {
         const prevHeroBtn = adjHero.prev
@@ -3991,19 +4289,17 @@
         const stageUnits = entries.filter(u => (u.cefr || 'A1') === stage);
         if (!stageUnits.length) return '';
         const meta = CHAPTER_META[stage] || { title: `Stage ${stage}`, subtitle: '' };
-        const completedCount = stageUnits.filter(u => {
-          const uc = getUnitCards(u.id);
-          return uc.length > 0 && uc.every(c => c.status === 'mastered');
-        }).length;
+        const completedCount = stageUnits.filter(u => isUnitFullyDone(u)).length;
 
         const rowsHtml = stageUnits.map(u => {
           const uc = getUnitCards(u.id);
           const mastered = uc.filter(c => c.status === 'mastered').length;
           const ratio = uc.length ? mastered / uc.length : 0;
           const offset = circ * (1 - ratio);
-          const isComplete = uc.length > 0 && mastered === uc.length;
+          const isComplete = isUnitFullyDone(u);
           const isActive = rec && u.id === rec.id;
-          const rowBtnLbl = isComplete ? 'Review' : (mastered > 0 ? 'Continue' : 'Start');
+          const storyDone = u.miniStory?.id ? isStoryCompleted(u.miniStory.id) : null;
+          const rowBtnLbl = isComplete ? 'Review' : (mastered > 0 || storyDone ? 'Continue' : 'Start');
 
           return `
             <div class="unit-row ${isActive ? 'is-active' : ''} ${isComplete ? 'is-complete' : ''}">
@@ -4019,7 +4315,7 @@
                   <div class="unit-row-title">${escapeHtml(cleanUnitTitle(u.name))}</div>
                   <div class="unit-row-desc">${escapeHtml(u.description)}</div>
                   <div class="unit-row-meta">
-                    <span>${mastered} of ${uc.length} mastered</span>
+                    <span>${mastered} of ${uc.length} mastered${storyDone !== null ? (storyDone ? ' · Story ✓' : ' · + Mini-Story') : ''}</span>
                     ${isActive ? `<span class="pill pill-cefr">Up Next</span>` : ''}
                   </div>
                 </div>
@@ -4083,21 +4379,35 @@
         </button>
       `).join('');
 
-      const firstIncompleteIdx = chunks.findIndex(ch => ch.cards.some(c => c.status !== 'mastered'));
+      const firstIncompleteIdx = chunks.findIndex(ch => !isLessonChunkComplete(ch));
       const lessonPartsHtml = chunks.length > 1 ? `
         <div style="margin-bottom:0.65rem;">
           <h2 style="font-size:1.05rem;font-weight:700;">Bite-Sized Lessons (${chunks.length})</h2>
         </div>
         <div class="lesson-parts-grid">
           ${chunks.map(ch => {
-            const chMastered = ch.cards.filter(c => c.status === 'mastered').length;
-            const chDone = ch.cards.length > 0 && chMastered === ch.cards.length;
+            const chDone = isLessonChunkComplete(ch);
             const isNext = ch.index === (firstIncompleteIdx >= 0 ? firstIncompleteIdx : 0);
+            if (ch.isStory) {
+              const beatCount = ch.story?.beats?.length || 0;
+              return `
+                <div class="lesson-part-card is-story ${isNext && !chDone ? 'is-next' : ''}">
+                  <div style="min-width:0;">
+                    <div style="font-size:0.92rem;font-weight:700;">${escapeHtml(ch.title)}</div>
+                    <div style="font-size:0.78rem;color:var(--muted);margin-top:0.15rem;">${escapeHtml(ch.story?.context || 'French Mini-Story')} · ${beatCount} lines + checkpoints</div>
+                  </div>
+                  <button type="button" data-action="start-unit-chunk" data-unit="${escapeAttr(unit.id)}" data-chunk="${ch.index}" class="btn btn-sm ${isNext ? 'btn-primary' : ''}">
+                    ${chDone ? 'Replay' : 'Play Story'}
+                  </button>
+                </div>
+              `;
+            }
+            const chMastered = ch.cards.filter(c => c.status === 'mastered').length;
             return `
               <div class="lesson-part-card ${isNext && !chDone ? 'is-next' : ''}">
                 <div style="min-width:0;">
                   <div style="font-size:0.92rem;font-weight:700;">${escapeHtml(ch.title)}</div>
-                  <div style="font-size:0.78rem;color:var(--muted);margin-top:0.15rem;">${chMastered} / ${ch.cards.length} mastered · Grammar + Recall + Dialogue</div>
+                  <div style="font-size:0.78rem;color:var(--muted);margin-top:0.15rem;">${chMastered} / ${ch.cards.length} mastered · Teach + Recall + Dialogue</div>
                 </div>
                 <button type="button" data-action="start-unit-chunk" data-unit="${escapeAttr(unit.id)}" data-chunk="${ch.index}" class="btn btn-sm ${isNext ? 'btn-primary' : ''}">
                   ${chDone ? 'Replay' : 'Start'}
@@ -4251,6 +4561,8 @@
         numbers: 'u05-a1-city-movement',
         questions: 'u04-a1-present-questions',
         contractions: 'u05-a1-city-movement',
+        conversations: 'u01-a0-bonjour',
+        etiquette: 'u06-a1-modals-food',
         methods: appState.activeUnitId
       };
       const sheet = GRAMMAR_CHEATSHEETS[idx];
@@ -4294,8 +4606,16 @@
       const tab = appState.ref.tab === 'verbs' ? 'verbs' : 'cards';
       const tabCards = document.getElementById('tab-ref-cards');
       const tabVerbs = document.getElementById('tab-ref-verbs');
+      const refSub = document.getElementById('ref-page-sub');
+      if (refSub) {
+        refSub.textContent = `Search all ${appState.items.length} French phrases with audio or drill the ${CORE_VERBS.length} core verb conjugations.`;
+      }
       if (tabCards) { tabCards.classList.toggle('active', tab === 'cards'); tabCards.setAttribute('aria-selected', tab === 'cards' ? 'true' : 'false'); }
-      if (tabVerbs) { tabVerbs.classList.toggle('active', tab === 'verbs'); tabVerbs.setAttribute('aria-selected', tab === 'verbs' ? 'true' : 'false'); }
+      if (tabVerbs) {
+        tabVerbs.textContent = `Core Verbs (${CORE_VERBS.length})`;
+        tabVerbs.classList.toggle('active', tab === 'verbs');
+        tabVerbs.setAttribute('aria-selected', tab === 'verbs' ? 'true' : 'false');
+      }
 
       document.getElementById('ref-cards-panel')?.classList.toggle('hidden', tab !== 'cards');
       document.getElementById('ref-verbs-panel')?.classList.toggle('hidden', tab !== 'verbs');
@@ -4316,6 +4636,7 @@
 
       const filtered = appState.items.filter(item => {
         if (['A0', 'A1', 'A2'].includes(f) && item.cefr !== f) return false;
+        if (f.startsWith('tag:') && !(Array.isArray(item.tags) && item.tags.includes(f.slice(4)))) return false;
         if (['noun', 'verb', 'phrase', 'pattern'].includes(f) && item.kind !== f) return false;
         if (f === 'mastered' && item.status !== 'mastered') return false;
         if (q && !item._search.includes(q) && !item._search.includes(qBare)) return false;
@@ -4439,6 +4760,33 @@
         .trim();
     }
 
+    function pickContextualDistractors(item, count = 3, extraFilter = null) {
+      if (!item) return [];
+      const itemTags = new Set(Array.isArray(item.tags) ? item.tags : []);
+      const base = appState.items.filter(x => x.id !== item.id && (!extraFilter || extraFilter(x)));
+      const sameUnit = shuffleArray(base.filter(x => x.unitId === item.unitId));
+      const sameCefrTagged = shuffleArray(
+        base.filter(x => x.unitId !== item.unitId && x.cefr === item.cefr && Array.isArray(x.tags) && x.tags.some(t => itemTags.has(t)))
+      );
+      const sameCefrRest = shuffleArray(
+        base.filter(x => x.unitId !== item.unitId && x.cefr === item.cefr && !(Array.isArray(x.tags) && x.tags.some(t => itemTags.has(t))))
+      );
+      const fallbackOther = shuffleArray(base.filter(x => x.cefr !== item.cefr));
+      return [...sameUnit, ...sameCefrTagged, ...sameCefrRest, ...fallbackOther].slice(0, count);
+    }
+
+    function syncDialogueTurnFields(step) {
+      const t = step.dialogueTurns?.[step.turnIdx];
+      if (!t) return;
+      step.partnerSpeaker = t.partnerLine.speaker || 'Camille';
+      step.partnerFr = t.partnerLine.fr || step.item.speechText;
+      step.partnerEn = t.partnerLine.en || step.item.english;
+      step.replySpeaker = t.replyLine.speaker || 'You';
+      step.dialogueChoices = t.choices;
+      step.dialogueCorrectIdx = t.correctIdx;
+      step.showPartnerEn = Boolean(t.showPartnerEn);
+    }
+
     function createStep(type, item, extra = {}) {
       const step = {
         type,
@@ -4466,14 +4814,24 @@
         selectedRightId: null,
         wrongPair: null,
         matchMistakes: 0,
-        // Dialogue roleplay state
+        // Multi-turn dialogue roleplay state
         dialogueContext: '',
+        dialogueTurns: [],
+        turnIdx: 0,
+        turnAnswered: false,
         partnerSpeaker: '',
         partnerFr: '',
         partnerEn: '',
         replySpeaker: '',
         dialogueChoices: [],
         dialogueCorrectIdx: 0,
+        // Unit Mini-Story state
+        story: extra.story || null,
+        beat: extra.beat || null,
+        beatIdx: Number(extra.beatIdx) || 0,
+        totalBeats: Number(extra.totalBeats) || 1,
+        historyBeats: Array.isArray(extra.historyBeats) ? extra.historyBeats : [],
+        showStoryEnSet: new Set(),
         // Shadowing & speaking state
         heardSlow: false,
         heardFast: false,
@@ -4486,8 +4844,20 @@
         step.builderBank = shuffleArray(allTiles);
       } else if (type === 'quiz') {
         step.quizOrder = shuffleArray([0, 1, 2, 3]);
+      } else if (type === 'story') {
+        if (step.beat?.checkpoint) {
+          step.quizOrder = shuffleArray([0, 1, 2, 3]);
+        }
       } else if (type === 'ear') {
-        const distractors = shuffleArray(appState.items.filter(x => x.id !== item.id)).slice(0, 3);
+        const seenEn = new Set([item.english.trim().toLowerCase()]);
+        const distractors = [];
+        pickContextualDistractors(item, 12).forEach(cand => {
+          const key = cand.english.trim().toLowerCase();
+          if (!seenEn.has(key) && distractors.length < 3) {
+            seenEn.add(key);
+            distractors.push(cand);
+          }
+        });
         step.earChoices = shuffleArray([item, ...distractors]);
       } else if (type === 'match') {
         const pairItems = (extra.pairs && extra.pairs.length >= 2) ? extra.pairs.slice(0, 4) : [item];
@@ -4498,26 +4868,52 @@
         const lines = dlg?.lines || [];
         if (lines.length >= 2) {
           step.dialogueContext = dlg.context || 'In France';
-          step.partnerSpeaker = lines[0].speaker || 'Camille';
-          step.partnerFr = lines[0].fr || item.speechText;
-          step.partnerEn = lines[0].en || item.english;
-          step.replySpeaker = lines[1].speaker || 'You';
-          const correctFr = lines[1].fr;
-          const correctEn = lines[1].en || '';
-          const distractorPool = [];
-          shuffleArray(appState.items.filter(x => x.id !== item.id)).forEach(other => {
-            const altLine = other.dialogues?.[0]?.lines?.[1]?.fr || other.speechText;
-            if (altLine && altLine !== correctFr && !distractorPool.includes(altLine) && distractorPool.length < 3) {
-              distractorPool.push(altLine);
+          const allDlgFr = new Set(lines.map(l => l.fr));
+          const turns = [];
+          for (let li = 0; li + 1 < lines.length; li += 2) {
+            const partnerLine = lines[li];
+            const replyLine = lines[li + 1];
+            const historyLines = lines.slice(0, li);
+            const closingLine = (li + 2 === lines.length - 1) ? lines[li + 2] : null;
+            const correctFr = replyLine.fr;
+            const correctEn = replyLine.en || '';
+            const distractorPool = [];
+            pickContextualDistractors(item, 18).forEach(other => {
+              const altReplies = (other.dialogues?.[0]?.lines || []).filter((_, idx) => idx % 2 === 1).map(l => l.fr);
+              const candidates = altReplies.length ? altReplies : [other.speechText];
+              candidates.forEach(cand => {
+                if (cand && cand !== correctFr && !allDlgFr.has(cand) && !distractorPool.includes(cand) && distractorPool.length < 3) {
+                  distractorPool.push(cand);
+                }
+              });
+            });
+            if (distractorPool.length < 3 && Array.isArray(item.quizOptions)) {
+              item.quizOptions.forEach(opt => {
+                if (opt && opt !== correctFr && !distractorPool.includes(opt) && distractorPool.length < 3) {
+                  distractorPool.push(opt);
+                }
+              });
             }
-          });
-          const rawChoices = [
-            { fr: correctFr, en: correctEn, isCorrect: true },
-            ...distractorPool.slice(0, 3).map(fr => ({ fr, en: '', isCorrect: false }))
-          ];
-          const shuffled = shuffleArray(rawChoices);
-          step.dialogueChoices = shuffled;
-          step.dialogueCorrectIdx = shuffled.findIndex(c => c.isCorrect);
+            const rawChoices = [
+              { fr: correctFr, en: correctEn, isCorrect: true },
+              ...distractorPool.slice(0, 3).map(fr => ({ fr, en: '', isCorrect: false }))
+            ];
+            const shuffled = shuffleArray(rawChoices);
+            turns.push({
+              historyLines,
+              partnerLine,
+              replyLine,
+              closingLine,
+              choices: shuffled,
+              correctIdx: shuffled.findIndex(c => c.isCorrect),
+              showPartnerEn: false,
+              chosenIdx: null,
+              wasCorrect: null
+            });
+          }
+          step.dialogueTurns = turns;
+          step.turnIdx = 0;
+          syncDialogueTurnFields(step);
         } else {
           // Graceful fallback to situational quiz if card has a 1-line dialogue
           step.type = 'quiz';
@@ -4540,44 +4936,117 @@
 
       const resolvedIdx = typeof chunkIdx === 'number' && chunks[chunkIdx]
         ? chunkIdx
-        : Math.max(0, chunks.findIndex(ch => ch.cards.some(c => c.status !== 'mastered')));
+        : Math.max(0, chunks.findIndex(ch => !isLessonChunkComplete(ch)));
       const chunk = chunks[resolvedIdx] || chunks[0];
+
+      // Unit Mini-Story (Lesson 4 capstone)
+      if (chunk.isStory && chunk.story?.beats?.length) {
+        const anchorCard = getUnitCards(unitId)[0] || EMERGENCY_FALLBACK_CARDS[0];
+        const storySteps = chunk.story.beats.map((beat, bIdx) =>
+          createStep('story', anchorCard, {
+            unit,
+            story: chunk.story,
+            beat,
+            beatIdx: bIdx,
+            totalBeats: chunk.story.beats.length,
+            historyBeats: chunk.story.beats.slice(0, bIdx)
+          })
+        );
+        openLessonSession({
+          kind: 'unit',
+          storyId: chunk.story.id,
+          title: `${cleanUnitTitle(unit?.name || 'French')} · Story: ${chunk.story.title}`,
+          unitId,
+          chunkIdx: resolvedIdx,
+          steps: storySteps,
+          replayFn: () => startUnitLesson(unitId, resolvedIdx)
+        });
+        return;
+      }
+
       const selected = chunk.cards;
       const steps = [];
 
-      // Step 0: Babbel explicit 15-second grammar & sound rule before practice
-      if (unit) {
+      // Step 0: Babbel explicit 15-second grammar & sound rule on Lesson 1 only (accessible via Guide button in Lessons 2+)
+      if (unit && resolvedIdx === 0) {
         steps.push(createStep('grammar', selected[0], { unit }));
       }
 
-      // Phase 1: Introduce up to 2 brand-new phrases/nouns
-      const newOnes = selected.filter(c => c.status === 'new').slice(0, 2);
-      newOnes.forEach(c => steps.push(createStep('teach', c)));
-
-      // Phase 2: Duolingo dual-coding Matching Pairs (audio + text)
-      const matchPool = selected.length >= 4
-        ? selected.slice(0, 4)
-        : [...selected, ...shuffleArray(appState.items.filter(x => !selected.some(s => s.id === x.id)))].slice(0, 4);
-      if (matchPool.length >= 3) {
-        steps.push(createStep('match', selected[0], { pairs: matchPool }));
-      }
-
-      // Phase 3: Mixed active recall across the lesson chunk
+      // Interleaved Teach -> Active Recall waves so learners never get blind-quizzed on unseen phrases
+      const splitAt = Math.ceil(selected.length / 2);
+      const wave1 = selected.slice(0, splitAt);
+      const wave2 = selected.slice(splitAt);
       const modeRotation = ['builder', 'ear', 'cloze', 'quiz'];
-      selected.forEach((c, i) => {
-        steps.push(createStep(modeRotation[i % modeRotation.length], c));
+      const exposures = new Map(selected.map(c => [c.id, 0]));
+      const bumpExposure = (id) => {
+        if (exposures.has(id)) exposures.set(id, (exposures.get(id) || 0) + 1);
+      };
+
+      wave1.filter(c => c.status === 'new').forEach(c => steps.push(createStep('teach', c)));
+      wave1.forEach((c, idx) => {
+        steps.push(createStep(modeRotation[idx % modeRotation.length], c));
+        bumpExposure(c.id);
       });
 
-      // Phase 4: Shadowing & Echo Speaking (slow -> natural -> speak aloud)
-      const tailCards = selected.slice(4);
-      const shadowCard = tailCards[0] || selected[Math.min(1, selected.length - 1)] || selected[0];
-      if (shadowCard) {
-        steps.push(createStep('shadow', shadowCard));
+      wave2.filter(c => c.status === 'new').forEach(c => steps.push(createStep('teach', c)));
+
+      // Mid-lesson Dual-Coding Matching Pairs (3-4 pairs; prefer already-seen cards if padding <3-card chunks)
+      let matchPool = [];
+      if (selected.length >= 4) {
+        matchPool = selected.slice(0, 4);
+      } else if (selected.length === 3) {
+        matchPool = selected.slice();
+      } else if (selected[0]) {
+        const seenPad = pickContextualDistractors(
+          selected[0],
+          3 - selected.length,
+          x => x.status !== 'new' && !selected.some(s => s.id === x.id)
+        );
+        const anyPad = seenPad.length < 3 - selected.length
+          ? pickContextualDistractors(
+              selected[0],
+              3 - selected.length - seenPad.length,
+              x => !selected.some(s => s.id === x.id) && !seenPad.some(p => p.id === x.id)
+            )
+          : [];
+        matchPool = [...selected, ...seenPad, ...anyPad].slice(0, 3);
+      }
+      if (matchPool.length >= 3) {
+        steps.push(createStep('match', selected[0], { pairs: matchPool }));
+        matchPool.forEach(c => bumpExposure(c.id));
       }
 
-      // Phase 5: Babbel Real-Life Dialogue Roleplay to close the lesson
-      const dlgCandidates = [...tailCards.slice(1), ...selected.slice().reverse()];
-      const dlgCard = dlgCandidates.find(c => c && (c.dialogues?.[0]?.lines?.length || 0) >= 2) || selected[0];
+      wave2.forEach((c, idx) => {
+        steps.push(createStep(modeRotation[(splitAt + idx) % modeRotation.length], c));
+        bumpExposure(c.id);
+      });
+
+      // Shadowing & Echo Speaking (prioritizes first card outside the 4-card match pool so 5+ card lessons reinforce tail cards)
+      const shadowCard = selected.slice(4)[0] || selected[selected.length - 1] || selected[0];
+      if (shadowCard) {
+        steps.push(createStep('shadow', shadowCard));
+        bumpExposure(shadowCard.id);
+      }
+
+      // Culminating Real-Life Dialogue Roleplay (richest multi-turn exchange first, tie-breaking toward cards needing a 2nd exposure)
+      const dlgCandidates = selected.slice().sort((a, b) => {
+        const lenDiff = (b.dialogues?.[0]?.lines?.length || 0) - (a.dialogues?.[0]?.lines?.length || 0);
+        if (lenDiff !== 0) return lenDiff;
+        return (exposures.get(a.id) || 0) - (exposures.get(b.id) || 0);
+      });
+      const dlgCard = dlgCandidates.find(c => (c.dialogues?.[0]?.lines?.length || 0) >= 2) || dlgCandidates[0] || selected[0];
+      if (dlgCard) {
+        bumpExposure(dlgCard.id);
+      }
+
+      // Ensure every card in this lesson receives at least 2 graded exposures so a 100% pass achieves mastery
+      selected.forEach((c, idx) => {
+        while ((exposures.get(c.id) || 0) < 2) {
+          steps.push(createStep(modeRotation[(idx + 2) % modeRotation.length], c));
+          bumpExposure(c.id);
+        }
+      });
+
       if (dlgCard) {
         steps.push(createStep('dialogue', dlgCard));
       }
@@ -4614,6 +5083,9 @@
       const due = getDueItems();
       const activeUnitCards = getUnitCards(appState.activeUnitId);
       let pool = [...due, ...activeUnitCards.filter(c => !due.some(d => d.id === c.id))];
+      if (pool.length < 4 && activeUnitCards[0]) {
+        pool = [...pool, ...pickContextualDistractors(activeUnitCards[0], 6, x => !pool.some(p => p.id === x.id))];
+      }
       if (pool.length < 4) pool = [...pool, ...shuffleArray(appState.items)];
       const seen = new Set();
       const unique = pool.filter(c => { if (seen.has(c.id)) return false; seen.add(c.id); return true; }).slice(0, 6);
@@ -4649,6 +5121,10 @@
           pool = getUnitCards(appState.activeUnitId);
         }
       }
+      else if (scope.startsWith('tag:')) {
+        const tag = scope.slice(4);
+        pool = appState.items.filter(i => Array.isArray(i.tags) && i.tags.includes(tag));
+      }
       else if (['A0', 'A1', 'A2'].includes(scope)) pool = appState.items.filter(i => i.cefr === scope);
       else pool = appState.items.slice();
 
@@ -4664,8 +5140,8 @@
         const rounds = Math.max(1, Math.min(3, Math.ceil(shuffled.length / 4)));
         for (let r = 0; r < rounds; r++) {
           let batch = shuffled.slice(r * 4, r * 4 + 4);
-          if (batch.length < 3) {
-            batch = [...batch, ...shuffleArray(appState.items.filter(x => !batch.some(b => b.id === x.id)))].slice(0, 4);
+          if (batch.length < 3 && batch[0]) {
+            batch = [...batch, ...pickContextualDistractors(batch[0], 4 - batch.length, x => !batch.some(b => b.id === x.id))].slice(0, 4);
           }
           if (batch.length >= 2) steps.push(createStep('match', batch[0], { pairs: batch }));
         }
@@ -4744,11 +5220,17 @@
       clearTimeout(autoAudioTimer);
       const step = currentLessonStep();
       if (!step) return;
-      if (step.type === 'ear' || step.type === 'teach' || step.type === 'dialogue') {
+      if (step.type === 'ear' || step.type === 'teach' || step.type === 'dialogue' || step.type === 'story') {
+        if (step.type === 'story') {
+          if (!step.beat?.fr || (step.beat.checkpoint?.kind === 'next_line' && !step.answered)) return;
+        }
         const expectedStep = step;
-        const textToSpeak = step.type === 'dialogue' ? step.partnerFr : step.item.speechText;
+        const expectedTurnIdx = step.turnIdx || 0;
+        const textToSpeak = step.type === 'dialogue'
+          ? step.partnerFr
+          : (step.type === 'story' ? step.beat.fr : step.item.speechText);
         autoAudioTimer = setTimeout(() => {
-          if (currentLessonStep() === expectedStep) {
+          if (currentLessonStep() === expectedStep && (expectedStep.turnIdx || 0) === expectedTurnIdx) {
             speakFrench(textToSpeak, 1.0, true);
           }
         }, 180);
@@ -4758,13 +5240,37 @@
     function canSubmitCurrentStep(step) {
       if (!step) return false;
       if (step.type === 'teach' || step.type === 'grammar') return true;
+      if (step.type === 'story') {
+        return step.beat?.checkpoint ? step.selectedIdx !== null : true;
+      }
+      if (step.type === 'dialogue') {
+        return !step.turnAnswered && step.selectedIdx !== null;
+      }
       if (step.type === 'builder') return step.builderPicked.length > 0;
-      if (step.type === 'quiz' || step.type === 'dialogue') return step.selectedIdx !== null;
+      if (step.type === 'quiz') return step.selectedIdx !== null;
       if (step.type === 'ear') {
         return step.earSubmode === 'dictation' ? step.typedValue.trim().length > 0 : step.selectedId !== null;
       }
       if (step.type === 'cloze') return step.typedValue.trim().length > 0;
       return false;
+    }
+
+    function advanceDialogueTurn() {
+      const step = currentLessonStep();
+      if (!step || step.type !== 'dialogue' || !step.turnAnswered || step.answered) return;
+      if (step.turnIdx >= step.dialogueTurns.length - 1) return;
+      clearTimeout(autoAudioTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      step.turnIdx++;
+      const nextTurn = step.dialogueTurns[step.turnIdx];
+      const alreadyGraded = Boolean(nextTurn && nextTurn.wasCorrect !== null && step.turnIdx < step.dialogueTurns.length - 1);
+      step.turnAnswered = alreadyGraded;
+      step.selectedIdx = nextTurn?.chosenIdx ?? null;
+      step.feedback = alreadyGraded ? (nextTurn.savedFeedback || null) : null;
+      syncDialogueTurnFields(step);
+      renderLesson();
+      document.getElementById('lesson-body-scroll')?.scrollTo({ top: 0, behavior: 'smooth' });
+      triggerAutoAudioForCurrentStep();
     }
 
     function handleMatchPick(side, id) {
@@ -4941,6 +5447,45 @@
         return;
       }
 
+      if (step.type === 'story') {
+        const cp = step.beat?.checkpoint;
+        if (!cp) {
+          if (!step.visited) { step.visited = true; L.xpEarned += 4; }
+          advanceLessonStep();
+          return;
+        }
+        if (step.selectedIdx === null) return;
+        const origIdx = step.quizOrder[step.selectedIdx] ?? step.selectedIdx;
+        const isOk = origIdx === cp.correctIndex;
+        const correctOpt = cp.options?.[cp.correctIndex] || '';
+        step.answered = true;
+        L.gradedAttempts++;
+        let comboBonus = 0;
+        if (isOk) {
+          L.gradedCorrect++;
+          L.combo++;
+          if (L.combo > 0 && L.combo % 3 === 0) comboBonus = 5;
+          L.xpEarned += 10 + comboBonus;
+        } else {
+          L.combo = 0;
+        }
+        const baseTitle = isOk
+          ? (cp.kind === 'next_line' ? 'Spot-on reply!' : 'Good catch!')
+          : (cp.kind === 'next_line' ? 'Natural line in the story:' : 'Story check:');
+        step.feedback = {
+          state: isOk ? 'ok' : 'err',
+          title: comboBonus ? `${baseTitle} (+${comboBonus} XP combo!)` : baseTitle,
+          text: isOk
+            ? (cp.explanation || step.beat.en)
+            : `Best answer: "${correctOpt}". ${cp.explanation || step.beat.en}`
+        };
+        renderLesson();
+        if (cp.kind === 'next_line' && step.beat?.fr) {
+          speakFrench(step.beat.fr, 1.0, true);
+        }
+        return;
+      }
+
       if (step.type === 'builder') {
         const attempt = step.builderPicked.map(i => step.builderBank[i]).join(' ').trim();
         const target = (item.builderTokens || []).join(' ').trim();
@@ -4980,12 +5525,46 @@
       }
 
       if (step.type === 'dialogue') {
-        if (step.selectedIdx === null) return;
-        const picked = step.dialogueChoices[step.selectedIdx];
+        if (step.selectedIdx === null || step.turnAnswered) return;
         const correct = step.dialogueChoices[step.dialogueCorrectIdx];
         const isOk = step.selectedIdx === step.dialogueCorrectIdx;
-        await finalizeGradedStep(step, isOk, {
-          title: isOk ? 'Natural reply!' : 'Best reply in context:',
+        const curTurn = step.dialogueTurns?.[step.turnIdx];
+        const totalTurns = step.dialogueTurns?.length || 1;
+        if (curTurn) {
+          curTurn.chosenIdx = step.selectedIdx;
+          curTurn.wasCorrect = isOk;
+        }
+
+        if (curTurn && step.turnIdx < totalTurns - 1) {
+          step.turnAnswered = true;
+          if (!isOk) L.combo = 0;
+          const turnFb = {
+            state: isOk ? 'ok' : 'err',
+            title: isOk
+              ? `Turn ${step.turnIdx + 1} of ${totalTurns} · Natural reply!`
+              : `Turn ${step.turnIdx + 1} of ${totalTurns} · Best reply in context:`,
+            text: isOk
+              ? (correct?.en ? `"${correct.fr}" — ${correct.en}` : (curTurn.replyLine?.en || item.grammarNote))
+              : `"${correct?.fr || curTurn.replyLine?.fr || ''}"${correct?.en ? ` (${correct.en})` : ''}`
+          };
+          curTurn.savedFeedback = turnFb;
+          step.feedback = turnFb;
+          renderLesson();
+          if (correct?.fr) speakFrench(correct.fr, 1.0, true);
+          return;
+        }
+
+        const priorMistake = (step.dialogueTurns || []).slice(0, step.turnIdx).some(t => t.wasCorrect === false);
+        const overallOk = !priorMistake && isOk;
+        if (totalTurns > 1 && overallOk) {
+          L.xpEarned += 5;
+        }
+        await finalizeGradedStep(step, overallOk, {
+          title: overallOk
+            ? (totalTurns > 1 ? 'Conversation complete!' : 'Natural reply!')
+            : (isOk
+              ? (step.isRetry ? 'Good final reply — watch the earlier turn:' : "Good final reply — let's replay the full exchange:")
+              : 'Best reply in context:'),
           text: isOk
             ? (correct?.en ? `"${correct.fr}" — ${correct.en}` : item.grammarNote)
             : `"${correct?.fr || item.speechText}"${correct?.en ? ` (${correct.en})` : ''}`,
@@ -5090,6 +5669,18 @@
       clearTimeout(matchFlashTimer);
       stopActiveRecognition();
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (!L.finished && cur?.type === 'dialogue' && cur.turnIdx > 0 && !cur.answered) {
+        cur.turnIdx--;
+        const prevTurn = cur.dialogueTurns[cur.turnIdx];
+        const wasGraded = Boolean(prevTurn && prevTurn.wasCorrect !== null);
+        cur.turnAnswered = wasGraded;
+        cur.selectedIdx = prevTurn?.chosenIdx ?? null;
+        cur.feedback = wasGraded ? (prevTurn.savedFeedback || null) : null;
+        syncDialogueTurnFields(cur);
+        renderLesson();
+        document.getElementById('lesson-body-scroll')?.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
       if (L.finished) {
         if (!L.steps.length) return;
         L.finished = false;
@@ -5133,6 +5724,9 @@
       if (L.index + 1 >= L.steps.length) {
         L.finished = true;
         const hadEngagement = L.xpEarned > 0 || L.gradedAttempts > 0;
+        if (L.storyId && hadEngagement) {
+          markStoryCompleted(L.storyId).catch(() => {});
+        }
         if (hadEngagement && !L.bonusAwarded) {
           L.bonusAwarded = true;
           L.xpEarned += (L.xpEarned > 0 ? 15 : 5);
@@ -5145,10 +5739,10 @@
           awardXp(deltaXp, countLessonNow);
         }
 
-        // Auto-advance active unit if current unit is now 100% mastered
+        // Auto-advance active unit only when all cards AND unit mini-story (if present) are complete
         if (L.unitId) {
-          const cards = getUnitCards(L.unitId);
-          if (cards.length && cards.every(c => c.status === 'mastered')) {
+          const uObj = getUnitById(L.unitId);
+          if (uObj && isUnitFullyDone(uObj)) {
             const all = getAllUnitEntries();
             const idx = all.findIndex(u => u.id === L.unitId);
             if (idx >= 0 && all[idx + 1]) {
@@ -5164,7 +5758,13 @@
       L.index++;
       L.maxIndex = Math.max(L.maxIndex || 0, L.index);
       renderLesson();
-      document.getElementById('lesson-body-scroll')?.scrollTo({ top: 0, behavior: 'smooth' });
+      const nextStep = currentLessonStep();
+      if (nextStep?.type === 'story' && nextStep.beatIdx >= 3) {
+        document.querySelector('#lesson-stage-slot .speech-bubble-current, #lesson-stage-slot .speech-bubble-reply')
+          ?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      } else {
+        document.getElementById('lesson-body-scroll')?.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       triggerAutoAudioForCurrentStep();
     }
 
@@ -5212,8 +5812,12 @@
         }
       }
 
+      const activeStepForNav = currentLessonStep();
+      const canStepBackDialogueTurn = Boolean(
+        !L.finished && activeStepForNav?.type === 'dialogue' && activeStepForNav.turnIdx > 0 && !activeStepForNav.answered
+      );
       if (prevBtn) {
-        prevBtn.disabled = L.finished ? L.steps.length === 0 : L.index <= 0;
+        prevBtn.disabled = L.finished ? L.steps.length === 0 : (L.index <= 0 && !canStepBackDialogueTurn);
       }
 
       if (tipBtn) {
@@ -5417,10 +6021,52 @@
           </div>
         `;
       } else if (step.type === 'dialogue') {
+        const curTurn = step.dialogueTurns?.[step.turnIdx] || null;
+        const totalTurns = step.dialogueTurns?.length || 1;
+        const turnBadge = totalTurns > 1
+          ? `<span class="pill" style="margin-left:0.35rem;">Turn ${step.turnIdx + 1} of ${totalTurns}</span>`
+          : '';
+        const historyHtml = (curTurn?.historyLines || []).map((hl, hIdx) => `
+          <div class="speech-bubble speech-bubble-past ${hIdx % 2 === 1 ? 'speech-bubble-self' : ''}">
+            <button type="button" data-action="speak" data-speak="${escapeAttr(hl.fr)}" data-rate="1" class="audio-btn" style="width:32px;height:32px;" aria-label="Play previous line">${SVG.speaker}</button>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;">${escapeHtml(hl.speaker)}</div>
+              <div class="serif" style="font-size:1.05rem;font-weight:500;margin-top:0.08rem;">${escapeHtml(hl.fr)}</div>
+              ${hl.en ? `<div style="font-size:0.78rem;color:var(--muted);margin-top:0.15rem;">${escapeHtml(hl.en)}</div>` : ''}
+            </div>
+          </div>
+        `).join('');
+        const isTurnResolved = Boolean(step.answered || step.turnAnswered);
+        const correctReply = step.dialogueChoices?.[step.dialogueCorrectIdx];
+        const replyBubbleHtml = isTurnResolved && correctReply ? `
+          <div class="speech-bubble speech-bubble-self speech-bubble-current">
+            <button type="button" data-action="speak" data-speak="${escapeAttr(correctReply.fr)}" data-rate="1" class="audio-btn" style="width:34px;height:34px;" aria-label="Play your reply">${SVG.speaker}</button>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:0.72rem;font-weight:700;color:var(--primary);text-transform:uppercase;">${escapeHtml(step.replySpeaker)}</div>
+              <div class="serif" style="font-size:1.15rem;font-weight:500;margin-top:0.1rem;">${escapeHtml(correctReply.fr)}</div>
+              ${correctReply.en ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:0.2rem;">${escapeHtml(correctReply.en)}</div>` : ''}
+            </div>
+          </div>
+        ` : `
+          <div class="speech-bubble speech-bubble-reply">
+            <span>Your turn (${escapeHtml(step.replySpeaker)}): pick the natural French reply</span>
+          </div>
+        `;
+        const closingHtml = (step.answered && curTurn?.closingLine) ? `
+          <div class="speech-bubble speech-bubble-current">
+            <button type="button" data-action="speak" data-speak="${escapeAttr(curTurn.closingLine.fr)}" data-rate="1" class="audio-btn" style="width:34px;height:34px;" aria-label="Play closing line">${SVG.speaker}</button>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;">${escapeHtml(curTurn.closingLine.speaker)}</div>
+              <div class="serif" style="font-size:1.15rem;font-weight:500;margin-top:0.1rem;">${escapeHtml(curTurn.closingLine.fr)}</div>
+              ${curTurn.closingLine.en ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:0.2rem;">${escapeHtml(curTurn.closingLine.en)}</div>` : ''}
+            </div>
+          </div>
+        ` : '';
         stageEl.innerHTML = `
-          <div class="step-kicker"><span>Real-Life Dialogue · ${escapeHtml(step.dialogueContext)}</span>${retryPill}</div>
+          <div class="step-kicker"><span>Real-Life Dialogue · ${escapeHtml(step.dialogueContext)}</span>${turnBadge}${retryPill}</div>
           <div class="dialogue-stage">
-            <div class="speech-bubble">
+            ${historyHtml}
+            <div class="speech-bubble ${!isTurnResolved ? 'speech-bubble-current' : ''}">
               <button type="button" data-action="speak" data-speak="${escapeAttr(step.partnerFr)}" data-rate="1" class="audio-btn" style="width:36px;height:36px;" aria-label="Play partner line">${SVG.speaker}</button>
               <div style="flex:1;min-width:0;">
                 <div style="font-size:0.74rem;font-weight:700;color:var(--muted);text-transform:uppercase;">${escapeHtml(step.partnerSpeaker)}</div>
@@ -5431,27 +6077,109 @@
                 }
               </div>
             </div>
-            <div class="speech-bubble speech-bubble-reply">
-              <span>Your turn (${escapeHtml(step.replySpeaker)}): pick the natural French reply</span>
-            </div>
+            ${replyBubbleHtml}
+            ${closingHtml}
           </div>
           <div class="choice-list">
             ${step.dialogueChoices.map((ch, idx) => {
               let cls = '';
-              if (step.answered) {
+              if (isTurnResolved) {
                 if (idx === step.dialogueCorrectIdx) cls = 'is-correct';
                 else if (idx === step.selectedIdx) cls = 'is-wrong';
               } else if (idx === step.selectedIdx) {
                 cls = 'selected';
               }
               return `
-                <button type="button" data-action="lesson-select-dialogue" data-idx="${idx}" ${step.answered ? 'disabled' : ''} class="choice-card ${cls}">
+                <button type="button" data-action="lesson-select-dialogue" data-idx="${idx}" ${isTurnResolved ? 'disabled' : ''} class="choice-card ${cls}">
                   <span class="choice-key">${idx + 1}</span>
                   <span>${escapeHtml(ch.fr)}</span>
                 </button>
               `;
             }).join('')}
           </div>
+        `;
+      } else if (step.type === 'story') {
+        const story = step.story || {};
+        const beat = step.beat || {};
+        const cp = beat.checkpoint || null;
+        const firstSpeaker = story.beats?.[0]?.speaker || '';
+        const isAltSpeaker = (sp) => Boolean(sp && firstSpeaker && sp !== firstSpeaker && !sp.toLowerCase().startsWith('narrat'));
+
+        const historyStoryHtml = (step.historyBeats || []).map((hb, hIdx) => {
+          const showEn = step.showStoryEnSet.has(hIdx);
+          return `
+            <div class="speech-bubble speech-bubble-past ${isAltSpeaker(hb.speaker) ? 'speech-bubble-self' : ''}">
+              <button type="button" data-action="speak" data-speak="${escapeAttr(hb.fr)}" data-rate="1" class="audio-btn" style="width:32px;height:32px;" aria-label="Play story line">${SVG.speaker}</button>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;">${escapeHtml(hb.speaker)}</div>
+                <div class="serif" style="font-size:1.06rem;font-weight:500;margin-top:0.08rem;">${escapeHtml(hb.fr)}</div>
+                ${showEn
+                  ? `<div style="font-size:0.79rem;color:var(--muted);margin-top:0.18rem;">${escapeHtml(hb.en)} <button type="button" data-action="lesson-toggle-story-en" data-bidx="${hIdx}" style="font-size:0.72rem;font-weight:600;color:var(--primary);margin-left:0.35rem;">Hide</button></div>`
+                  : `<button type="button" data-action="lesson-toggle-story-en" data-bidx="${hIdx}" style="font-size:0.73rem;font-weight:600;color:var(--primary);margin-top:0.2rem;">Show English</button>`
+                }
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const hideCurrentFr = Boolean(cp?.kind === 'next_line' && !step.answered);
+        const showCurEn = Boolean(step.answered || step.showStoryEnSet.has(step.beatIdx));
+        const allowCurEnToggle = !cp || step.answered;
+
+        const currentBeatHtml = hideCurrentFr ? `
+          <div class="speech-bubble speech-bubble-reply ${isAltSpeaker(beat.speaker) ? 'speech-bubble-self' : ''}">
+            <span>${escapeHtml(beat.speaker || 'Your turn')} — ${escapeHtml(cp.prompt)}</span>
+          </div>
+        ` : `
+          <div class="speech-bubble speech-bubble-current ${isAltSpeaker(beat.speaker) ? 'speech-bubble-self' : ''}">
+            <div style="display:flex;flex-direction:column;gap:0.35rem;align-items:center;">
+              <button type="button" data-action="speak" data-speak="${escapeAttr(beat.fr || '')}" data-rate="1" class="audio-btn" style="width:36px;height:36px;" aria-label="Play story line">${SVG.speaker}</button>
+              <button type="button" data-action="speak" data-speak="${escapeAttr(beat.fr || '')}" data-rate="0.72" class="btn btn-ghost btn-sm" style="min-height:24px;padding:0.1rem 0.35rem;font-size:0.68rem;">0.72x</button>
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:0.74rem;font-weight:700;color:${isAltSpeaker(beat.speaker) ? 'var(--primary)' : 'var(--muted)'};text-transform:uppercase;">${escapeHtml(beat.speaker || '')}</div>
+              <div class="serif" style="font-size:1.24rem;font-weight:500;margin-top:0.12rem;">${escapeHtml(beat.fr || '')}</div>
+              ${allowCurEnToggle ? (
+                showCurEn
+                  ? `<div style="font-size:0.84rem;color:var(--muted);margin-top:0.25rem;">${escapeHtml(beat.en || '')}${!step.answered ? ` <button type="button" data-action="lesson-toggle-story-en" data-bidx="${step.beatIdx}" style="font-size:0.74rem;font-weight:600;color:var(--primary);margin-left:0.35rem;">Hide</button>` : ''}</div>`
+                  : `<button type="button" data-action="lesson-toggle-story-en" data-bidx="${step.beatIdx}" style="font-size:0.76rem;font-weight:600;color:var(--primary);margin-top:0.3rem;">Show English</button>`
+              ) : ''}
+            </div>
+          </div>
+        `;
+
+        const checkpointHtml = cp ? `
+          ${cp.kind === 'comprehension' ? `<h3 class="step-prompt" style="font-size:1.22rem;margin-top:0.2rem;">${escapeHtml(cp.prompt)}</h3>` : ''}
+          <div class="choice-list">
+            ${step.quizOrder.map((origIdx, dispIdx) => {
+              let cls = '';
+              if (step.answered) {
+                if (origIdx === cp.correctIndex) cls = 'is-correct';
+                else if (dispIdx === step.selectedIdx) cls = 'is-wrong';
+              } else if (dispIdx === step.selectedIdx) {
+                cls = 'selected';
+              }
+              return `
+                <button type="button" data-action="lesson-select-story" data-idx="${dispIdx}" ${step.answered ? 'disabled' : ''} class="choice-card ${cls}">
+                  <span class="choice-key">${dispIdx + 1}</span>
+                  <span>${escapeHtml(cp.options?.[origIdx] || '')}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        ` : '';
+
+        stageEl.innerHTML = `
+          <div class="step-kicker">
+            <span>Unit Story · ${escapeHtml(story.title || 'Mini-Story')}</span>
+            <span class="pill" style="margin-left:0.35rem;">Line ${step.beatIdx + 1}/${step.totalBeats}</span>
+          </div>
+          ${story.context ? `<div style="font-size:0.82rem;color:var(--muted);margin-top:-0.35rem;">${escapeHtml(story.context)}</div>` : ''}
+          <div class="dialogue-stage">
+            ${historyStoryHtml}
+            ${currentBeatHtml}
+          </div>
+          ${checkpointHtml}
         `;
       } else if (step.type === 'shadow') {
         const hasMic = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
@@ -5619,7 +6347,7 @@
 
       // Render Bottom Sticky Dock
       const fb = step.feedback;
-      const canPrev = L.index > 0;
+      const canPrev = L.index > 0 || canStepBackDialogueTurn;
       const prevDockBtn = canPrev
         ? `<button type="button" data-action="lesson-prev" class="btn btn-ghost" aria-label="Previous step">← Previous</button>`
         : (adj.prev
@@ -5664,12 +6392,38 @@
             <button type="button" id="btn-lesson-primary" data-action="lesson-check" class="btn btn-primary" style="${fwdStyle}">Got it, Continue</button>
           </div>
         `;
+      } else if (step.type === 'story' && !step.beat?.checkpoint) {
+        dockSlot.innerHTML = `
+          <div class="dock-actions" style="width:100%;">
+            ${prevDockBtn}
+            <button type="button" id="btn-lesson-primary" data-action="lesson-check" class="btn btn-primary" style="${fwdStyle}">Continue Story →</button>
+          </div>
+        `;
+      } else if (step.type === 'dialogue' && step.turnAnswered && !step.answered && fb) {
+        const btnCls = fb.state === 'ok' ? 'btn-success' : 'btn-danger';
+        const dockSpeak = step.dialogueChoices?.[step.dialogueCorrectIdx]?.fr || item.speechText;
+        const totalTurns = step.dialogueTurns?.length || 1;
+        dockSlot.innerHTML = `
+          <div class="dock-feedback">
+            <div style="flex:1;">
+              <div class="dock-fb-title">${escapeHtml(fb.title)}</div>
+              <div class="dock-fb-text">${escapeHtml(fb.text)}</div>
+            </div>
+            <button type="button" data-action="speak" data-speak="${escapeAttr(dockSpeak)}" data-rate="1" class="audio-btn" aria-label="Replay audio">${SVG.speaker}</button>
+          </div>
+          <div class="dock-actions">
+            ${prevDockBtn}
+            <button type="button" id="btn-lesson-primary" data-action="lesson-next-turn" class="btn ${btnCls}" style="${fwdStyle}">Next Turn (${step.turnIdx + 2}/${totalTurns}) →</button>
+          </div>
+        `;
       } else if (step.answered && fb) {
         const btnCls = fb.state === 'ok' ? 'btn-success' : 'btn-danger';
         const btnLbl = fb.state === 'ok' ? 'Continue' : 'Got it';
-        const dockSpeak = (step.type === 'dialogue' && step.dialogueChoices?.[step.dialogueCorrectIdx]?.fr)
-          ? step.dialogueChoices[step.dialogueCorrectIdx].fr
-          : item.speechText;
+        const dockSpeak = step.type === 'story'
+          ? (step.beat?.fr || item.speechText)
+          : ((step.type === 'dialogue' && step.dialogueChoices?.[step.dialogueCorrectIdx]?.fr)
+            ? step.dialogueChoices[step.dialogueCorrectIdx].fr
+            : item.speechText);
         dockSlot.innerHTML = `
           <div class="dock-feedback">
             <div style="flex:1;">
@@ -6276,6 +7030,7 @@
       if (action === 'open-lesson-tip') { if (appState.lesson?.unitId) openGuidebookModal(appState.lesson.unitId); return; }
       if (action === 'replay-lesson') { if (appState.lesson?.replayFn) appState.lesson.replayFn(); return; }
       if (action === 'lesson-check') { checkCurrentStep(); return; }
+      if (action === 'lesson-next-turn') { advanceDialogueTurn(); return; }
       if (action === 'lesson-continue' || action === 'lesson-skip') { advanceLessonStep(); return; }
       if (action === 'lesson-toggle-dlg') {
         const step = currentLessonStep();
@@ -6288,7 +7043,7 @@
       }
       if (action === 'lesson-select-dialogue') {
         const step = currentLessonStep();
-        if (step && step.type === 'dialogue' && !step.answered) {
+        if (step && step.type === 'dialogue' && !step.answered && !step.turnAnswered) {
           step.selectedIdx = Number(el.dataset.idx);
           renderLesson();
         }
@@ -6297,8 +7052,31 @@
       if (action === 'lesson-toggle-partner-en') {
         const step = currentLessonStep();
         if (step && step.type === 'dialogue') {
-          step.showPartnerEn = !step.showPartnerEn;
+          const nextVal = !step.showPartnerEn;
+          step.showPartnerEn = nextVal;
+          const curTurn = step.dialogueTurns?.[step.turnIdx];
+          if (curTurn) curTurn.showPartnerEn = nextVal;
           renderLesson();
+        }
+        return;
+      }
+      if (action === 'lesson-select-story') {
+        const step = currentLessonStep();
+        if (step && step.type === 'story' && !step.answered && step.beat?.checkpoint) {
+          step.selectedIdx = Number(el.dataset.idx);
+          renderLesson();
+        }
+        return;
+      }
+      if (action === 'lesson-toggle-story-en') {
+        const step = currentLessonStep();
+        if (step && step.type === 'story') {
+          const bIdx = Number(el.dataset.bidx);
+          if (Number.isFinite(bIdx)) {
+            if (step.showStoryEnSet.has(bIdx)) step.showStoryEnSet.delete(bIdx);
+            else step.showStoryEnSet.add(bIdx);
+            renderLesson();
+          }
         }
         return;
       }
@@ -6473,6 +7251,10 @@
         if (!step) return;
         e.preventDefault();
         if (step.answered) { advanceLessonStep(); return; }
+        if (step.type === 'dialogue' && step.turnAnswered && !step.answered) {
+          advanceDialogueTurn();
+          return;
+        }
         if (step.type === 'flashcard') {
           if (!step.flipped) { step.flipped = true; renderLesson(); }
           return;
@@ -6495,13 +7277,20 @@
 
       if (!step) return;
 
-      if (e.key === 'ArrowRight' && (step.answered || appState.lesson.index < (appState.lesson.maxIndex || 0))) {
-        e.preventDefault();
-        advanceLessonStep();
-        return;
+      if (e.key === 'ArrowRight') {
+        if (step.type === 'dialogue' && step.turnAnswered && !step.answered) {
+          e.preventDefault();
+          advanceDialogueTurn();
+          return;
+        }
+        if (step.answered || step.visited || appState.lesson.index < (appState.lesson.maxIndex || 0)) {
+          e.preventDefault();
+          advanceLessonStep();
+          return;
+        }
       }
 
-      if (['1', '2', '3', '4'].includes(e.key) && !step.answered) {
+      if (['1', '2', '3', '4'].includes(e.key) && !step.answered && !(step.type === 'dialogue' && step.turnAnswered)) {
         const idx = Number(e.key) - 1;
         if (step.type === 'quiz' && step.quizOrder[idx] !== undefined) {
           step.selectedIdx = idx;
@@ -6509,16 +7298,23 @@
         } else if (step.type === 'dialogue' && step.dialogueChoices[idx]) {
           step.selectedIdx = idx;
           renderLesson();
+        } else if (step.type === 'story' && step.beat?.checkpoint && step.quizOrder[idx] !== undefined) {
+          step.selectedIdx = idx;
+          renderLesson();
         } else if (step.type === 'ear' && step.earSubmode === 'match' && step.earChoices[idx]) {
           step.selectedId = step.earChoices[idx].id;
           renderLesson();
         }
-      } else if (e.key === 'a' || e.key === 'A') {
-        const txt = step.type === 'dialogue' ? step.partnerFr : step.item.speechText;
-        speakFrench(txt, 1.0);
-      } else if (e.key === 's' || e.key === 'S') {
-        const txt = step.type === 'dialogue' ? step.partnerFr : step.item.speechText;
-        speakFrench(txt, 0.72);
+      } else if (e.key === 'a' || e.key === 'A' || e.key === 's' || e.key === 'S') {
+        const rate = (e.key === 's' || e.key === 'S') ? 0.72 : 1.0;
+        const txt = step.type === 'dialogue'
+          ? step.partnerFr
+          : (step.type === 'story'
+            ? ((step.beat?.checkpoint?.kind === 'next_line' && !step.answered)
+              ? (step.historyBeats[step.historyBeats.length - 1]?.fr || '')
+              : (step.beat?.fr || ''))
+            : step.item.speechText);
+        if (txt) speakFrench(txt, rate);
       }
     });
 

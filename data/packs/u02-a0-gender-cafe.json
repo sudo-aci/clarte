@@ -17,6 +17,9 @@
       "cefr": "A0",
       "kind": "noun",
       "category": "Survival",
+      "tags": [
+        "dining"
+      ],
       "french": "la boulangerie · une boulangerie",
       "english": "the bakery · a bakery",
       "ipa": "/la bu.lɑ̃ʒ.ʁi/",
@@ -88,6 +91,9 @@
       "cefr": "A0",
       "kind": "noun",
       "category": "Survival",
+      "tags": [
+        "dining"
+      ],
       "french": "le café · un café",
       "english": "the coffee / café · an espresso / a café",
       "ipa": "/lə ka.fe/",
@@ -159,6 +165,9 @@
       "cefr": "A0",
       "kind": "noun",
       "category": "Survival",
+      "tags": [
+        "dining"
+      ],
       "french": "l'addition · une addition",
       "english": "the bill / check · a bill",
       "ipa": "/la.di.sjɔ̃/",
@@ -227,6 +236,9 @@
       "cefr": "A0",
       "kind": "noun",
       "category": "Survival",
+      "tags": [
+        "travel"
+      ],
       "french": "l'hôtel · un hôtel",
       "english": "the hotel · a hotel",
       "ipa": "/lo.tɛl/",
@@ -295,6 +307,9 @@
       "cefr": "A0",
       "kind": "pattern",
       "category": "Survival",
+      "tags": [
+        "health"
+      ],
       "french": "Il y a une pharmacie près d'ici ?",
       "english": "Is there a pharmacy near here?",
       "ipa": "/il i a yn faʁ.ma.si pʁɛ di.si/",
@@ -366,6 +381,9 @@
       "cefr": "A0",
       "kind": "pattern",
       "category": "Survival",
+      "tags": [
+        "conversation"
+      ],
       "french": "C'est combien, s'il vous plaît ? — C'est quatre euros.",
       "english": "How much is it, please? — It's four euros.",
       "ipa": "/sɛ kɔ̃.bjɛ̃ sil vu plɛ sɛ katʁ ø.ʁo/",
@@ -434,6 +452,9 @@
       "cefr": "A0",
       "kind": "noun",
       "category": "Survival",
+      "tags": [
+        "travel"
+      ],
       "french": "les toilettes · des toilettes",
       "english": "the restroom / bathroom",
       "ipa": "/le twa.lɛt/",
@@ -502,6 +523,9 @@
       "cefr": "A0",
       "kind": "phrase",
       "category": "Survival",
+      "tags": [
+        "dining"
+      ],
       "french": "Sur place ou à emporter ?",
       "english": "For here or to go? (heard at every French café & bakery)",
       "ipa": "/syʁ plas u a ɑ̃.pɔʁ.te/",
@@ -567,6 +591,10 @@
       "cefr": "A0",
       "kind": "phrase",
       "category": "Survival",
+      "tags": [
+        "dining",
+        "conversation"
+      ],
       "french": "Un croissant et une baguette tradition, s'il vous plaît.",
       "english": "A croissant and a traditional baguette, please.",
       "ipa": "/œ̃ kʁwa.sɑ̃ e yn ba.ɡɛt tʁa.di.sjɔ̃/",
@@ -582,6 +610,11 @@
           "context": "Morning Bakery Run",
           "lines": [
             {
+              "speaker": "Boulanger",
+              "fr": "Bonjour madame ! Qu'est-ce que je vous sers ce matin ?",
+              "en": "Hello ma'am! What can I get you this morning?"
+            },
+            {
               "speaker": "Claire",
               "fr": "Bonjour ! Je vais prendre un croissant et une tradition, s'il vous plaît.",
               "en": "Hello! I'll have a croissant and a traditional baguette, please."
@@ -590,6 +623,11 @@
               "speaker": "Boulanger",
               "fr": "Bien sûr ! Et avec ceci ?",
               "en": "Of course! Anything else with that?"
+            },
+            {
+              "speaker": "Claire",
+              "fr": "C'est tout, merci beaucoup !",
+              "en": "That's all, thank you very much!"
             }
           ]
         }
@@ -634,6 +672,9 @@
       "cefr": "A0",
       "kind": "noun",
       "category": "Survival",
+      "tags": [
+        "dining"
+      ],
       "french": "l'eau · une bouteille d'eau",
       "english": "the water · a bottle of water (plate = still, gazeuse = sparkling)",
       "ipa": "/lo yn bu.tɛj do/",
@@ -701,6 +742,9 @@
       "cefr": "A0",
       "kind": "noun",
       "category": "Survival",
+      "tags": [
+        "daily"
+      ],
       "french": "la carte · une carte bancaire",
       "english": "the menu / the bank card · paying by card or cash",
       "ipa": "/la kaʁt yn kaʁt bɑ̃.kɛʁ/",
@@ -766,6 +810,9 @@
       "cefr": "A0",
       "kind": "noun",
       "category": "Survival",
+      "tags": [
+        "travel"
+      ],
       "french": "le billet · un billet de train",
       "english": "the ticket · a train ticket",
       "ipa": "/lə bi.jɛ œ̃ bi.jɛ də tʁɛ̃/",

@@ -17,6 +17,9 @@
       "cefr": "A2",
       "kind": "verb",
       "category": "Grammar",
+      "tags": [
+        "travel"
+      ],
       "french": "Passé composé (-er → -é) — J'ai acheté les billets hier.",
       "english": "Past events with regular -er verbs (avoir + -é)",
       "ipa": "/ʒe aʃ.te le bi.jɛ jɛʁ/",
@@ -98,6 +101,9 @@
       "cefr": "A2",
       "kind": "pattern",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "Regular -ir → -i & -re → -u : J'ai fini · On a attendu",
       "english": "Past participles for -ir ('fini, choisi') and -re ('attendu, vendu')",
       "ipa": "/ʒe fi.ni ɔ̃.n‿a a.tɑ̃.dy/",
@@ -167,6 +173,9 @@
       "cefr": "A2",
       "kind": "pattern",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "Top Irregular Participles I : fait, pris, mis, dit, écrit",
       "english": "High-frequency irregular past participles (did, took, put, said, wrote)",
       "ipa": "/fɛ pʁi mi di e.kʁi/",
@@ -238,6 +247,9 @@
       "cefr": "A2",
       "kind": "pattern",
       "category": "Grammar",
+      "tags": [
+        "daily"
+      ],
       "french": "Top Irregular Participles II : eu, été, vu, bu, lu, pu, voulu",
       "english": "Short '-u' irregular participles + 'été' (had, was/been, saw, drank, read)",
       "ipa": "/y e.te vy by ly py vu.ly/",
@@ -307,6 +319,9 @@
       "cefr": "A2",
       "kind": "pattern",
       "category": "Grammar",
+      "tags": [
+        "conversation"
+      ],
       "french": "Désolé, je n'ai pas vu ton message · Je n'ai rien dit",
       "english": "Negation & short adverbs in the passé composé",
       "ipa": "/de.zɔ.le ʒə ne pa vy tɔ̃ mɛ.saʒ/",
@@ -374,6 +389,9 @@
       "cefr": "A2",
       "kind": "phrase",
       "category": "Grammar",
+      "tags": [
+        "dining"
+      ],
       "french": "Il a plu toute la journée · Il a fait super beau",
       "english": "Talking about past weather (pleuvoir -> plu, faire -> fait)",
       "ipa": "/i.l‿a ply tut la ʒuʁ.ne/",

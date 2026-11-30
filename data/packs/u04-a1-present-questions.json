@@ -17,6 +17,9 @@
       "cefr": "A1",
       "kind": "verb",
       "category": "Everyday",
+      "tags": [
+        "conversation"
+      ],
       "french": "parler — je parle, tu parles, on parle, ils parlent",
       "english": "to speak / to talk (regular -er verb model)",
       "ipa": "/paʁ.le ʒə paʁl ty paʁl il paʁl/",
@@ -97,6 +100,9 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "Où est-ce que vous habitez ? — J'habite à Lyon.",
       "english": "Where do you live? — I live in Lyon.",
       "ipa": "/u ɛs kə vu.z‿a.bi.te ʒa.bit a ljɔ̃/",
@@ -166,6 +172,9 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "Qu'est-ce que tu fais ce week-end ?",
       "english": "What are you doing this weekend?",
       "ipa": "/kɛs kə ty fɛ sə wi.kɛnd/",
@@ -234,6 +243,9 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "Est-ce que tu travailles à distance aujourd'hui ?",
       "english": "Are you working remotely today?",
       "ipa": "/ɛs kə ty tʁa.vaj a dis.tɑ̃s o.ʒuʁ.dɥi/",
@@ -305,6 +317,10 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "dining",
+        "daily"
+      ],
       "french": "J'aime beaucoup ce quartier, mais je préfère le centre.",
       "english": "I really like this neighborhood, but I prefer the center.",
       "ipa": "/ʒɛm bo.ku sə kaʁ.tje mɛ ʒə pʁe.fɛʁ lə sɑ̃tʁ/",
@@ -371,6 +387,9 @@
       "cefr": "A1",
       "kind": "phrase",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "J'écoute un podcast en français tous les matins.",
       "english": "I listen to a podcast in French every morning.",
       "ipa": "/ʒe.kut œ̃ pɔd.kast ɑ̃ fʁɑ̃.sɛ tu le ma.tɛ̃/",
@@ -442,6 +461,9 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "Qui ? · Quand ? · Pourquoi ? · Combien ?",
       "english": "Who? · When? · Why? · How much / how many?",
       "ipa": "/ki kɑ̃ puʁ.kwa kɔ̃.bjɛ̃/",
@@ -510,6 +532,9 @@
       "cefr": "A1",
       "kind": "verb",
       "category": "Everyday",
+      "tags": [
+        "travel"
+      ],
       "french": "chercher & trouver — Je cherche la sortie.",
       "english": "to look for & to find — I'm looking for the exit.",
       "ipa": "/ʃɛʁ.ʃe tʁu.ve ʒə ʃɛʁʃ la sɔʁ.ti/",
@@ -588,6 +613,10 @@
       "cefr": "A1",
       "kind": "verb",
       "category": "Everyday",
+      "tags": [
+        "dining",
+        "daily"
+      ],
       "french": "manger & acheter — On mange ensemble à midi ?",
       "english": "to eat & to buy — Shall we eat together at noon?",
       "ipa": "/mɑ̃.ʒe aʃ.te ɔ̃ mɑ̃ʒ ɑ̃.sɑ̃bl a mi.di/",
@@ -668,6 +697,9 @@
       "cefr": "A1",
       "kind": "pattern",
       "category": "Everyday",
+      "tags": [
+        "daily"
+      ],
       "french": "toujours · souvent · parfois · ne … jamais",
       "english": "always · often · sometimes · never (talking about habits)",
       "ipa": "/tu.ʒuʁ su.vɑ̃ paʁ.fwa nə ʒa.mɛ/",

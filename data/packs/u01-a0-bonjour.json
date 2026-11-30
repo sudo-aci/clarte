@@ -17,6 +17,9 @@
       "cefr": "A0",
       "kind": "phrase",
       "category": "Survival",
+      "tags": [
+        "conversation"
+      ],
       "french": "Bonjour, excusez-moi !",
       "english": "Hello, excuse me! (polite attention-getter)",
       "ipa": "/bɔ̃.ʒuʁ ɛk.sky.ze mwa/",
@@ -82,6 +85,9 @@
       "cefr": "A0",
       "kind": "phrase",
       "category": "Survival",
+      "tags": [
+        "conversation"
+      ],
       "french": "Bonsoir, comment allez-vous ?",
       "english": "Good evening, how are you? (formal / polite)",
       "ipa": "/bɔ̃.swaʁ kɔ.mɑ̃.t‿a.le vu/",
@@ -148,6 +154,9 @@
       "cefr": "A0",
       "kind": "phrase",
       "category": "Survival",
+      "tags": [
+        "conversation"
+      ],
       "french": "Salut ! Ça va ? — Oui, ça va bien, merci.",
       "english": "Hi! How's it going? — Yes, doing well, thanks.",
       "ipa": "/sa.ly sa va wi sa va bjɛ̃ mɛʁ.si/",
@@ -217,6 +226,9 @@
       "cefr": "A0",
       "kind": "pattern",
       "category": "Survival",
+      "tags": [
+        "conversation"
+      ],
       "french": "Enchanté, je m'appelle Lucas. Et vous ?",
       "english": "Nice to meet you, my name is Lucas. And you?",
       "ipa": "/ɑ̃.ʃɑ̃.te ʒə ma.pɛl ly.ka e vu/",
@@ -283,6 +295,9 @@
       "cefr": "A0",
       "kind": "phrase",
       "category": "Survival",
+      "tags": [
+        "conversation"
+      ],
       "french": "S'il vous plaît · S'il te plaît",
       "english": "Please (formal/plural · informal)",
       "ipa": "/sil vu plɛ/",
@@ -350,6 +365,10 @@
       "cefr": "A0",
       "kind": "phrase",
       "category": "Survival",
+      "tags": [
+        "dining",
+        "conversation"
+      ],
       "french": "Merci beaucoup ! — De rien / Je vous en prie.",
       "english": "Thank you very much! — You're welcome (casual / polite).",
       "ipa": "/mɛʁ.si bo.ku də ʁjɛ̃/",
@@ -364,6 +383,21 @@
         {
           "context": "Bookshop Checkout",
           "lines": [
+            {
+              "speaker": "Libraire",
+              "fr": "Bonjour madame ! Ça fait douze euros, s'il vous plaît.",
+              "en": "Hello ma'am! That's twelve euros, please."
+            },
+            {
+              "speaker": "Emma",
+              "fr": "Bonjour ! Voilà, par carte s'il vous plaît.",
+              "en": "Hello! Here you go, by card please."
+            },
+            {
+              "speaker": "Libraire",
+              "fr": "Parfait ! Votre livre et le ticket sont dans le sac.",
+              "en": "Perfect! Your book and the receipt are in the bag."
+            },
             {
               "speaker": "Emma",
               "fr": "Merci beaucoup, bonne journée !",
@@ -417,6 +451,9 @@
       "cefr": "A0",
       "kind": "phrase",
       "category": "Survival",
+      "tags": [
+        "conversation"
+      ],
       "french": "Pardon, pouvez-vous répéter plus lentement ?",
       "english": "Sorry, can you repeat more slowly?",
       "ipa": "/paʁ.dɔ̃ pu.ve vu ʁe.pe.te ply lɑ̃t.mɑ̃/",
@@ -485,6 +522,9 @@
       "cefr": "A0",
       "kind": "phrase",
       "category": "Survival",
+      "tags": [
+        "conversation"
+      ],
       "french": "Au revoir, bonne journée ! · À bientôt !",
       "english": "Goodbye, have a great day! · See you soon!",
       "ipa": "/o ʁə.vwaʁ bɔn ʒuʁ.ne a bjɛ̃.to/",
@@ -552,6 +592,9 @@
       "cefr": "A0",
       "kind": "phrase",
       "category": "Survival",
+      "tags": [
+        "conversation"
+      ],
       "french": "Je ne comprends pas. Vous parlez anglais ?",
       "english": "I don't understand. Do you speak English?",
       "ipa": "/ʒə nə kɔ̃.pʁɑ̃ pa vu paʁ.le ɑ̃.ɡlɛ/",
@@ -618,6 +661,10 @@
       "cefr": "A0",
       "kind": "pattern",
       "category": "Survival",
+      "tags": [
+        "conversation",
+        "daily"
+      ],
       "french": "Je viens des États-Unis · J'habite à Lyon.",
       "english": "I'm from the United States · I live in Lyon.",
       "ipa": "/ʒə vjɛ̃ de.z‿e.ta.z‿y.ni ʒa.bit a ljɔ̃/",
@@ -683,6 +730,9 @@
       "cefr": "A0",
       "kind": "pattern",
       "category": "Survival",
+      "tags": [
+        "conversation"
+      ],
       "french": "Un, deux, trois, quatre, cinq · dix, vingt",
       "english": "1, 2, 3, 4, 5 · 10, 20 (essential survival numbers)",
       "ipa": "/œ̃ dø tʁwa katʁ sɛ̃k dis vɛ̃/",
@@ -754,6 +804,9 @@
       "cefr": "A0",
       "kind": "phrase",
       "category": "Survival",
+      "tags": [
+        "conversation"
+      ],
       "french": "Comment ça s'écrit ? · Ça s'écrit…",
       "english": "How is that spelled? · It's spelled…",
       "ipa": "/kɔ.mɑ̃ sa se.kʁi/",

@@ -205,6 +205,9 @@ UNITS_A0: dict[str, list[dict[str, Any]]] = {
             "dialogues": [{
                 "context": "Bookshop Checkout",
                 "lines": [
+                    {"speaker": "Libraire", "fr": "Bonjour madame ! Ça fait douze euros, s'il vous plaît.", "en": "Hello ma'am! That's twelve euros, please."},
+                    {"speaker": "Emma", "fr": "Bonjour ! Voilà, par carte s'il vous plaît.", "en": "Hello! Here you go, by card please."},
+                    {"speaker": "Libraire", "fr": "Parfait ! Votre livre et le ticket sont dans le sac.", "en": "Perfect! Your book and the receipt are in the bag."},
                     {"speaker": "Emma", "fr": "Merci beaucoup, bonne journée !", "en": "Thank you very much, have a great day!"},
                     {"speaker": "Libraire", "fr": "Je vous en prie ! Bonne journée à vous aussi.", "en": "You're very welcome! Have a nice day too."},
                 ],
@@ -776,8 +779,10 @@ UNITS_A0: dict[str, list[dict[str, Any]]] = {
             "dialogues": [{
                 "context": "Morning Bakery Run",
                 "lines": [
+                    {"speaker": "Boulanger", "fr": "Bonjour madame ! Qu'est-ce que je vous sers ce matin ?", "en": "Hello ma'am! What can I get you this morning?"},
                     {"speaker": "Claire", "fr": "Bonjour ! Je vais prendre un croissant et une tradition, s'il vous plaît.", "en": "Hello! I'll have a croissant and a traditional baguette, please."},
                     {"speaker": "Boulanger", "fr": "Bien sûr ! Et avec ceci ?", "en": "Of course! Anything else with that?"},
+                    {"speaker": "Claire", "fr": "C'est tout, merci beaucoup !", "en": "That's all, thank you very much!"},
                 ],
             }],
             "builderPrompt": "A croissant and a baguette, please.",
