@@ -502,6 +502,7 @@ assert(
 assert(!/\.word-tile:disabled\s*\{[^}]*color:\s*transparent/s.test(html), '.word-tile:disabled must not hide text with color: transparent');
 assert(/\.word-tile\.is-used[^{]*\{[^}]*color:\s*transparent/s.test(html), '.word-tile.is-used must hold transparent placeholder style');
 assert(/\.search-input::-webkit-search-cancel-button/.test(html), 'Native search cancel button must be hidden via CSS');
+assert(!/\.chip-scroll\s*\{[^}]*mask-image/s.test(html), 'Base .chip-scroll must not set static mask-image');
 const sampleCard = exp.appState.items[0];
 const bStep = exp.createStep('builder', sampleCard);
 bStep.builderPicked = [0];
