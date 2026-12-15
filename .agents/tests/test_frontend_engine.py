@@ -256,7 +256,7 @@ sandbox.history = sandbox.window.history;
 sandbox.location = sandbox.window.location;
 
 vm.createContext(sandbox);
-vm.runInContext(`${scriptCode}\n;globalThis.__exp = { DEFAULT_UNITS, CORE_VERBS, GRAMMAR_CHEATSHEETS, appState, initStorageAndPacks, uninstallPackById, installPackById, getUnitLessonChunks, startUnitLesson, currentLessonStep, checkCurrentStep, advanceLessonStep, advanceDialogueTurn, previousLessonStep, handleMatchPick, completeShadowStep, isLessonChunkComplete, isStoryCompleted, isUnitFullyDone, getAllUnitEntries, getUnitById, renderAll, navigate, startFocusedDrill, toSpeakableFrench, canonicalAudioKey, shortFrenchLabel, pickFrenchVoice, speakFrench, stopAllAudio, createStep };`, sandbox);
+vm.runInContext(`${scriptCode}\n;globalThis.__exp = { DEFAULT_UNITS, CORE_VERBS, GRAMMAR_CHEATSHEETS, appState, initStorageAndPacks, uninstallPackById, installPackById, getUnitLessonChunks, startUnitLesson, currentLessonStep, checkCurrentStep, advanceLessonStep, advanceDialogueTurn, previousLessonStep, handleMatchPick, completeShadowStep, isLessonChunkComplete, isStoryCompleted, isUnitFullyDone, getAllUnitEntries, getUnitById, renderAll, navigate, startFocusedDrill, toSpeakableFrench, canonicalAudioKey, shortFrenchLabel, pickFrenchVoice, speakFrench, stopAllAudio, createStep, formatFrenchTypography, escapeFrenchHtml, renderLesson };`, sandbox);
 
 const exp = sandbox.__exp;
 const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
@@ -472,6 +472,39 @@ exp.speakFrench('Salut tout le monde, bienvenue dans mon paquet personnalisé !'
 assert(spokenUtterances.length === 1, 'Expected custom uncached phrase to use Web Speech fr-FR fallback');
 assert(!spokenUtterances[0].text.includes('!'), 'Expected exclamation marks softened to periods for Web Speech tail safety');
 assert(spokenUtterances[0].voice.name === 'Thomas' && spokenUtterances[0].volume === 0.88, 'Expected Thomas voice and safe 0.88 gain');
+
+// French typography: non-breaking spaces before high punctuation and inside guillemets
+assert(
+  exp.formatFrenchTypography('Et vous ? Oui ! Attention : « merci »') === 'Et vous\u00A0? Oui\u00A0! Attention\u00A0: «\u00A0merci\u00A0»',
+  'Expected non-breaking spaces around French punctuation'
+);
+assert(
+  exp.escapeFrenchHtml('<b>Et vous ?</b>') === '&lt;b&gt;Et vous\u00A0?&lt;/b&gt;',
+  'escapeFrenchHtml must escape HTML while binding French punctuation'
+);
+
+// Unit switcher replace: true must keep Back to All Units instead of pushing intermediate units
+exp.navigate('learn');
+exp.navigate('unit', { unitId: 'u01-a0-bonjour' });
+assert(exp.appState.navHistory.length === 1 && exp.appState.navHistory[0].view === 'learn', 'Expected learn in navHistory after opening Unit 1');
+exp.navigate('unit', { unitId: 'u08-a2-futur-proche', replace: true });
+exp.navigate('unit', { unitId: 'u01-a0-bonjour', replace: true });
+assert(
+  exp.appState.navHistory.length === 1 && exp.appState.navHistory[0].view === 'learn',
+  'In-place unit switches must not push intermediate units onto navHistory'
+);
+
+// Builder tile rendering: placed tiles stay distinct from used bank placeholders after checking
+const sampleCard = exp.appState.items[0];
+const bStep = exp.createStep('builder', sampleCard);
+bStep.builderPicked = [0];
+bStep.answered = true;
+exp.appState.lesson = { active: true, steps: [bStep], index: 0, mistakes: 0, correctCount: 0, combo: 0, maxCombo: 0, xpEarned: 0, mode: 'lesson', unitId: sampleCard.unitId, title: 'Test' };
+exp.renderLesson();
+const stageHtml = elements.get('lesson-stage-slot').innerHTML;
+assert(stageHtml.includes('class="word-tile placed"'), 'Placed builder tiles must retain placed class when answered');
+assert(stageHtml.includes('class="word-tile is-used"'), 'Used bank tiles must carry is-used class');
+assert(stageHtml.includes('disabled class="word-tile"'), 'Unused bank tiles must remain disabled without is-used class');
 """
 
 
