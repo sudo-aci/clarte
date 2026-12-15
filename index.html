@@ -3521,7 +3521,7 @@
 
     function escapeProseHtml(str) {
       return escapeFrenchHtml(str).replace(
-        /(^|[\s(['"«\u202f])(\/[^\s/<>]{1,28}\/)(?=[\s.,;:!?)'"»\u202f—–-]|$)/g,
+        /(^|[\s(['«\u202f]|&quot;)(\/[^\s/<>]{1,28}\/)(?=[\s.,;:!?)'»\u202f—–-]|&quot;|$)/g,
         '$1<span class="nowrap-ipa">$2</span>'
       );
     }
@@ -3549,6 +3549,14 @@
         }
         updateChipScrollFade(el);
       });
+    }
+
+    function scheduleChipScrollFades() {
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(syncChipScrollFades);
+      } else {
+        syncChipScrollFades();
+      }
     }
 
     function normalizeApostrophes(str) {
@@ -4825,8 +4833,8 @@
               <div class="rule-item">
                 <div>
                   <strong style="font-size:0.9rem;color:var(--ink);">${escapeHtml(r.title)}</strong>
-                  <p style="font-size:0.83rem;color:var(--ink-soft);margin-top:0.25rem;line-height:1.48;">${escapeHtml(r.body)}</p>
-                  <div style="font-size:0.8rem;font-weight:600;color:var(--primary);margin-top:0.4rem;">${escapeHtml(r.example)}</div>
+                  <p style="font-size:0.83rem;color:var(--ink-soft);margin-top:0.25rem;line-height:1.48;">${escapeProseHtml(r.body)}</p>
+                  <div style="font-size:0.8rem;font-weight:600;color:var(--primary);margin-top:0.4rem;">${escapeProseHtml(r.example)}</div>
                 </div>
                 ${r.speak ? `<button type="button" data-action="speak" data-speak="${escapeAttr(r.speak)}" data-rate="0.92" class="audio-btn" style="width:36px;height:36px;" aria-label="Listen to ${escapeAttr(r.title)}">${SVG.speaker}</button>` : ''}
               </div>
@@ -4839,6 +4847,7 @@
           </div>
         </div>
       `;
+      scheduleChipScrollFades();
     }
 
     // ==================== VIEW 4: PHRASEBOOK & VERBS RENDERER ====================
@@ -4912,6 +4921,7 @@
           </div>
         ` : '';
       }
+      scheduleChipScrollFades();
     }
 
     function renderVerbTables() {
@@ -4961,7 +4971,7 @@
 
           <div class="guide-box">
             <span class="label-caps">Spoken French &amp; Homophone Tip</span>
-            <p>${escapeHtml(verb.homophoneTip)}</p>
+            <p>${escapeProseHtml(verb.homophoneTip)}</p>
           </div>
 
           <div class="pager-bar">
@@ -4971,6 +4981,7 @@
           </div>
         </div>
       `;
+      scheduleChipScrollFades();
     }
 
     // ==================== BABBEL + DUOLINGO + SLA LESSON ENGINE ====================
@@ -7186,11 +7197,7 @@
       else if (appState.view === 'review') renderReviewView();
       else if (appState.view === 'grammar') renderGrammarView();
       else if (appState.view === 'reference') renderReferenceView();
-      if (typeof requestAnimationFrame === 'function') {
-        requestAnimationFrame(syncChipScrollFades);
-      } else {
-        syncChipScrollFades();
-      }
+      scheduleChipScrollFades();
     }
 
     if (typeof window !== 'undefined') {

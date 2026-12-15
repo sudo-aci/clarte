@@ -256,7 +256,7 @@ sandbox.history = sandbox.window.history;
 sandbox.location = sandbox.window.location;
 
 vm.createContext(sandbox);
-vm.runInContext(`${scriptCode}\n;globalThis.__exp = { DEFAULT_UNITS, CORE_VERBS, GRAMMAR_CHEATSHEETS, appState, initStorageAndPacks, uninstallPackById, installPackById, getUnitLessonChunks, startUnitLesson, currentLessonStep, checkCurrentStep, advanceLessonStep, advanceDialogueTurn, previousLessonStep, handleMatchPick, completeShadowStep, isLessonChunkComplete, isStoryCompleted, isUnitFullyDone, getAllUnitEntries, getUnitById, renderAll, navigate, startFocusedDrill, toSpeakableFrench, canonicalAudioKey, shortFrenchLabel, pickFrenchVoice, speakFrench, stopAllAudio, createStep, formatFrenchPunct, escapeFrenchHtml, escapeProseHtml, updateChipScrollFade };`, sandbox);
+vm.runInContext(`${scriptCode}\n;globalThis.__exp = { DEFAULT_UNITS, CORE_VERBS, GRAMMAR_CHEATSHEETS, appState, initStorageAndPacks, uninstallPackById, installPackById, getUnitLessonChunks, startUnitLesson, currentLessonStep, checkCurrentStep, advanceLessonStep, advanceDialogueTurn, previousLessonStep, handleMatchPick, completeShadowStep, isLessonChunkComplete, isStoryCompleted, isUnitFullyDone, getAllUnitEntries, getUnitById, renderAll, renderVerbTables, navigate, startFocusedDrill, toSpeakableFrench, canonicalAudioKey, shortFrenchLabel, pickFrenchVoice, speakFrench, stopAllAudio, createStep, formatFrenchPunct, escapeFrenchHtml, escapeProseHtml, updateChipScrollFade };`, sandbox);
 
 const exp = sandbox.__exp;
 const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
@@ -494,6 +494,7 @@ assert(exp.formatFrenchPunct('Et vous ? Bonjour !') === 'Et vous\u202f? Bonjour\
 const ipaOut = exp.escapeProseHtml("Nasal <vowels> ('bon' /bɔ̃/, 'enchanté' /ɑ̃/).");
 assert(ipaOut.includes('&lt;vowels&gt;'), 'escapeProseHtml must still escape HTML');
 assert(ipaOut.includes('<span class="nowrap-ipa">/bɔ̃/</span>') && ipaOut.includes('<span class="nowrap-ipa">/ɑ̃/</span>'), 'Expected IPA tokens wrapped in nowrap-ipa');
+assert(exp.escapeProseHtml('Pronounced "/bɔ̃/"').includes('&quot;<span class="nowrap-ipa">/bɔ̃/</span>&quot;'), 'Expected double-quoted IPA token wrapped in nowrap-ipa');
 
 const fakeStrip = makeEl('strip');
 fakeStrip.clientWidth = 300;
@@ -511,6 +512,19 @@ fakeStrip.scrollWidth = 300;
 fakeStrip.scrollLeft = 0;
 exp.updateChipScrollFade(fakeStrip);
 assert(!fakeStrip.classList.contains('has-overflow-left') && !fakeStrip.classList.contains('has-overflow-right') && !fakeStrip.classList.contains('has-overflow-both'), 'Expected no fade classes when content fits');
+
+// renderVerbTables must re-sync newly created tense .chip-scroll nodes and wrap IPA in homophoneTip
+const verbTenseStrip = makeEl('tense-strip');
+verbTenseStrip.clientWidth = 200;
+verbTenseStrip.scrollWidth = 400;
+verbTenseStrip.scrollLeft = 0;
+const origQsa = sandbox.document.querySelectorAll;
+sandbox.document.querySelectorAll = (sel) => (sel === '.chip-scroll' ? [verbTenseStrip] : []);
+exp.renderVerbTables();
+sandbox.document.querySelectorAll = origQsa;
+assert(verbTenseStrip.dataset.scrollFadeBound === '1', 'renderVerbTables must bind scroll listener on newly rendered .chip-scroll');
+assert(verbTenseStrip.classList.contains('has-overflow-right'), 'renderVerbTables must apply overflow fade class to tense strip');
+assert(elements.get('verb-table-card').innerHTML.includes('class="nowrap-ipa"'), 'verb homophoneTip IPA should be wrapped in nowrap-ipa');
 """
 
 
