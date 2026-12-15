@@ -256,7 +256,7 @@ sandbox.history = sandbox.window.history;
 sandbox.location = sandbox.window.location;
 
 vm.createContext(sandbox);
-vm.runInContext(`${scriptCode}\n;globalThis.__exp = { DEFAULT_UNITS, CORE_VERBS, GRAMMAR_CHEATSHEETS, appState, initStorageAndPacks, uninstallPackById, installPackById, getUnitLessonChunks, startUnitLesson, currentLessonStep, checkCurrentStep, advanceLessonStep, advanceDialogueTurn, previousLessonStep, handleMatchPick, completeShadowStep, isLessonChunkComplete, isStoryCompleted, isUnitFullyDone, getAllUnitEntries, getUnitById, renderAll, renderVerbTables, navigate, startFocusedDrill, toSpeakableFrench, canonicalAudioKey, shortFrenchLabel, pickFrenchVoice, speakFrench, stopAllAudio, createStep, formatFrenchPunct, escapeFrenchHtml, escapeProseHtml, updateChipScrollFade };`, sandbox);
+vm.runInContext(`${scriptCode}\n;globalThis.__exp = { DEFAULT_UNITS, CORE_VERBS, GRAMMAR_CHEATSHEETS, appState, initStorageAndPacks, uninstallPackById, installPackById, getUnitLessonChunks, startUnitLesson, currentLessonStep, checkCurrentStep, advanceLessonStep, advanceDialogueTurn, previousLessonStep, handleMatchPick, completeShadowStep, isLessonChunkComplete, isStoryCompleted, isUnitFullyDone, getAllUnitEntries, getUnitById, renderAll, renderVerbTables, renderLesson, navigate, startFocusedDrill, toSpeakableFrench, canonicalAudioKey, shortFrenchLabel, pickFrenchVoice, speakFrench, stopAllAudio, createStep, formatFrenchTypography, escapeFrenchHtml, escapeProseHtml, updateChipScrollFade };`, sandbox);
 
 const exp = sandbox.__exp;
 const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
@@ -473,29 +473,47 @@ assert(spokenUtterances.length === 1, 'Expected custom uncached phrase to use We
 assert(!spokenUtterances[0].text.includes('!'), 'Expected exclamation marks softened to periods for Web Speech tail safety');
 assert(spokenUtterances[0].voice.name === 'Thomas' && spokenUtterances[0].volume === 0.88, 'Expected Thomas voice and safe 0.88 gain');
 
-// 9. UI polish regressions: builder tiles, search cancel button, chip-scroll fades, French/IPA typography
-assert(!/\.word-tile:disabled\s*\{[^}]*color:\s*transparent/s.test(html), '.word-tile:disabled must not hide text with color: transparent');
-assert(/\.word-tile\.is-used\s*\{[^}]*color:\s*transparent/s.test(html), '.word-tile.is-used must hold transparent placeholder style');
-assert(/\.search-input::-webkit-search-cancel-button/.test(html), 'Native search cancel button must be hidden via CSS');
-
-exp.startUnitLesson('u01-a0-bonjour', 0);
-const builderIdx = exp.appState.lesson.steps.findIndex(s => s.type === 'builder');
-assert(builderIdx >= 0, 'Expected a builder step in Unit 1 Lesson 1');
-exp.appState.lesson.index = builderIdx;
-const bStep = exp.currentLessonStep();
-bStep.builderPicked = [0];
-exp.checkCurrentStep();
-const stageHtml = elements.get('lesson-stage-slot').innerHTML;
-assert(stageHtml.includes('class="word-tile placed"'), 'Placed builder tiles must not get is-used class');
-assert(stageHtml.includes('class="word-tile is-used"'), 'Used bank tile must get is-used class');
-assert(stageHtml.includes('class="word-tile"'), 'Unused bank tiles must remain readable without is-used');
-
-assert(exp.formatFrenchPunct('Et vous ? Bonjour !') === 'Et vous\u202f? Bonjour\u202f!', 'Expected narrow NBSP before French ? and !');
+// French typography: non-breaking spaces before high punctuation and inside guillemets
+assert(
+  exp.formatFrenchTypography('Et vous ? Oui ! Attention : « merci »') === 'Et vous\u00A0? Oui\u00A0! Attention\u00A0: «\u00A0merci\u00A0»',
+  'Expected non-breaking spaces around French punctuation'
+);
+assert(
+  exp.escapeFrenchHtml('<b>Et vous ?</b>') === '&lt;b&gt;Et vous\u00A0?&lt;/b&gt;',
+  'escapeFrenchHtml must escape HTML while binding French punctuation'
+);
 const ipaOut = exp.escapeProseHtml("Nasal <vowels> ('bon' /bɔ̃/, 'enchanté' /ɑ̃/).");
 assert(ipaOut.includes('&lt;vowels&gt;'), 'escapeProseHtml must still escape HTML');
 assert(ipaOut.includes('<span class="nowrap-ipa">/bɔ̃/</span>') && ipaOut.includes('<span class="nowrap-ipa">/ɑ̃/</span>'), 'Expected IPA tokens wrapped in nowrap-ipa');
 assert(exp.escapeProseHtml('Pronounced "/bɔ̃/"').includes('&quot;<span class="nowrap-ipa">/bɔ̃/</span>&quot;'), 'Expected double-quoted IPA token wrapped in nowrap-ipa');
 
+// Unit switcher replace: true must keep Back to All Units instead of pushing intermediate units
+exp.navigate('learn');
+exp.navigate('unit', { unitId: 'u01-a0-bonjour' });
+assert(exp.appState.navHistory.length === 1 && exp.appState.navHistory[0].view === 'learn', 'Expected learn in navHistory after opening Unit 1');
+exp.navigate('unit', { unitId: 'u08-a2-futur-proche', replace: true });
+exp.navigate('unit', { unitId: 'u01-a0-bonjour', replace: true });
+assert(
+  exp.appState.navHistory.length === 1 && exp.appState.navHistory[0].view === 'learn',
+  'In-place unit switches must not push intermediate units onto navHistory'
+);
+
+// Builder tile rendering & CSS: placed tiles stay distinct from used bank placeholders after checking
+assert(!/\.word-tile:disabled\s*\{[^}]*color:\s*transparent/s.test(html), '.word-tile:disabled must not hide text with color: transparent');
+assert(/\.word-tile\.is-used[^{]*\{[^}]*color:\s*transparent/s.test(html), '.word-tile.is-used must hold transparent placeholder style');
+assert(/\.search-input::-webkit-search-cancel-button/.test(html), 'Native search cancel button must be hidden via CSS');
+const sampleCard = exp.appState.items[0];
+const bStep = exp.createStep('builder', sampleCard);
+bStep.builderPicked = [0];
+bStep.answered = true;
+exp.appState.lesson = { active: true, steps: [bStep], index: 0, mistakes: 0, correctCount: 0, combo: 0, maxCombo: 0, xpEarned: 0, mode: 'lesson', unitId: sampleCard.unitId, title: 'Test' };
+exp.renderLesson();
+const stageHtml = elements.get('lesson-stage-slot').innerHTML;
+assert(stageHtml.includes('class="word-tile placed"'), 'Placed builder tiles must retain placed class when answered');
+assert(stageHtml.includes('class="word-tile is-used"'), 'Used bank tiles must carry is-used class');
+assert(stageHtml.includes('disabled class="word-tile"'), 'Unused bank tiles must remain disabled without is-used class');
+
+// Horizontal chip-scroll overflow fade classes and renderVerbTables resync
 const fakeStrip = makeEl('strip');
 fakeStrip.clientWidth = 300;
 fakeStrip.scrollWidth = 500;
@@ -513,7 +531,6 @@ fakeStrip.scrollLeft = 0;
 exp.updateChipScrollFade(fakeStrip);
 assert(!fakeStrip.classList.contains('has-overflow-left') && !fakeStrip.classList.contains('has-overflow-right') && !fakeStrip.classList.contains('has-overflow-both'), 'Expected no fade classes when content fits');
 
-// renderVerbTables must re-sync newly created tense .chip-scroll nodes and wrap IPA in homophoneTip
 const verbTenseStrip = makeEl('tense-strip');
 verbTenseStrip.clientWidth = 200;
 verbTenseStrip.scrollWidth = 400;
