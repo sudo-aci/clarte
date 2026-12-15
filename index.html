@@ -2679,6 +2679,13 @@
             <option value="100">100 XP · Intensive</option>
           </select>
         </div>
+        <div class="settings-row">
+          <div>
+            <strong style="font-size:0.9rem;">French Voice (fr-FR)</strong>
+            <p style="font-size:0.78rem;color:var(--muted);">Studio neural French audio (SIWIS CC-BY 4.0) with fr-FR fallback</p>
+          </div>
+          <button type="button" id="btn-test-voice" data-action="speak" data-speak="Bonjour ! Bienvenue sur Clarté." data-rate="1" class="btn btn-sm">Test Voice</button>
+        </div>
       </div>
 
       <div class="settings-group">
@@ -2717,6 +2724,7 @@
   <script>
     // ==================== CONSTANTS & CURRICULUM DATA ====================
     const MANIFEST_URL = 'data/manifest.json';
+    const AUDIO_MANIFEST_URL = 'data/audio/manifest.json';
     const STORAGE_KEYS = {
       THEME: 'clarte_theme_v1',
       ACTIVE_UNIT: 'clarte_active_unit_v1',
@@ -3017,7 +3025,7 @@
         rules: [
           { title: 'Feminine Endings (la / une)', body: 'Almost always feminine: -tion / -sion (la station), -té (la liberté), -ie (la boulangerie), -ette (la baguette), -ure (la voiture).', example: 'une boulangerie · une réservation', speak: 'une boulangerie, une réservation' },
           { title: 'Masculine Endings (le / un)', body: 'Almost always masculine: -ment (l’appartement), -age (le voyage), -eau (le bureau), -et (le billet), -isme (le tourisme).', example: 'un billet · un appartement', speak: 'un billet, un appartement' },
-          { title: 'Vowel & Mute-H Elision', body: 'Before a vowel or silent h, le and la both become l’ — memorize un/une so you still know the gender!', example: 'l’eau (une eau) · l’hôtel (un hôtel)', speak: "l'eau, une bouteille d'eau, l'hôtel, un hôtel" },
+          { title: 'Vowel & Mute-H Elision', body: 'Before a vowel or silent h, le and la both become l’ — memorize un/une so you still know the gender!', example: 'l’eau, une eau · l’hôtel, un hôtel', speak: "l'eau, une eau · l'hôtel, un hôtel" },
           { title: 'Adjective Placement (BAGS)', body: 'Colors & nationalities go AFTER the noun (un sac noir). Only short Beauty/Age/Goodness/Size words go BEFORE (un petit café).', example: 'une petite table verte', speak: 'une petite table verte' }
         ]
       },
@@ -3028,10 +3036,10 @@
         title: 'Numbers 0–100 & Telling Time',
         summary: 'Essential numbers for cafés, prices, train platforms, phone numbers, and 24-hour French clocks.',
         rules: [
-          { title: '1 to 10', body: 'un (1), deux (2), trois (3), quatre (4), cinq (5), six (6), sept (7), huit (8), neuf (9), dix (10).', example: 'un, deux, trois, quatre, cinq', speak: 'un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix' },
-          { title: '11 to 20', body: 'onze (11), douze (12), treize (13), quatorze (14), quinze (15), seize (16), dix-sept (17), dix-huit (18), dix-neuf (19), vingt (20).', example: 'douze, quinze, vingt', speak: 'onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf, vingt' },
-          { title: 'Tens (30–100)', body: 'trente (30), quarante (40), cinquante (50), soixante (60), soixante-dix (70 = 60+10), quatre-vingts (80 = 4×20), quatre-vingt-dix (90), cent (100).', example: 'trente, cinquante, quatre-vingts', speak: 'trente, quarante, cinquante, soixante, soixante-dix, quatre-vingts, quatre-vingt-dix, cent' },
-          { title: 'Clock Time in France', body: 'Schedules use 24-hour time (18h30 = dix-huit heures trente). Casual speech uses et quart (:15), et demie (:30), moins le quart (:45).', example: 'Il est huit heures et demie.', speak: 'Il est huit heures et demie. Le train part à dix-huit heures trente.' }
+          { title: '1 to 10', body: 'un (1), deux (2), trois (3), quatre (4), cinq (5), six (6), sept (7), huit (8), neuf (9), dix (10).', example: 'un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix', speak: 'un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix' },
+          { title: '11 to 20', body: 'onze (11), douze (12), treize (13), quatorze (14), quinze (15), seize (16), dix-sept (17), dix-huit (18), dix-neuf (19), vingt (20).', example: 'onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf, vingt', speak: 'onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf, vingt' },
+          { title: 'Tens (30–100)', body: 'trente (30), quarante (40), cinquante (50), soixante (60), soixante-dix (70 = 60+10), quatre-vingts (80 = 4×20), quatre-vingt-dix (90), cent (100).', example: 'trente, quarante, cinquante, soixante, soixante-dix, quatre-vingts, quatre-vingt-dix, cent', speak: 'trente, quarante, cinquante, soixante, soixante-dix, quatre-vingts, quatre-vingt-dix, cent' },
+          { title: 'Clock Time in France', body: 'Schedules use 24-hour time (18h30 = dix-huit heures trente). Casual speech uses et quart (:15), et demie (:30), moins le quart (:45).', example: 'Il est huit heures et demie. · Dix-huit heures trente.', speak: 'Il est huit heures et demie. · Dix-huit heures trente.' }
         ]
       },
       {
@@ -3056,7 +3064,7 @@
         rules: [
           { title: 'À + Article (to / at)', body: 'à + le → au (au bureau), à + les → aux (aux toilettes). Feminine à la and vowel à l’ stay separate!', example: 'Je vais au marché et à la gare.', speak: 'Je vais au marché et à la gare.' },
           { title: 'De + Article (of / from)', body: 'de + le → du (près du métro), de + les → des (près des magasins). Use chez + person/profession (chez moi, chez le médecin).', example: 'C’est en face du métro.', speak: "C'est en face du métro." },
-          { title: 'Transport (en vs. à)', body: 'Inside a vehicle → en (en métro, en train, en bus, en voiture). Walking or on top → à (à pied, à vélo).', example: 'Cinq minutes à pied ou en métro.', speak: 'Cinq minutes à pied ou deux arrêts en métro.' },
+          { title: 'Transport (en vs. à)', body: 'Inside a vehicle → en (en métro, en train, en bus, en voiture). Walking or on top → à (à pied, à vélo).', example: 'Cinq minutes à pied ou deux arrêts en métro.', speak: 'Cinq minutes à pied ou deux arrêts en métro.' },
           { title: 'Days & Habits', body: 'No preposition for days! Samedi = this Saturday; Le samedi = every Saturday. Same for le matin (in the morning).', example: 'Le samedi, je vais au marché.', speak: 'Le samedi, je vais au marché.' }
         ]
       },
@@ -3093,11 +3101,11 @@
         title: '5 Proven Techniques Built Into Clarté',
         summary: 'Clarté combines Babbel’s explicit grammar with Duolingo’s daily habit engine and evidence-based cognitive science:',
         rules: [
-          { title: '1. Explicit Rule → Immediate Use', body: 'Understand the 15-second English grammar rule first (Babbel), then apply it immediately in active exercises instead of guessing blindly.', example: 'Grammar Snapshot → Sentence Builder', speak: 'Bonjour, je voudrais un café.' },
-          { title: '2. Expanding Spaced Repetition', body: 'Cards move across 5 memory levels (4h → 1d → 3d → 7d → 21d) so you review right before you forget—not too early, not too late.', example: 'Review tab → Daily Review', speak: "C'est combien, s'il vous plaît ?" },
-          { title: '3. Shadowing & Echo Speaking', body: 'Listen slow (0.72x) for liaison, listen at 1.0x for French melody, then speak aloud immediately to train your mouth muscles.', example: 'Review → Shadow & Speak', speak: 'Excusez-moi, pouvez-vous répéter plus lentement ?' },
-          { title: '4. Chunking & Dual Coding', body: 'Learn full practical chunks (J’ai besoin d’aide) paired with audio and gender colors rather than isolated word lists.', example: 'Match Pairs + Real-Life Dialogues', speak: "J'ai besoin d'aide, s'il vous plaît." },
-          { title: '5. Interleaving & Mistake Re-Queuing', body: 'Mixing listening, building, cloze typing, and dialogues strengthens flexible recall—and missed items automatically return before a lesson ends.', example: 'Bite-Sized Lessons + Daily Quests', speak: 'Je ne comprends pas, pouvez-vous répéter ?' }
+          { title: '1. Explicit Rule → Immediate Use', body: 'Understand the 15-second English grammar rule first (Babbel), then apply it immediately in active exercises instead of guessing blindly.', example: 'Grammar Snapshot → Sentence Builder', speak: '' },
+          { title: '2. Expanding Spaced Repetition', body: 'Cards move across 5 memory levels (4h → 1d → 3d → 7d → 21d) so you review right before you forget—not too early, not too late.', example: 'Review tab → Daily Review', speak: '' },
+          { title: '3. Shadowing & Echo Speaking', body: 'Listen slow (0.72x) for liaison, listen at 1.0x for French melody, then speak aloud immediately to train your mouth muscles.', example: 'Review → Shadow & Speak', speak: '' },
+          { title: '4. Chunking & Dual Coding', body: 'Learn full practical chunks (J’ai besoin d’aide) paired with audio and gender colors rather than isolated word lists.', example: 'Match Pairs + Real-Life Dialogues', speak: '' },
+          { title: '5. Interleaving & Mistake Re-Queuing', body: 'Mixing listening, building, cloze typing, and dialogues strengthens flexible recall—and missed items automatically return before a lesson ends.', example: 'Bite-Sized Lessons + Daily Quests', speak: '' }
         ]
       }
     ];
@@ -3276,38 +3284,181 @@
     }
 
     // ==================== FRENCH AUDIO ENGINE (fr-FR) ====================
+    let activeAudioEl = null;
+    let activeUtterance = null;
+    let activePlayToken = 0;
+
+    function scoreFrenchVoice(v) {
+      if (!v) return -999;
+      const lang = String(v.lang || '').replace(/_/g, '-').trim();
+      if (!/^fr(?:-|$)/i.test(lang)) return -999;
+      const descriptor = `${v.name || ''} ${v.voiceURI || ''}`;
+      let score = 10;
+      if (/^fr-fr$/i.test(lang)) score += 20;
+      else if (/^fr-(be|ch|lu|mc)$/i.test(lang)) score += 12;
+      else if (/^fr-ca$/i.test(lang)) score += 8;
+
+      // Penalize novelty & legacy robotic formant voices (e.g. macOS Eloquence Eddy/Flo/Rocko, espeak)
+      if (/eloquence|\b(eddy|flo|grandma|grandpa|jacques|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|hysterical|organ|superstar|princess|trinoids|whisper|wobble|deranged|zarvox)\b/i.test(descriptor)) {
+        score -= 150;
+      }
+      if (/espeak|mbrola|speechd/i.test(descriptor)) {
+        score -= 80;
+      }
+      if (/natural|neural|online.*natural|wavenet|studio/i.test(descriptor)) score += 60;
+      if (/premium|enhanced|siri/i.test(descriptor)) score += 45;
+      if (/google\s*fran/i.test(descriptor)) score += 40;
+      if (/\b(thomas|audrey|aurélie|aurelie|amélie|amelie|denise|henri|eloise|éloïse|paul|hortense|julie|marie|daniel|léa|lea|rémy|remy|vivienne)\b/i.test(descriptor)) {
+        score += 25;
+      }
+      if (v.localService === false) score += 10;
+      return score;
+    }
+
     function pickFrenchVoice() {
       if (!('speechSynthesis' in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
-      const frVoices = voices.filter(v => /^fr(-|_|$)/i.test(v.lang));
-      if (!frVoices.length) return null;
-      const preferred = frVoices.find(v => /thomas|amélie|amelie|audrey|google|natural|premium|fr-fr/i.test(v.name + ' ' + v.lang));
-      return preferred || frVoices[0];
+      let best = null;
+      let bestScore = -999;
+      for (const v of voices) {
+        const sc = scoreFrenchVoice(v);
+        if (sc > bestScore) {
+          bestScore = sc;
+          best = v;
+        }
+      }
+      if (bestScore > -50) return best;
+      return voices.find(v => /^fr(?:[-_]|$)/i.test(String(v.lang || ''))) || null;
     }
 
     function toSpeakableFrench(text) {
       let s = normalizeApostrophes(String(text ?? ''));
+      s = s.replace(/\b([A-Za-zÀ-ÖØ-öø-ÿŒœ]+)\(ne\)/gi, '$1, $1ne');
+      s = s.replace(/\((?:e|s|es)\)/gi, '');
       s = s.replace(/\s*\([^)]*\)/g, '');
-      s = s.split('·')[0];
-      s = s.replace(/\b(ils|il)\s*\/\s*elles?(?:\s*\/\s*on)?\b/gi, '$1');
-      s = s.replace(/\b(il)\s*\/\s*on\b/gi, '$1');
-      if (s.includes('/')) s = s.split('/')[0];
+      s = s.replace(/[«»]/g, '').replace(/‿/g, ' ');
+      s = s.replace(/\bne\s*(?:…|\.{2,})\s*/gi, 'ne ');
+      s = s.replace(/(?:…|\.{3,})/g, '.');
+      s = s.replace(/([.!?])\s*[·/—→]+\s*/g, '$1 ');
+      s = s.replace(/\s*[·/—→]+\s*/g, ', ');
+      s = s.replace(/\s+([!?:;,.])/g, '$1');
+      s = s.replace(/,(\s*,)+/g, ',');
+      s = s.replace(/\.(\s*\.)+/g, '.');
+      s = s.replace(/,\s*\./g, '.');
       return s.replace(/\s+/g, ' ').trim();
+    }
+
+    function canonicalAudioKey(text) {
+      return toSpeakableFrench(text).toLowerCase();
+    }
+
+    function isSpeakableFrenchOption(text) {
+      const s = String(text ?? '').trim();
+      if (!s) return false;
+      return !/(=|\/[^/]+\/|\b(the|and|always|before|after|because|must|not|this|every|takes|small|straight|ahead|minutes|from|now|grammatical|subject)\b)/i.test(s);
+    }
+
+    function stopAllAudio() {
+      activePlayToken++;
+      if (activeAudioEl) {
+        try {
+          activeAudioEl.pause();
+          activeAudioEl.removeAttribute('src');
+          if (typeof activeAudioEl.load === 'function') activeAudioEl.load();
+        } catch (_) {}
+        activeAudioEl = null;
+      }
+      activeUtterance = null;
+      if ('speechSynthesis' in window) {
+        try {
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending || window.speechSynthesis.paused || typeof window.speechSynthesis.speaking === 'undefined') {
+            window.speechSynthesis.cancel();
+          }
+        } catch (_) {}
+      }
+    }
+
+    function speakViaWebSpeech(cleaned, rate = 1.0, silentFail = false) {
+      const UtteranceCtor = (typeof window !== 'undefined' && window.SpeechSynthesisUtterance)
+        ? window.SpeechSynthesisUtterance
+        : (typeof SpeechSynthesisUtterance !== 'undefined' ? SpeechSynthesisUtterance : null);
+      if (!('speechSynthesis' in window) || !UtteranceCtor) {
+        if (!silentFail) showToast('Audio playback is unavailable in this browser.');
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices() || [];
+      const voice = pickFrenchVoice();
+      if (voices.length > 0 && !voice) {
+        if (!silentFail) showToast('No French (fr-FR) voice installed on this device.');
+        return;
+      }
+      try {
+        if (window.speechSynthesis.paused && typeof window.speechSynthesis.resume === 'function') {
+          window.speechSynthesis.resume();
+        }
+      } catch (_) {}
+      const safeTtsText = cleaned.replace(/!+/g, '.');
+      const u = new UtteranceCtor(safeTtsText);
+      u.lang = voice?.lang ? String(voice.lang).replace(/_/g, '-') : 'fr-FR';
+      u.rate = Math.min(1.5, Math.max(0.55, Number(rate) || 1.0));
+      u.pitch = 1.0;
+      u.volume = 0.88;
+      if (voice) u.voice = voice;
+      activeUtterance = u;
+      const clearRef = () => { if (activeUtterance === u) activeUtterance = null; };
+      u.onend = clearRef;
+      u.onerror = clearRef;
+      window.speechSynthesis.speak(u);
     }
 
     function speakFrench(text, rate = 1.0, silentFail = false) {
       const cleaned = toSpeakableFrench(text);
-      if (!cleaned || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      if (!cleaned) {
         if (!silentFail) showToast('Audio playback is unavailable in this browser.');
         return;
       }
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(cleaned);
-      u.lang = 'fr-FR';
-      u.rate = rate;
-      const voice = pickFrenchVoice();
-      if (voice) u.voice = voice;
-      window.speechSynthesis.speak(u);
+      stopAllAudio();
+      const token = activePlayToken;
+      const clampedRate = Math.min(1.5, Math.max(0.55, Number(rate) || 1.0));
+
+      const clipFile = appState.audioManifest?.clips?.[canonicalAudioKey(cleaned)];
+      const AudioCtor = (typeof window !== 'undefined' && typeof window.Audio === 'function')
+        ? window.Audio
+        : (typeof Audio === 'function' ? Audio : null);
+
+      if (clipFile && AudioCtor) {
+        try {
+          const audio = new AudioCtor(`data/audio/${clipFile}`);
+          audio.preload = 'auto';
+          audio.volume = 0.94;
+          if ('preservesPitch' in audio) audio.preservesPitch = true;
+          if ('mozPreservesPitch' in audio) audio.mozPreservesPitch = true;
+          if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
+          audio.defaultPlaybackRate = clampedRate;
+          audio.playbackRate = clampedRate;
+          activeAudioEl = audio;
+          const cleanup = () => { if (activeAudioEl === audio) activeAudioEl = null; };
+          audio.onended = cleanup;
+          audio.onerror = () => {
+            cleanup();
+            if (activePlayToken === token) speakViaWebSpeech(cleaned, clampedRate, silentFail);
+          };
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch((err) => {
+              cleanup();
+              if (activePlayToken !== token) return;
+              if (silentFail && err && err.name === 'NotAllowedError') return;
+              speakViaWebSpeech(cleaned, clampedRate, silentFail);
+            });
+          }
+          return;
+        } catch (_) {
+          activeAudioEl = null;
+        }
+      }
+
+      speakViaWebSpeech(cleaned, clampedRate, silentFail);
     }
 
     // ==================== STRING & CARD HELPERS ====================
@@ -3391,7 +3542,7 @@
       const kind = ['phrase', 'noun', 'verb', 'pattern'].includes(entry.kind) ? entry.kind : 'phrase';
       const category = entry.category || 'Everyday';
       const articlePair = entry.articlePair ? normalizeApostrophes(entry.articlePair).trim() : null;
-      const defaultSpeech = (kind === 'noun' && articlePair) ? articlePair.split('·')[0] : french.split('·')[0];
+      const defaultSpeech = (kind === 'noun' && articlePair) ? articlePair : french;
       const speechText = toSpeakableFrench(entry.speechText || defaultSpeech);
       const tags = normalizeClientTags(entry.tags, french, english, unitId, category);
       return {
@@ -3545,6 +3696,7 @@
 
       units: DEFAULT_UNITS,
       packManifest: null,
+      audioManifest: null,
       installedPacks: new Map(),
       items: [],
       itemsById: new Map(),
@@ -3575,6 +3727,17 @@
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    async function loadAudioManifest() {
+      try {
+        const res = await fetch(AUDIO_MANIFEST_URL, { cache: 'no-cache' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data.clips === 'object' && data.clips) {
+          appState.audioManifest = data;
+        }
+      } catch (_) {}
     }
 
     async function refreshPackManifest(showFeedback = false) {
@@ -3761,7 +3924,7 @@
 
     async function initStorageAndPacks() {
       await ClarteDB.open();
-      await refreshPackManifest(false);
+      await Promise.all([refreshPackManifest(false), loadAudioManifest()]);
       const existingPacks = await ClarteDB.getAll('packs');
       const existingById = new Map(existingPacks.map(p => [p.id, p]));
 
@@ -4588,7 +4751,7 @@
                   <p style="font-size:0.83rem;color:var(--ink-soft);margin-top:0.25rem;line-height:1.48;">${escapeHtml(r.body)}</p>
                   <div style="font-size:0.8rem;font-weight:600;color:var(--primary);margin-top:0.4rem;">${escapeHtml(r.example)}</div>
                 </div>
-                <button type="button" data-action="speak" data-speak="${escapeAttr(r.speak)}" data-rate="0.92" class="audio-btn" style="width:36px;height:36px;" aria-label="Listen to ${escapeAttr(r.title)}">${SVG.speaker}</button>
+                ${r.speak ? `<button type="button" data-action="speak" data-speak="${escapeAttr(r.speak)}" data-rate="0.92" class="audio-btn" style="width:36px;height:36px;" aria-label="Listen to ${escapeAttr(r.title)}">${SVG.speaker}</button>` : ''}
               </div>
             `).join('')}
           </div>
@@ -4795,6 +4958,7 @@
         isRetry: Boolean(extra.isRetry),
         answered: false,
         feedback: null,
+        spokenFeedbackText: null,
         selectedIdx: null,
         selectedId: null,
         typedValue: '',
@@ -4861,7 +5025,10 @@
         step.earChoices = shuffleArray([item, ...distractors]);
       } else if (type === 'match') {
         const pairItems = (extra.pairs && extra.pairs.length >= 2) ? extra.pairs.slice(0, 4) : [item];
-        step.matchLeft = shuffleArray(pairItems.map(p => ({ id: p.id, label: shortFrenchLabel(p), speak: p.speechText, gender: p.gender })));
+        step.matchLeft = shuffleArray(pairItems.map(p => {
+          const label = shortFrenchLabel(p);
+          return { id: p.id, label, speak: label, gender: p.gender };
+        }));
         step.matchRight = shuffleArray(pairItems.map(p => ({ id: p.id, label: shortEnglishLabel(p) })));
       } else if (type === 'dialogue') {
         const dlg = item.dialogues?.[0];
@@ -5203,7 +5370,7 @@
       clearTimeout(autoAudioTimer);
       clearTimeout(matchFlashTimer);
       stopActiveRecognition();
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      stopAllAudio();
       appState.lesson = null;
       document.body.classList.remove('overlay-open');
       document.getElementById('lesson-overlay')?.classList.add('hidden');
@@ -5260,7 +5427,7 @@
       if (!step || step.type !== 'dialogue' || !step.turnAnswered || step.answered) return;
       if (step.turnIdx >= step.dialogueTurns.length - 1) return;
       clearTimeout(autoAudioTimer);
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      stopAllAudio();
       step.turnIdx++;
       const nextTurn = step.dialogueTurns[step.turnIdx];
       const alreadyGraded = Boolean(nextTurn && nextTurn.wasCorrect !== null && step.turnIdx < step.dialogueTurns.length - 1);
@@ -5349,7 +5516,7 @@
         return;
       }
       stopActiveRecognition();
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      stopAllAudio();
 
       const rec = new Rec();
       rec.lang = 'fr-FR';
@@ -5583,20 +5750,22 @@
           text: isOk
             ? (item.quizExplanations[origIdx] || item.grammarNote)
             : `Best answer: "${correctOpt}". ${item.quizExplanations[origIdx] || ''}`,
-          speakText: item.speechText
+          speakText: isSpeakableFrenchOption(correctOpt) ? correctOpt : null
         });
         return;
       }
 
       if (step.type === 'ear') {
+        const dispFr = (item.kind === 'noun' && item.articlePair) ? item.articlePair : item.french;
         if (step.earSubmode === 'dictation') {
           const cleanAttempt = stripAccentsJs(step.typedValue).toLowerCase().replace(/[^a-z0-9\s']/g, '').replace(/\s+/g, ' ').trim();
           const cleanTarget = stripAccentsJs(item.speechText).toLowerCase().replace(/[^a-z0-9\s']/g, '').replace(/\s+/g, ' ').trim();
+          const cleanPrimary = stripAccentsJs(shortFrenchLabel(item)).toLowerCase().replace(/[^a-z0-9\s']/g, '').replace(/\s+/g, ' ').trim();
           if (!cleanAttempt) return;
-          const isOk = cleanAttempt === cleanTarget;
+          const isOk = cleanAttempt === cleanTarget || (Boolean(cleanPrimary) && cleanAttempt === cleanPrimary);
           await finalizeGradedStep(step, isOk, {
             title: isOk ? 'Great ear!' : 'Spoken phrase:',
-            text: `"${item.speechText}" (${item.english}) — ${item.pronunciationTip}`,
+            text: `"${dispFr}" (${item.english}) — ${item.pronunciationTip}`,
             speakText: null
           });
         } else {
@@ -5604,7 +5773,7 @@
           const isOk = step.selectedId === item.id;
           await finalizeGradedStep(step, isOk, {
             title: isOk ? 'Great ear!' : 'You heard:',
-            text: `"${item.speechText}" = ${item.english}. ${item.pronunciationTip}`,
+            text: `"${dispFr}" = ${item.english}. ${item.pronunciationTip}`,
             speakText: null
           });
         }
@@ -5615,6 +5784,7 @@
       const L = appState.lesson;
       if (!L) return;
       step.answered = true;
+      step.spokenFeedbackText = fb.speakText || null;
       L.gradedAttempts++;
       let comboBonus = 0;
       if (isOk) {
@@ -5668,7 +5838,7 @@
       clearTimeout(autoAudioTimer);
       clearTimeout(matchFlashTimer);
       stopActiveRecognition();
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      stopAllAudio();
       if (!L.finished && cur?.type === 'dialogue' && cur.turnIdx > 0 && !cur.answered) {
         cur.turnIdx--;
         const prevTurn = cur.dialogueTurns[cur.turnIdx];
@@ -5704,7 +5874,7 @@
       clearTimeout(autoAudioTimer);
       clearTimeout(matchFlashTimer);
       stopActiveRecognition();
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      stopAllAudio();
       L.finished = false;
       L.index = idx;
       renderLesson();
@@ -5719,7 +5889,7 @@
       clearTimeout(autoAudioTimer);
       clearTimeout(matchFlashTimer);
       stopActiveRecognition();
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      stopAllAudio();
       L.completedCount++;
       if (L.index + 1 >= L.steps.length) {
         L.finished = true;
@@ -6183,6 +6353,7 @@
         `;
       } else if (step.type === 'shadow') {
         const hasMic = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+        const shadowFr = (step.item.kind === 'noun' && step.item.articlePair) ? step.item.articlePair : step.item.french;
         stageEl.innerHTML = `
           <div class="step-kicker"><span>Shadow &amp; Speak Aloud</span></div>
           <div class="teach-card">
@@ -6192,7 +6363,7 @@
               <div class="shadow-step ${step.answered ? 'done' : (step.heardFast ? 'active' : '')}">3. Echo Aloud</div>
             </div>
             <div style="text-align:center;padding:0.35rem 0;">
-              <div class="teach-french">${escapeHtml(step.item.speechText)}</div>
+              <div class="teach-french">${escapeHtml(shadowFr)}</div>
               <div class="teach-english" style="margin-top:0.3rem;">${escapeHtml(step.item.english)}</div>
               ${step.item.ipa ? `<div class="mono" style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem;">${escapeHtml(step.item.ipa)}</div>` : ''}
             </div>
@@ -6419,11 +6590,12 @@
       } else if (step.answered && fb) {
         const btnCls = fb.state === 'ok' ? 'btn-success' : 'btn-danger';
         const btnLbl = fb.state === 'ok' ? 'Continue' : 'Got it';
-        const dockSpeak = step.type === 'story'
-          ? (step.beat?.fr || item.speechText)
-          : ((step.type === 'dialogue' && step.dialogueChoices?.[step.dialogueCorrectIdx]?.fr)
-            ? step.dialogueChoices[step.dialogueCorrectIdx].fr
-            : item.speechText);
+        const dockSpeak = step.spokenFeedbackText
+          || (step.type === 'story'
+            ? (step.beat?.fr || item.speechText)
+            : ((step.type === 'dialogue' && step.dialogueChoices?.[step.dialogueCorrectIdx]?.fr)
+              ? step.dialogueChoices[step.dialogueCorrectIdx].fr
+              : item.speechText));
         dockSlot.innerHTML = `
           <div class="dock-feedback">
             <div style="flex:1;">
@@ -7307,13 +7479,15 @@
         }
       } else if (e.key === 'a' || e.key === 'A' || e.key === 's' || e.key === 'S') {
         const rate = (e.key === 's' || e.key === 'S') ? 0.72 : 1.0;
-        const txt = step.type === 'dialogue'
-          ? step.partnerFr
-          : (step.type === 'story'
-            ? ((step.beat?.checkpoint?.kind === 'next_line' && !step.answered)
-              ? (step.historyBeats[step.historyBeats.length - 1]?.fr || '')
-              : (step.beat?.fr || ''))
-            : step.item.speechText);
+        const txt = (step.answered && step.spokenFeedbackText)
+          ? step.spokenFeedbackText
+          : (step.type === 'dialogue'
+            ? step.partnerFr
+            : (step.type === 'story'
+              ? ((step.beat?.checkpoint?.kind === 'next_line' && !step.answered)
+                ? (step.historyBeats[step.historyBeats.length - 1]?.fr || '')
+                : (step.beat?.fr || ''))
+              : step.item.speechText));
         if (txt) speakFrench(txt, rate);
       }
     });

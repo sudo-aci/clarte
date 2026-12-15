@@ -613,9 +613,10 @@ class TestVerifyRepo(unittest.TestCase):
     def test_check_json_files_accumulates_all_missing_files(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             errors = verify_repo.check_json_files(Path(tmp))
-            self.assertEqual(len(errors), 2)
+            self.assertEqual(len(errors), 3)
             self.assertIn(".agents/environment.json", errors[0])
             self.assertIn("data/manifest.json", errors[1])
+            self.assertIn("data/audio/manifest.json", errors[2])
 
     def test_check_inline_event_handlers_flags_dynamic_interpolation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

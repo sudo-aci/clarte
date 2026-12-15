@@ -6,7 +6,7 @@
     "description": "Passé composé with être for movement & reflexive verbs, plus direct/indirect pronouns (le, la, les, lui, leur, y, en).",
     "category": "Grammar",
     "cefr": "A2",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "source": "Clarté Curated Curriculum",
     "unitNumber": 10
   },
@@ -20,10 +20,10 @@
       "tags": [
         "daily"
       ],
-      "french": "Passé composé + être — Je suis allé(e), elle est partie",
-      "english": "Movement & change-of-state verbs taking helper 'être'",
+      "french": "Je suis allé(e), elle est partie.",
+      "english": "I went, she left. (passé composé with être)",
       "ipa": "/ʒə sɥi.z‿a.le ɛ.l‿ɛ paʁ.ti/",
-      "speechText": "Samedi matin, je suis allé au marché et elle est arrivée à midi.",
+      "speechText": "Je suis allé, elle est partie.",
       "gender": null,
       "articlePair": null,
       "pronunciationTip": "Written agreement '-e' or '-s' on 'allée / allés / partie' is SILENT in speech (/a.le/, /paʁ.ti/), EXCEPT consonant-ending participles like 'mort -> morte'!",
@@ -105,10 +105,10 @@
       "tags": [
         "daily"
       ],
-      "french": "Reflexives in the Past — Je me suis réveillé(e) à huit heures",
-      "english": "All reflexive verbs use 'être' in the passé composé",
+      "french": "Je me suis réveillé(e) à huit heures.",
+      "english": "I woke up at eight o'clock. (reflexives in the passé composé)",
       "ipa": "/ʒə mə sɥi ʁe.vɛ.je a ɥi.t‿œʁ/",
-      "speechText": "Ce matin, je me suis réveillé tard et je ne me suis pas dépêché.",
+      "speechText": "Je me suis réveillé à huit heures.",
       "gender": null,
       "articlePair": null,
       "pronunciationTip": "'Réveillé' glides on '-eill-' (/ʁe.vɛ.je/).",
@@ -177,10 +177,10 @@
       "tags": [
         "daily"
       ],
-      "french": "Direct Object Pronouns (le, la, l', les) — Je le prends !",
-      "english": "'It / him / her / them' placed BEFORE the verb",
+      "french": "Je le prends !",
+      "english": "I'll take it! (direct object pronouns: le, la, l', les)",
       "ipa": "/ʒə lə pʁɑ̃/",
-      "speechText": "Cette veste est super, je la prends !",
+      "speechText": "Je le prends!",
       "gender": null,
       "articlePair": null,
       "pronunciationTip": "Before a vowel ('Je l'aime bien', 'Tu l'as vu ?'), both 'le' and 'la' elide to 'l''!",
@@ -250,10 +250,10 @@
       "tags": [
         "daily"
       ],
-      "french": "Indirect Pronouns (lui, leur) — Je lui téléphone ce soir",
-      "english": "'To him / to her' ('lui') and 'to them' ('leur')",
+      "french": "Je lui téléphone ce soir.",
+      "english": "I'm calling him/her tonight. (indirect pronouns: lui, leur)",
       "ipa": "/ʒə lɥi te.le.fɔn sə swaʁ/",
-      "speechText": "C'est l'anniversaire de ma mère, je lui téléphone ce soir.",
+      "speechText": "Je lui téléphone ce soir.",
       "gender": null,
       "articlePair": null,
       "pronunciationTip": "'Lui' glides swiftly as /lɥi/ (never two syllables 'loo-ee'); 'leur' (never adds -s as a verb pronoun!) = /lœʁ/.",
@@ -323,10 +323,10 @@
       "tags": [
         "daily"
       ],
-      "french": "Pronouns 'y' (there) & 'en' (some / of it) — J'y vais ! J'en prends deux.",
-      "english": "Replacing places ('y') and quantities/de-phrases ('en')",
+      "french": "J'y vais ! · J'en prends deux.",
+      "english": "I'm going there! · I'll take two (of them). (pronouns 'y' & 'en')",
       "ipa": "/ʒi vɛ ʒɑ̃ pʁɑ̃ dø/",
-      "speechText": "Tu vas à la boulangerie ? Oui, j'y vais et j'en prends deux !",
+      "speechText": "J'y vais! J'en prends deux.",
       "gender": null,
       "articlePair": null,
       "pronunciationTip": "'J'y vais' = /ʒi vɛ/, 'On‿y va !' = /ɔ̃.ni.va/ ('Let's go!'), 'Il y en a' = /i.ljɑ̃.na/ ('There is/are some')!",
@@ -393,10 +393,10 @@
       "tags": [
         "daily"
       ],
-      "french": "savoir vs. connaître — Je sais nager · Je connais bien Lyon",
-      "english": "Knowing facts/how-to ('savoir') vs. being familiar with people/places ('connaître')",
+      "french": "savoir, connaître — Je sais nager · Je connais bien Lyon",
+      "english": "knowing facts/how-to ('savoir') vs. people/places ('connaître')",
       "ipa": "/sa.vwaʁ kɔ.nɛtʁ ʒə se na.ʒe ʒə kɔ.nɛ bjɛ̃ ljɔ̃/",
-      "speechText": "Je ne sais pas où il habite, mais je connais bien son quartier.",
+      "speechText": "savoir, connaître, Je sais nager, Je connais bien Lyon",
       "gender": null,
       "articlePair": null,
       "pronunciationTip": "'Je sais / tu sais / il sait' = /se/ (closed vowel); 'je connais / il connaît' = /kɔ.nɛ/ (open vowel).",

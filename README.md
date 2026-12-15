@@ -13,7 +13,8 @@ Zero-build, offline-capable static web app ([`index.html`](index.html)) for lear
   2. **Grammar & Accent Cloze**: Drill articles, contractions, and verb forms with an interactive French accent bar (`é è ê ë ç à â ù û î ï œ`) and smart accent near-miss feedback.
   3. **Ear & Liaison Lab**: Listen at `1.0x` or `0.72x` slow liaison speed before revealing written French, with both Meaning Match and Dictation modes.
   4. **Situational Turn**: 4-option conversational & grammar drills with English explanations.
-- **12 Core Verb Conjugation Tables**: Built-in reference sheets across *Présent*, *Futur proche*, *Passé composé* (*avoir/être* helper), and *Imparfait* with spoken homophone notes and per-form audio.
+- **16 Core Verb Conjugation Tables**: Built-in reference sheets across *Présent*, *Futur proche*, *Passé composé* (*avoir/être* helper), and *Imparfait* with spoken homophone notes and per-form audio.
+- **Studio Neural French (`fr-FR`) Audio**: Pre-generated native French MP3 clips (`data/audio/*.mp3` + `data/audio/manifest.json`) covering every card, Match Pairs tile, dialogue line, mini-story beat, verb form, and grammar rule at both `1.0x` natural and `0.72x` pitch-preserved slow speeds, with ranked `fr-FR` Web Speech fallback for custom packs.
 - **Sharded IndexedDB Storage (`ClarteDB_v1`)**: Unit packs (`data/packs/*.json`) are stored separately from your mastery progress so updating or adding packs never erases learning history.
 
 ## Running Locally
@@ -32,4 +33,8 @@ Run syntax, JSON/card schema, and unit test verification:
 python3 .agents/scripts/verify_repo.py --all
 ```
 
-See [`pipeline/README.md`](pipeline/README.md) for rebuilding curated units (`python3 pipeline/seed_curated_units.py`) or ingesting French Wiktionary (Kaikki.org) and Tatoeba FR–EN datasets.
+See [`pipeline/README.md`](pipeline/README.md) for rebuilding curated units (`python3 pipeline/seed_curated_units.py`), regenerating neural French audio (`python3 pipeline/generate_audio.py`), or ingesting French Wiktionary (Kaikki.org) and Tatoeba FR–EN datasets.
+
+## Audio Attribution
+
+French voice audio is synthesized from the **SIWIS French Speech Synthesis Database** (*Honnet, P.-E., Lazaridis, A., Garner, P. N., & Yamagishi, J., Idiap Research Institute / University of Geneva*, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) via Piper neural TTS (`fr_FR-siwis-medium`).

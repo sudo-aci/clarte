@@ -16,11 +16,15 @@ from pipeline.schema import (
     CURRICULUM_UNITS,
     build_article_pair,
     build_default_cloze,
+    canonical_audio_key,
     dedupe_items,
+    is_speakable_french_option,
     make_stable_id,
     normalize_item,
     normalize_tags,
+    short_french_label,
     strip_accents,
+    to_speakable_french,
     tokenize_builder,
     validate_item,
     validate_mini_story,
@@ -299,7 +303,37 @@ class PipelineEndToEndTests(unittest.TestCase):
         )
         assert noun_pl is not None
         self.assertEqual(noun_pl["articlePair"], "les toilettes · des toilettes")
-        self.assertEqual(noun_pl["speechText"], "les toilettes")
+        self.assertEqual(noun_pl["speechText"], "les toilettes, des toilettes")
+        self.assertEqual(short_french_label(noun_pl), "les toilettes")
+
+    def test_speakable_french_and_audio_helpers(self) -> None:
+        self.assertEqual(
+            to_speakable_french("la boulangerie · une boulangerie"),
+            "la boulangerie, une boulangerie",
+        )
+        self.assertEqual(
+            to_speakable_french("Canadien(ne) · Américain(e)"),
+            "Canadien, Canadienne, Américain",
+        )
+        self.assertEqual(
+            to_speakable_french("il / elle / on est"),
+            "il, elle, on est",
+        )
+        self.assertEqual(
+            to_speakable_french("les‿amis · ne … pas"),
+            "les amis, ne pas",
+        )
+        self.assertEqual(
+            to_speakable_french("Bonjour, excusez-moi !"),
+            "Bonjour, excusez-moi!",
+        )
+        self.assertEqual(
+            canonical_audio_key("Bonjour, excusez-moi !"),
+            "bonjour, excusez-moi!",
+        )
+        self.assertTrue(is_speakable_french_option("Je voudrais un café, s'il vous plaît."))
+        self.assertFalse(is_speakable_french_option("Before a vowel or mute h"))
+        self.assertFalse(is_speakable_french_option("parle = /paʁl/"))
 
     def test_kaikki_cefr_map_filtering_and_elision(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

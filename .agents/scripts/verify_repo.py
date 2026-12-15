@@ -144,7 +144,7 @@ def check_json_files(repo_root: Path) -> list[str]:
     """Validate JSON syntax of repository config and data files."""
     targets: list[Path] = []
     errors: list[str] = []
-    for rel in (".agents/environment.json", "data/manifest.json"):
+    for rel in (".agents/environment.json", "data/manifest.json", "data/audio/manifest.json"):
         path = repo_root / rel
         if path.exists():
             targets.append(path)
@@ -170,7 +170,7 @@ def check_pack_schemas(repo_root: Path) -> list[str]:
     """Validate card schema integrity and manifest consistency across data/packs/*.json."""
     errors: list[str] = []
     sys.path.insert(0, str(repo_root))
-    from pipeline.schema import validate_item, validate_unit_meta  # noqa: WPS433
+    from pipeline.schema import to_speakable_french, validate_item, validate_unit_meta  # noqa: WPS433
 
     manifest_path = repo_root / "data" / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -218,6 +218,18 @@ def check_pack_schemas(repo_root: Path) -> list[str]:
                 errors.append(
                     f"{rel_name} item {item.get('id', '<missing-id>')}: {'; '.join(item_errors)}"
                 )
+            display_fr = (
+                item.get("articlePair")
+                if item.get("kind") == "noun" and item.get("articlePair")
+                else item.get("french", "")
+            )
+            expected_speech = to_speakable_french(display_fr)
+            actual_speech = to_speakable_french(str(item.get("speechText") or ""))
+            if actual_speech != expected_speech:
+                errors.append(
+                    f"{rel_name} item {item.get('id', '<missing-id>')}: speechText '{item.get('speechText')}' "
+                    f"does not match displayed French '{display_fr}' ('{expected_speech}')"
+                )
             iid = str(item.get("id") or "")
             if iid in seen_ids:
                 errors.append(f"Duplicate item ID '{iid}' in {rel_name}")
@@ -239,6 +251,56 @@ def check_pack_schemas(repo_root: Path) -> list[str]:
         print(
             f"OK: {len(pack_files)} pack file(s), {total_items} schema-valid French card(s), and manifest verified"
         )
+    return errors
+
+
+def check_audio_assets(repo_root: Path) -> list[str]:
+    """Verify data/audio/manifest.json covers every speakable French string and all MP3 clips exist."""
+    errors: list[str] = []
+    sys.path.insert(0, str(repo_root))
+    from pipeline.generate_audio import collect_all_speakable_phrases  # noqa: WPS433
+
+    audio_dir = repo_root / "data" / "audio"
+    manifest_path = audio_dir / "manifest.json"
+    if not manifest_path.is_file():
+        return ["Missing required audio manifest: data/audio/manifest.json"]
+
+    doc = json.loads(manifest_path.read_text(encoding="utf-8"))
+    clips = doc.get("clips") if isinstance(doc, dict) else None
+    if not isinstance(clips, dict) or not clips:
+        return ["data/audio/manifest.json must contain a non-empty 'clips' mapping"]
+
+    if doc.get("lang") != "fr-FR":
+        errors.append(f"data/audio/manifest.json lang must be 'fr-FR', got {doc.get('lang')!r}")
+
+    expected_phrases = collect_all_speakable_phrases(repo_root)
+    missing_keys = [k for k in expected_phrases if k not in clips]
+    if missing_keys:
+        sample = ", ".join(repr(expected_phrases[k]) for k in missing_keys[:5])
+        errors.append(
+            f"data/audio/manifest.json is missing {len(missing_keys)} speakable French utterance(s), e.g. {sample}"
+        )
+
+    missing_files: list[str] = []
+    empty_files: list[str] = []
+    for _key, fname in clips.items():
+        fpath = audio_dir / str(fname)
+        if not fpath.is_file():
+            missing_files.append(str(fname))
+        elif fpath.stat().st_size < 256:
+            empty_files.append(str(fname))
+
+    if missing_files:
+        errors.append(
+            f"Missing {len(missing_files)} MP3 clip file(s) in data/audio/: {missing_files[:5]}"
+        )
+    if empty_files:
+        errors.append(
+            f"Found {len(empty_files)} truncated/empty MP3 clip file(s) in data/audio/: {empty_files[:5]}"
+        )
+
+    if not errors:
+        print(f"OK: {len(clips)} studio fr-FR MP3 audio clip(s) and manifest verified")
     return errors
 
 
@@ -280,6 +342,7 @@ def main(argv: list[str] | None = None) -> int:
     errors.extend(json_errors)
     if not json_errors:
         errors.extend(check_pack_schemas(repo_root))
+        errors.extend(check_audio_assets(repo_root))
 
     if args.all:
         errors.extend(run_unittest_suite(repo_root, "pipeline/tests"))
