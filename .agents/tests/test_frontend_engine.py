@@ -256,7 +256,7 @@ sandbox.history = sandbox.window.history;
 sandbox.location = sandbox.window.location;
 
 vm.createContext(sandbox);
-vm.runInContext(`${scriptCode}\n;globalThis.__exp = { DEFAULT_UNITS, CORE_VERBS, GRAMMAR_CHEATSHEETS, appState, initStorageAndPacks, uninstallPackById, installPackById, getUnitLessonChunks, startUnitLesson, currentLessonStep, checkCurrentStep, advanceLessonStep, advanceDialogueTurn, previousLessonStep, handleMatchPick, completeShadowStep, isLessonChunkComplete, isStoryCompleted, isUnitFullyDone, getAllUnitEntries, getUnitById, renderAll, navigate, startFocusedDrill, toSpeakableFrench, canonicalAudioKey, shortFrenchLabel, pickFrenchVoice, speakFrench, stopAllAudio, createStep };`, sandbox);
+vm.runInContext(`${scriptCode}\n;globalThis.__exp = { DEFAULT_UNITS, CORE_VERBS, GRAMMAR_CHEATSHEETS, appState, initStorageAndPacks, uninstallPackById, installPackById, getUnitLessonChunks, startUnitLesson, currentLessonStep, checkCurrentStep, advanceLessonStep, advanceDialogueTurn, previousLessonStep, handleMatchPick, completeShadowStep, isLessonChunkComplete, isStoryCompleted, isUnitFullyDone, getAllUnitEntries, getUnitById, renderAll, navigate, startFocusedDrill, toSpeakableFrench, canonicalAudioKey, shortFrenchLabel, pickFrenchVoice, speakFrench, stopAllAudio, createStep, formatFrenchPunct, escapeFrenchHtml, escapeProseHtml, updateChipScrollFade };`, sandbox);
 
 const exp = sandbox.__exp;
 const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
@@ -472,6 +472,45 @@ exp.speakFrench('Salut tout le monde, bienvenue dans mon paquet personnalisé !'
 assert(spokenUtterances.length === 1, 'Expected custom uncached phrase to use Web Speech fr-FR fallback');
 assert(!spokenUtterances[0].text.includes('!'), 'Expected exclamation marks softened to periods for Web Speech tail safety');
 assert(spokenUtterances[0].voice.name === 'Thomas' && spokenUtterances[0].volume === 0.88, 'Expected Thomas voice and safe 0.88 gain');
+
+// 9. UI polish regressions: builder tiles, search cancel button, chip-scroll fades, French/IPA typography
+assert(!/\.word-tile:disabled\s*\{[^}]*color:\s*transparent/s.test(html), '.word-tile:disabled must not hide text with color: transparent');
+assert(/\.word-tile\.is-used\s*\{[^}]*color:\s*transparent/s.test(html), '.word-tile.is-used must hold transparent placeholder style');
+assert(/\.search-input::-webkit-search-cancel-button/.test(html), 'Native search cancel button must be hidden via CSS');
+
+exp.startUnitLesson('u01-a0-bonjour', 0);
+const builderIdx = exp.appState.lesson.steps.findIndex(s => s.type === 'builder');
+assert(builderIdx >= 0, 'Expected a builder step in Unit 1 Lesson 1');
+exp.appState.lesson.index = builderIdx;
+const bStep = exp.currentLessonStep();
+bStep.builderPicked = [0];
+exp.checkCurrentStep();
+const stageHtml = elements.get('lesson-stage-slot').innerHTML;
+assert(stageHtml.includes('class="word-tile placed"'), 'Placed builder tiles must not get is-used class');
+assert(stageHtml.includes('class="word-tile is-used"'), 'Used bank tile must get is-used class');
+assert(stageHtml.includes('class="word-tile"'), 'Unused bank tiles must remain readable without is-used');
+
+assert(exp.formatFrenchPunct('Et vous ? Bonjour !') === 'Et vous\u202f? Bonjour\u202f!', 'Expected narrow NBSP before French ? and !');
+const ipaOut = exp.escapeProseHtml("Nasal <vowels> ('bon' /bɔ̃/, 'enchanté' /ɑ̃/).");
+assert(ipaOut.includes('&lt;vowels&gt;'), 'escapeProseHtml must still escape HTML');
+assert(ipaOut.includes('<span class="nowrap-ipa">/bɔ̃/</span>') && ipaOut.includes('<span class="nowrap-ipa">/ɑ̃/</span>'), 'Expected IPA tokens wrapped in nowrap-ipa');
+
+const fakeStrip = makeEl('strip');
+fakeStrip.clientWidth = 300;
+fakeStrip.scrollWidth = 500;
+fakeStrip.scrollLeft = 0;
+exp.updateChipScrollFade(fakeStrip);
+assert(fakeStrip.classList.contains('has-overflow-right') && !fakeStrip.classList.contains('has-overflow-left'), 'Expected right-only overflow fade at scrollLeft=0');
+fakeStrip.scrollLeft = 80;
+exp.updateChipScrollFade(fakeStrip);
+assert(fakeStrip.classList.contains('has-overflow-both'), 'Expected both-edge overflow fade mid-scroll');
+fakeStrip.scrollLeft = 200;
+exp.updateChipScrollFade(fakeStrip);
+assert(fakeStrip.classList.contains('has-overflow-left') && !fakeStrip.classList.contains('has-overflow-right'), 'Expected left-only overflow fade at end');
+fakeStrip.scrollWidth = 300;
+fakeStrip.scrollLeft = 0;
+exp.updateChipScrollFade(fakeStrip);
+assert(!fakeStrip.classList.contains('has-overflow-left') && !fakeStrip.classList.contains('has-overflow-right') && !fakeStrip.classList.contains('has-overflow-both'), 'Expected no fade classes when content fits');
 """
 
 
